@@ -179,7 +179,9 @@ the documents and go stale against them.
 The exception is a form attested only in **prose** — Kines saying a street
 "was Georgia Bell Street from 1889" with no document transcribed — where there
 are no rows to derive from. Such a spelling may carry an explicit `from` /
-`until` and must carry its own source. Expect these to be rare: a name usually
+`until` and must carry its own source. A prose date is a statement about the
+name, not about any one stretch, so the generator prints it only on ground
+where the name is the first thing known (§6.2). Expect these to be rare: a name usually
 gets *replaced* rather than *respelled*, so most entities have exactly one
 spelling period and this whole mechanism sits idle.
 
@@ -1467,6 +1469,39 @@ A `change` row pins a transition to a date and overrides the inferred bracket,
 on whatever ground its `scope` gives it (§5.6): wherever A held for
 `whole-name`, its own stretch for `extent`, nowhere for `extent-unresolved`.
 
+**How it is computed (since 2026-11-17): a walk, not a bracket.** The evidence
+on one elementary interval is sorted by date and read once. The unit is a
+*run*, a stretch of time during which one name holds the ground:
+
+- a sighting of the name in force extends the run (the constancy rule above);
+- a sighting of another name ends the run at "?" and starts a new one "by"
+  that date;
+- a change row A → B ends A's run and starts B's on its date. If A is not the
+  name in force, A is implied on this ground up to that date; if B is already
+  in force by an earlier sighting, the change still dates the transition;
+- the name OSM gives the ground takes the last run, or a run of its own with
+  no start.
+
+A name that comes back therefore has two runs, which is all a revival is
+(§12), and a renaming, its repeal and the renaming again are four runs
+(Orange → Wilshire → Orange → Wilshire, 1908–1924). Every name with more than
+one run on a stretch is listed under "Revived names" in `generated/report.md`,
+because a row on the wrong street makes the same shape.
+
+One exemption: a name that a change row ended, and that never holds the ground
+again, is not revived by a later sheet that still letters it. A plat surveyed
+before an ordinance and recorded after it is evidence about itself; its
+sighting is filed with the run the change closed.
+
+Spelling periods (§3) are cut inside a run from that run's own evidence. Each
+sighting is matched to the spelling it letters, among those whose prose dates
+admit its date, and the run begins at the spelling its first evidence shows.
+An undated respelling is dated "by" the first sheet that letters the new
+form. **The prose dates of a spelling period are printed only on ground where
+that name is the first thing known**: never ahead of, or around, another name
+a document puts there. `tests/test-timeline.js` has a case for each sentence
+above.
+
 ### 6.2a The rectangle rule — filling the spatial axis
 
 §6.2 fills the **time** axis freely and the **space** axis not at all. A name
@@ -1973,7 +2008,9 @@ First documents to encode, in order:
 - ~~Whether a revived name resumes its old entity or begins a new one~~ —
   resumed: one entity, two periods (built 2026-09-17; the split is reported
   under "Revived names" in `generated/report.md`, since a row on the wrong
-  street produces the same shape).
+  street produces the same shape). Since 2026-11-17 this is no longer a
+  special case: the timeline is a walk (§6.2) and a name may have any number
+  of periods on one stretch.
 
 ## 13. Roadmap — wanted, not yet specified (2026-09-10; trimmed 2026-09-21)
 
@@ -1996,8 +2033,8 @@ of both when it ships.
    after. Also holds the change-row questions still open (`basis` for a
    resolved extent, `ord-4093`'s `built-by`, `exhaustive-in-scope` as negative
    evidence, `annotation` rows and `attested`, cross-document excerpts,
-   clippings) and the generator's A → B → A → B limit that holds back the 1908
-   Orange → Wilshire pair.
+   clippings). The generator's A → B → A → B limit, which held back the 1908
+   Orange → Wilshire pair, was lifted 2026-11-17 (§6.2).
 3. **Historic sheets on the public site**, drawn through their §4.6
    alignments and masked to their coverage; first step, a coverage-ring layer
    from a generated `documents.js`.

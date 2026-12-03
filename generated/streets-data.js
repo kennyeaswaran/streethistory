@@ -23488,11 +23488,11 @@ const STREET_DATA = {
             "entityId": "lafayette-bixel",
             "formInForce": "Lafayette Street",
             "how": "origin",
-            "origin": "labeled “LAFAYETTE ST.”, “LAFAYETTE AVENUE” and “Lafayette Av.” on the 1875 P. Beaudry Subdivision B, the 1883 Downey Tract and the 1884 35 Acre Lot 1, Block 38 {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
+            "origin": "labeled “LAFAYETTE ST.” on the 1875 P. Beaudry Subdivision B {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
           },
           {
-            "from": "?",
+            "from": "by 1883",
             "until": "?",
             "name": "Lafayette Avenue",
             "entityId": "lafayette-bixel",
@@ -23590,11 +23590,11 @@ const STREET_DATA = {
             "entityId": "lafayette-bixel",
             "formInForce": "Lafayette Street",
             "how": "origin",
-            "origin": "labeled “LAFAYETTE ST.” and “LAFAYETTE AVENUE” on the 1875 P. Beaudry Subdivision B and the 1883 Downey Tract {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
+            "origin": "labeled “LAFAYETTE ST.” on the 1875 P. Beaudry Subdivision B {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
           },
           {
-            "from": "?",
+            "from": "by 1883",
             "until": "?",
             "name": "Lafayette Avenue",
             "entityId": "lafayette-bixel",
@@ -23680,11 +23680,11 @@ const STREET_DATA = {
             "entityId": "lafayette-bixel",
             "formInForce": "Lafayette Street",
             "how": "origin",
-            "origin": "labeled “LAFAYETTE ST.” and “LAFAYETTE AVENUE” on the 1875 P. Beaudry Subdivision B (sheets 1, 2) and the 1883 Downey Tract {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
+            "origin": "labeled “LAFAYETTE ST.” on the 1875 P. Beaudry Subdivision B (sheets 1, 2) {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
           },
           {
-            "from": "?",
+            "from": "by 1883",
             "until": "?",
             "name": "Lafayette Avenue",
             "entityId": "lafayette-bixel",
@@ -23778,11 +23778,11 @@ const STREET_DATA = {
             "name": "Lafayette Street",
             "entityId": "lafayette-bixel",
             "formInForce": "Lafayette Street",
-            "origin": "labeled “LAFAYETTE ST.” and “LAFAYETTE AVENUE” on the 1875 P. Beaudry Subdivision B and the 1883 Downey Tract {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
+            "origin": "labeled “LAFAYETTE ST.” on the 1875 P. Beaudry Subdivision B {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
           },
           {
-            "from": "?",
+            "from": "by 1883",
             "until": "?",
             "name": "Lafayette Avenue",
             "entityId": "lafayette-bixel",
@@ -23884,11 +23884,11 @@ const STREET_DATA = {
             "name": "Lafayette Street",
             "entityId": "lafayette-bixel",
             "formInForce": "Lafayette Street",
-            "origin": "labeled “LAFAYETTE ST.” and “LAFAYETTE AVENUE” on the 1875 P. Beaudry Subdivision B and the 1883 Downey Tract {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
+            "origin": "labeled “LAFAYETTE ST.” on the 1875 P. Beaudry Subdivision B {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
           },
           {
-            "from": "?",
+            "from": "by 1883",
             "until": "?",
             "name": "Lafayette Avenue",
             "entityId": "lafayette-bixel",
@@ -36224,24 +36224,6 @@ const STREET_DATA = {
         "built": "not yet researched",
         "nameHistory": [
           {
-            "from": "1874",
-            "until": "1889",
-            "name": "Georgia Street",
-            "entityId": "georgia-bell",
-            "formInForce": "Georgia Street",
-            "origin": "this spelling attested from 1874 {{(source)}} — Georgia Herrick Bell (1845–1899), wife of Major Horace Bell, on whose land the street was laid out",
-            "originLink": "https://lastreetnames.com/street/georgia-street/"
-          },
-          {
-            "from": "1889",
-            "until": "?",
-            "name": "Georgia Bell Street",
-            "entityId": "georgia-bell",
-            "formInForce": "Georgia Bell Street",
-            "origin": "this spelling attested from 1889 {{(source)}} — Georgia Herrick Bell (1845–1899), wife of Major Horace Bell, on whose land the street was laid out",
-            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18970219.2.24"
-          },
-          {
             "from": "by 1901",
             "until": "?",
             "name": "Valencia Street",
@@ -36257,13 +36239,14 @@ const STREET_DATA = {
             "name": "Georgia Street",
             "entityId": "georgia-bell",
             "formInForce": "Georgia Street",
+            "how": "renaming",
             "origin": "arrival on this stretch not directly documented",
             "originLink": null
           }
         ],
         "note": null,
         "attested": true,
-        "knownFraction": 0.09,
+        "knownFraction": 0,
         "earliest": {
           "year": 1901,
           "kind": "by"
@@ -36408,32 +36391,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-077.pdf"
           },
           {
-            "from": "1889",
-            "until": "?",
-            "name": "Georgia Bell Street",
-            "entityId": "georgia-bell",
-            "formInForce": "Georgia Bell Street",
-            "origin": "this spelling attested from 1889 {{(source)}} — Georgia Herrick Bell (1845–1899), wife of Major Horace Bell, on whose land the street was laid out",
-            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18970219.2.24"
-          },
-          {
             "from": "by 1915",
-            "until": "1889",
-            "name": "Georgia Street",
-            "entityId": "georgia-bell",
-            "formInForce": "Georgia Street",
-            "how": "origin",
-            "origin": "labeled “Georgia Street” on the 1915 Whiffen Tract {{(source)}} — Georgia Herrick Bell (1845–1899), wife of Major Horace Bell, on whose land the street was laid out",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0030/TR0030-086.pdf"
-          },
-          {
-            "from": "?",
             "until": null,
             "name": "Georgia Street",
             "entityId": "georgia-bell",
             "formInForce": "Georgia Street",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "how": "origin",
+            "origin": "labeled “Georgia Street” on the 1915 Whiffen Tract {{(source)}}",
+            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0030/TR0030-086.pdf"
           }
         ],
         "note": null,
@@ -36442,7 +36407,7 @@ const STREET_DATA = {
           "text": "1884 (Wright's Subdivision)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-431.pdf"
         },
-        "knownFraction": 0.97,
+        "knownFraction": 0.82,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -37329,7 +37294,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Philadelphia St)",
+        "label": "part of (Charity St)",
         "name": "Grand Avenue",
         "entityId": "grand-ave",
         "namedAfter": null,
@@ -37342,7 +37307,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1869",
-            "until": "Feb. 1887",
+            "until": "?",
             "name": "Charity Street",
             "entityId": "charity",
             "formInForce": "Charity Street",
@@ -37360,6 +37325,16 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
           },
           {
+            "from": "?",
+            "until": "Feb. 1887",
+            "name": "Charity Street",
+            "entityId": "charity",
+            "formInForce": "Charity Street",
+            "how": "renaming",
+            "origin": "arrival on this stretch not directly documented — {{The virtue}} — no institution, benefaction or occasion behind it is documented",
+            "originLink": "https://en.wikipedia.org/wiki/Charity_(virtue)"
+          },
+          {
             "from": "Feb. 1887",
             "until": null,
             "name": "Grand Avenue",
@@ -37372,7 +37347,7 @@ const STREET_DATA = {
         ],
         "note": "The name Charity Street's residents got instead, after petitioning to be rid of jokes about living on charity: the council voted on May 10, 1886 and the change was official on Feb. 15, 1887. They had first asked for “Pacific Avenue”, which was refused because a Pacific Street already existed. No source gives a reason for the word “Grand” beyond its being more pleasing than Charity. The name later grew: in 1895 the city attorney was instructed to draw an ordinance changing Philadelphia Street to Grand Avenue, on petition No. 639 of J. E. Fay et al. (documents/lah-1895-07-02).",
         "attested": true,
-        "knownFraction": 0.89,
+        "knownFraction": 0.79,
         "earliest": {
           "year": 1869,
           "kind": "by"

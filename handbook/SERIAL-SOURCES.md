@@ -169,6 +169,124 @@ Two consequences for this project:
   Add copies here as they are found; the list is the closest thing to an
   index this project will have.
 
+## Not yet tried: other citywide maps and series
+
+Added 2026-11-17 from a web search for sources this project has never opened.
+Every entry was confirmed to exist at the place given on that date, except
+where it says otherwise. None has been read, aligned or cited yet, so what
+each "attests" below is what that kind of document can attest, not a finding.
+Library-only sources of the same sort are in IN-PERSON.md §6.
+
+### Maps that letter street names across the whole city at one date
+
+These are name sightings like a Sanborn sheet's, and each is one large sheet
+or a bound set of plates, so each is also a test of ROADMAP §8 (a sheet too
+big for one alignment).
+
+- **Baist's Real Estate Atlas of Surveys of Los Angeles** — 1905 (26 plates),
+  1910 (34), 1914 (44), 1921 (49), 1923 (49), per David Rumsey's catalogue
+  note; a dealer has also described a 1913 printing. Block-by-block plates
+  much like Sanborn's, with tract names and an index to tracts. The 1921
+  edition is scanned twice: David Rumsey (List No. 6812) and LAPL's Map
+  Collection (https://calisphere.org/item/4de1accab8820a3abbc3e9863590180f).
+  LAPL's scans are also on Wikimedia Commons, as files named *Baist's real
+  estate atlas of surveys of Los Angeles, California, 1921 (31285).jpg* and
+  onward, which matters because Calisphere item pages are robots-blocked.
+  Editions other than 1921 were found only as library catalogue records (the
+  Osher Map Library holds 1910 and 1921). **Dating caveat, the same kind as
+  Sanborn's:** Rumsey's note says the 1921 copy has updates pasted in whose
+  dates are unknown, so a name on a plate is "by the copy's last paste-in",
+  not "by 1921", until the plate is checked for slips.
+- **The citywide wall maps.** LAPL's guide *Representative Maps in Los Angeles
+  History and Growth* (https://lapl.org/node/11185) lists the standard ladder
+  with its aperture-card numbers: Hansen 1857, Stevenson 1876, Wildy 1877
+  (county; "difficult to read"), Stevenson 1881 (county), Stevenson 1884
+  (held: `documents/stevenson-1884-hi-res`), Rowan 1888 (county), Grider 1895
+  (city), Wright 1898 (county), Rueger 1902 (Greater Los Angeles), Whitlock
+  1906 (city), then Bridwell 1929, Saunders 1930, Clason 1931, Hosking 1934
+  and Metsker 1942. With the Violé 1904 map (IN-PERSON.md §1) these are a
+  dated rung every few years from 1876 to 1906. Only the 1884 has been
+  located as a scan; the others need finding one at a time, starting from that
+  guide. UCLA holds a 1900 tracing of the Stevenson 1876 city map (the Olmsted
+  zanja map).
+- **WPA Land Use Survey maps for the City of Los Angeles, 1933–1939** — 345
+  hand-coloured sheets in ten books, drawn for the Department of City
+  Planning; USC Digital Library (https://calisphere.org/collections/27356/,
+  and digitallibrary.usc.edu). Book 8 is "Downtown Los Angeles and Hyde Park
+  to Watts District". Lot-level, street names lettered, the whole city in one
+  six-year window: the natural 1930s rung, and the one that reaches past the
+  last Baist.
+- **Street guides** — LAPL's History department keeps a file of them
+  (research guide "Maps of Los Angeles"): Gillespie's guide 1925 and 1929,
+  Renie 1931, a 1923 guide published by the Lyon moving company, and Thomas
+  Brothers from 1946. Not found online. A guide is a street list plus maps,
+  so it is the directory pairing above, forty years later.
+- **USGS 1:24,000 quadrangles, 1920s** — *Los Angeles* (1928), *Hollywood*
+  (1926), *Glendale* (1928). They letter only the principal streets. Free as
+  GeoPDF from the USGS store and through the USGS topoView viewer; USC has the
+  same sheets as *Historical California Topographical Maps, 1894–1968*.
+
+### Sources that date pavement, not names
+
+These show that a roadway existed. They would enter the model as `unnamed`
+rows (MODEL-SPEC §5.2a), feeding planned/built and never a timeline.
+
+- **Bird's-eye views**, Library of Congress panoramic maps; item pages fetch
+  normally. Glover 1877 (https://www.loc.gov/item/75693093/, looking south)
+  and the Brooklyn Land and Building Co. view of the same year from the east
+  (https://www.loc.gov/item/75693092); Pierce / Semi-Tropic Homestead Co. 1894
+  (https://www.loc.gov/item/75693096/); Birdseye View Publishing Co. 1909
+  (https://www.loc.gov/item/2005632465/). LOC also has *Los Angeles as it
+  appeared in 1871*, but it was issued in 1929, so it is a reconstruction and
+  not an 1871 document. Perspective drawings, "not drawn to scale" in LOC's
+  own notes: they cannot be aligned, so the most they give is "a street is
+  drawn here", and only where the drawing is unambiguous.
+- **USGS 15-minute *Los Angeles* quadrangle**, 1:62,500, 1894 and 1900
+  editions (https://store.usgs.gov/product/847195 for 1900). Surveyed, so it
+  aligns; streets are unlabelled lines.
+- **Aerial photographs.** UC Santa Barbara holds the Fairchild collection and
+  the FrameFinder index (https://guides.library.ucsb.edu/geospatial/airphotos);
+  flight C-1930, flown 16 Dec. 1931 at 1:7,200, covers central Los Angeles
+  (index: https://mil.library.ucsb.edu/ap_indexes/c1930/C_1930.pdf). UCLA
+  Geography's Spence and Fairchild archives are obliques, 1918–1971
+  (https://www.geog.ucla.edu/air-photos). Verticals align like a map. Useful
+  for the freeway-era changes no tract map records.
+
+### Around the Plaza
+
+- **A. G. Ruxton, map of the old portion of the city surrounding the Plaza,
+  12 March 1873** — manuscript, in the Huntington's Solano-Reeve collection,
+  scanned in the Huntington Digital Library
+  (https://calisphere.org/item/bdf40c1ec680656fd9d346a188fde147). It is the
+  ground of four entities waiting in `data/names-new.js`: `bath-street-plaza`,
+  `wine-street-plaza`, `calle-de-los-negros`, `marchessault-street`.
+
+### Outside the city limits
+
+For when coverage reaches unincorporated ground or another city.
+
+- **Los Angeles County Assessor's Road Maps, 1860–1897** — 372 manuscript
+  maps of county roads, at the Huntington and scanned in its digital library
+  (finding aid: https://oac.cdlib.org/findaid/ark:/13030/kt9779s45s/).
+- **Los Angeles County Board of Supervisors road records, 1873–1902** — the
+  road books that established county roads; Huntington, finding aid only
+  (https://www.oac.cdlib.org/findaid/ark:/13030/c81n85ss/).
+- **County of Los Angeles Land Use Survey maps, 1936–1939** — the county
+  counterpart of the WPA city survey, 17 atlases at the Huntington
+  (https://oac.cdlib.org/findaid/ark:/13030/c8668gh0).
+
+### Named but not located
+
+- **A Dakin fire-insurance atlas of Los Angeles.** Dakin Publishing Co. of San
+  Francisco was Sanborn's western competitor from about 1885, and LAPL's map
+  librarian names "the Sanborns, Baist or Dakin" together as the atlases for
+  tracing the city's growth. No Los Angeles Dakin volume, date or scan was
+  found in this search. Ask LAPL's map librarian before looking further.
+- **Census population schedules** (1880, 1900–1950) carry the street name in
+  the margin of each sheet, so they are dated sightings of names in use. Not
+  looked into for this project; `stevemorse.org` (WebFetch only, CLAUDE.md)
+  maps a street to its enumeration district.
+
 ## Conventions (proposed; not yet exercised)
 
 - One folder per sheet, as for every document: `documents/sanborn-1894-v1-s12/`
@@ -178,6 +296,8 @@ Two consequences for this project:
   having verbatim — an index page, a long street table, correction-slip dates
   — it gets a Part A transcription beside the document file
   (`handbook/TRANSCRIPTION-TEMPLATE.md`).
-- `tools/check-data.js`'s `PRIMARY` regex doesn't yet recognize `loc.gov` or
-  `rescarta.lapl.org`; add them when the first such source lands, so the
-  primary-anchor count stays honest.
+- `tools/check-data.js`'s `PRIMARY` regex recognises `loc.gov` and
+  `rescarta.lapl.org` (since 2026-11-16). A source from another host in the
+  list above (USC, the Huntington, Wikimedia Commons, David Rumsey) needs
+  adding there when the first document cites it, so the primary-anchor count
+  stays honest.

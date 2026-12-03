@@ -6,7 +6,7 @@
 #   1. node tools/check-model.js                    names.js, names-new.js, documents/
 #   2. node tools/generate.js                       rebuilds generated/
 #   3. node tools/check-data.js --require-generated the map's contract
-#   4. the three test suites that need no browser   (tests/README.md)
+#   4. the four test suites that need no browser    (tests/README.md)
 #
 # and then says whether generated/ changed, which means it goes into your
 # commit along with the rest (handbook/PUBLISHING.md).
@@ -55,7 +55,7 @@ run() {                                   # $1 = label, rest = command
 # and each suite's "N passed, M failed" are what is worth reading.
 run_tests() {
   local t code=0
-  for t in test-doc-geometry test-review test-names-tool; do
+  for t in test-doc-geometry test-review test-names-tool test-timeline; do
     node "tests/$t.js" 2>&1 | grep -v -e '^  ok' -e '^$' | tail -4
     [ "${PIPESTATUS[0]}" -eq 0 ] || code=1
   done

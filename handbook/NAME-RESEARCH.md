@@ -45,6 +45,10 @@ standing work.
   street's extent in cross-streets: the tightest brackets available, and the
   likeliest surviving home for a mass-renaming concordance. Also
   SERIAL-SOURCES.md; ResCarta is JavaScript-rendered, so browser or human only.
+- **Citywide maps nobody has opened yet** — Baist's real-estate atlases
+  (1905–1923), the wall maps of 1876–1906, the WPA land-use survey of the
+  1930s. Listed with where each is scanned in SERIAL-SOURCES.md, "Not yet
+  tried".
 - **Bernice Kimball, "Street Names of Los Angeles"** (Bureau of Engineering,
   1988) — the BOE's own compendium of name changes, compiled from city records.
   Not online; LAPL holds it, and Kines relies on it. Worth consulting to pin

@@ -382,24 +382,26 @@ Match by geometry, never by name (rule 2). Each of these has already caught some
 
 ## Tooling nits
 
-- **Spelling periods are not bound to ground or to their own sightings**
-  (found 2026-11-16; `timelineFor`'s multi-spelling branch in
-  `tools/generate.js`). Three wrong claims on Georgia Street, the only street
-  it reaches today (`georgia-bell` and `lafayette-bixel` are the only entities
-  with more than one spelling period):
-  the Nevada stretch prints **"Georgia Street by 1915 → 1889"**, a period that
-  ends before it starts, because the 1915 sighting belongs to the third
-  spelling period and is taken as the start of the first; the Valencia stretch
-  prints "Georgia Street 1874 → 1889; Georgia Bell Street 1889" ahead of
-  "Valencia Street by 1901", though no document puts either earlier name on
-  that ground; and the stretch no document speaks about carries the same two
-  prose-dated periods. The prose `from`/`until` of a spelling period is being
-  applied to every stretch the entity is bound to today (CLAUDE.md rule 3).
-  Not patched: the fix is the same change as the next item, a timeline built
-  from dated events instead of one bracket per entity.
-- `tools/generate.js` cannot give a name two separate periods on one stretch
-  (A → B → A → B). The 1908 Orange → Wilshire and repeal rows (`lah-1908-07-14`,
-  `lah-1908-12-05`) are held back until it can. (2026-09-18)
+- **Grand Avenue, the 55 m where Charity meets Philadelphia** (north of the
+  "(Charity St)" stretches; found 2026-11-17 when the timeline became a walk,
+  MODEL-SPEC §6.2). An 1869 sheet letters Charity there, an 1885 sheet letters
+  Philadelphia, and the 1887 Charity → Grand renaming is derived onto it, so
+  it reads Charity → Philadelphia → Charity → Grand and is listed under
+  "Revived names". More likely the two rows overlap at the junction by a few
+  metres of alignment. Look at both sheets and trim whichever end overreaches.
+- **`asWritten` strings matching no spelling are worth reading now.** The list
+  in `generated/report.md` fell from 190 lines to 41 on 2026-11-17, when
+  capitalised abbreviations ("THIRD ST.") began to match. What is left
+  includes real questions: `myrtle` lettered "Wall Street", `ingraham`
+  lettered "INGRAM STREET", `lucas-avenue` lettered "LUCAS ST.",
+  `san-pedro` lettered "San Pedro Ave" four times, `castelar` as "Castellar".
+- **The 1908 Orange → Wilshire pair can be written.** The generator holds
+  A → B → A → B since 2026-11-17. A what-if build with the two 1908 rows
+  added and the 1924 row confirmed gives, west of Figueroa: Orange Street by
+  1887 → July 1908; Wilshire Boulevard July 1908 → Dec. 1908; Orange Street
+  Dec. 1908 → Apr. 1924; Wilshire Boulevard Apr. 1924 →. The rows are still
+  unwritten: which document carries them is the open question in the headers
+  of `lah-1908-07-14` and `lah-1908-12-05` (ROADMAP §2).
 
 ---
 

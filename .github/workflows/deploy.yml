@@ -53,7 +53,8 @@ jobs:
           git diff --exit-code -- generated/streets-data.js generated/search-index.js \
             || { echo "::error::committed generated/streets-data.js / generated/search-index.js differ from a fresh build — run 'node tools/generate.js' and commit the result"; exit 1; }
       # The suites that need no browser (tests/README.md): the geometry core,
-      # the map tool's review model and the names tool's file surgery. Seconds
+      # the map tool's review model, the names tool's file surgery and the
+      # generator's timeline. Seconds
       # to run, and they read only committed files. The Playwright suites
       # (browser-test, names-browser-test, preview-test) are not run here.
       - name: Test suites (no browser)
@@ -61,6 +62,7 @@ jobs:
           node tests/test-doc-geometry.js
           node tests/test-review.js
           node tests/test-names-tool.js
+          node tests/test-timeline.js
 
   deploy:
     needs: check

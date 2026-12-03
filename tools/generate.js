@@ -185,14 +185,19 @@ function ordinalSuffix(n) {
 const NUMS = Array.from({ length: 99 }, (_, i) => i + 1);
 const ORDINALS = NUMS.map(n => [ordinalSuffix(n), cap(ordinalWord(n))]);
 const NUMWORDS = NUMS.map(n => [String(n), cap(cardinalWord(n))]);
-const TYPE_ABBR = { "St": "Street", "Ave": "Avenue", "Av": "Avenue", "Blvd": "Boulevard",
+const TYPE_ABBR = { "St": "Street", "Str": "Street", "Ave": "Avenue", "Av": "Avenue", "Blvd": "Boulevard",
   "Ct": "Court", "Dr": "Drive", "Pl": "Place", "Rd": "Road", "Ln": "Lane", "Wy": "Way",
   "Hwy": "Highway", "Ter": "Terrace", "Terr": "Terrace" };
 
+// Matched without regard to case: a sheet letters "THIRD ST.", and until
+// 2026-11-17 only "St" was an abbreviation, so every capitalised label was
+// reported as matching no recorded spelling (190 lines of it, hiding the
+// handful that are real: "Georgie Street.", "Alameda Strt.").
+const TYPE_ABBR_LC = Object.fromEntries(Object.entries(TYPE_ABBR).map(([a, w]) => [a.toLowerCase(), w.toLowerCase()]));
 // Canonical token form: expand type abbreviations, numerals for ordinals.
 function canonTokens(name) {
   return name.replace(/[.,]/g, "").split(/\s+/).map(t => {
-    if (TYPE_ABBR[t]) return TYPE_ABBR[t].toLowerCase();
+    if (TYPE_ABBR_LC[t.toLowerCase()]) return TYPE_ABBR_LC[t.toLowerCase()];
     for (const [num, word] of ORDINALS) if (t.toLowerCase() === word.toLowerCase()) return num;
     for (const [num, word] of NUMWORDS) if (t.toLowerCase() === word.toLowerCase()) return num;
     return t.toLowerCase();
@@ -737,151 +742,247 @@ function mergeTimelines(A, B) {
 }
 
 // ---------------------------------------------------------------------------
-// Timeline for one elementary interval (§6.2): per entity, presence runs
-// from earliest sighting to latest, gap-filled; change rows pin transitions.
-// Spelling periods expand into one timeline period per form in force.
+// Timeline for one elementary interval (§6.2): a walk through its dated
+// evidence, in date order.
+//
+// Until 2026-11-17 this worked name by name: one bracket per entity, from its
+// earliest evidence to its latest, with a special case bolted on for a name
+// that recurs around another (revival) and another for spelling periods. A
+// bracket cannot say "A, then B, then A, then B" (the 1908 Orange / Wilshire
+// repeal), and the spelling-period case dated every period from the entity's
+// earliest sighting whichever spelling that sighting lettered — Georgia
+// Street's Nevada stretch read "Georgia Street by 1915 → 1889".
+//
+// So the unit is now a RUN: a stretch of time during which one name holds this
+// ground. The evidence is sorted by date and walked once:
+//
+//   * a sighting of the name in force extends the run (the constancy rule);
+//   * a sighting of another name ends the run at "?" and starts a new one
+//     "by" that date — nothing documents when the old name gave way;
+//   * a change row A → B ends A's run and starts B's on its date. If A was not
+//     the name in force, A is implied here up to that date. If B was already
+//     in force by a sighting, the change still pins the date (§6.2: a change
+//     row overrides the inferred bracket);
+//   * the name OSM gives the ground today takes the last run, or gets one of
+//     its own with no start ("arrival on this stretch not directly
+//     documented").
+//
+// A name that comes back gets a second run, which is all a revival is; each
+// is still reported, because a row on the wrong street makes the same shape.
+//
+// ONE EXEMPTION, carried over from the bracket logic: a name that a change row
+// ended, and that never holds this ground again, is not revived by a later
+// sheet that still letters it. That sheet is evidence about itself (a plat
+// surveyed before the ordinance and recorded after), so its sighting is filed
+// with the run the change closed.
+//
+// SPELLING PERIODS (§3) are cut inside a run, from the evidence in that run:
+// each sighting is matched to the spelling it letters, among those whose prose
+// dates admit the sighting's date, so a 1915 "Georgia St" belongs to the
+// spelling that followed Georgia Bell and not to the one that preceded it. A
+// run begins at the spelling its first evidence shows. The prose-dated
+// spellings before that are printed only on ground where this name is the
+// first thing known — never ahead of, or around, another name a document puts
+// there (CLAUDE.md rule 3).
 function timelineFor(streetName, iv) {
-  const states = iv.rows.filter(r => r.kind === "state");
-  const changes = iv.rows.filter(r => r.kind === "change")
-    .sort((x, y) => cmp(dkey(x.date), dkey(y.date)));
+  const living = [...new Set(iv.rows.filter(r => r.kind === "state" && r.osm).map(r => r.entity))];
 
-  const present = new Map(); // entity -> {sightings:[], opens:[], closes:[]}
-  const get = id => { if (!present.has(id)) present.set(id, { sightings: [], opens: [], closes: [] }); return present.get(id); };
-  for (const s of states) get(s.entity).sightings.push(s);
-  for (const c of changes) {
-    if (c.from === c.to) { get(c.from).respells = get(c.from).respells || []; get(c.from).respells.push(c); }
-    else { get(c.to).opens.push(c); get(c.from).closes.push(c); }
-  }
+  // --- the evidence, in date order ----------------------------------------
+  const ev = [], seen = new Set();
+  iv.rows.forEach((r, idx) => {
+    if (r.kind === "state" && !r.osm)
+      ev.push({ k: dkey(docDate(r.doc)), rank: 0, late: living.includes(r.entity) ? 1 : 0, idx,
+                type: "sight", entity: r.entity, row: r });
+    else if (r.kind === "change") {
+      // One change can be placed here more than once (an unqualified change is
+      // derived from every row that put its old name on this ground).
+      const id = [r.from, r.to, r.date, r.doc.id, r.toForm || ""].join("|");
+      if (seen.has(id)) return;
+      seen.add(id);
+      ev.push(r.from === r.to
+        ? { k: dkey(r.date), rank: 1, late: 0, idx, type: "respell", entity: r.from, row: r }
+        : { k: dkey(r.date), rank: 2, late: 0, idx, type: "change", from: r.from, to: r.to, row: r });
+    }
+  });
+  // On one date: what is lettered comes before what is enacted, and the name
+  // the ground bears today is read last.
+  ev.sort((x, y) => cmp(x.k, y.k) || x.rank - y.rank || x.late - y.late || x.idx - y.idx);
 
-  // Dated evidence per entity on this interval (non-OSM sightings and the
-  // changes that open it), for the revival test below.
-  const evid = new Map();
-  for (const [ent, info] of present)
-    evid.set(ent, info.sightings.filter(s => !s.osm).map(s => dkey(docDate(s.doc)))
-      .concat(info.opens.map(c => dkey(c.date))).sort());
+  // --- the walk -------------------------------------------------------------
+  const runs = [];
+  let cur = null;
+  const open = (entity, o) => {
+    cur = { entity, sightings: [], respells: [], start: null, startKind: "unknown", startDoc: null,
+            open: null, end: "?", endKind: "unknown", endDoc: null, close: null, ...o };
+    runs.push(cur);
+    return cur;
+  };
+  const lastRunOf = id => { for (let i = runs.length - 1; i >= 0; i--) if (runs[i].entity === id) return runs[i]; return null; };
+  const comesBack = (id, i) => living.includes(id) ||
+    ev.slice(i + 1).some(e => e.type === "change" && e.to === id);
+  const sightStart = s => ({ start: docDate(s.doc), startKind: s.attests === "planned-on" ? "exact" : "by", startDoc: s.doc });
 
-  const periods = [];
-  for (const [ent, info] of present) {
-    const e = entities[ent];
-    const sight = info.sightings.slice().sort((x, y) => cmp(dkey(docDate(x.doc)), dkey(docDate(y.doc))));
-    const nonOsm = sight.filter(s => !s.osm);
-    const hasOsm = sight.some(s => s.osm);
-    const open = info.opens.sort((x, y) => cmp(dkey(x.date), dkey(y.date)))[0] || null;
-    const close = info.closes.sort((x, y) => cmp(dkey(x.date), dkey(y.date)))[0] || null;
-
-    // Presence bracket.
-    let start, startKind, startDoc = null;
-    if (open) { start = open.date; startKind = "change"; startDoc = open.doc; }
-    else if (nonOsm.length) {
-      const s0 = nonOsm[0];
-      start = docDate(s0.doc);
-      startKind = s0.attests === "planned-on" ? "exact" : "by";
-      startDoc = s0.doc;
-    } else if (close || (info.respells && info.respells.length)) {
-      // Presence implied by a transition out of (or within) this name; the
-      // prose-dated first spelling period may supply an earlier start below.
-      start = null; startKind = "unknown";
-    } else if (hasOsm) { start = null; startKind = "unknown"; }
-    else continue;
-
-    let end, endKind, endDoc = null;
-    if (close) { end = close.date; endKind = "change"; endDoc = close.doc; }
-    else if (hasOsm) { end = null; endKind = "current"; }
-    else { end = "?"; endKind = "unknown"; }
-
-    // Expand into spelling periods (most entities have exactly one).
-    const sps = e.spellings;
-    if (sps.length === 1) {
-      // A prose-dated spelling (§3 exception) can supply the start when no
-      // rows do — e.g. an entity known only from prose plus the change row
-      // that ended it.
-      if (start === null && sps[0].from) { start = sps[0].from; startKind = "prose"; }
-
-      // REVIVAL (MODEL-SPEC §12, decided 2026-08-24: a revived name resumes
-      // its old entity; built 2026-09-17). This name has dated evidence here
-      // BEFORE another name's, and again AFTER it — NINTH on the 1849 survey,
-      // Moran's Lane on the 1873 lots, NINTH on the 1893 tract; or Wall in
-      // 1884, Myrtle in 1886, then the 1893 ordinance making Myrtle Wall. One
-      // bracket would swallow the intervening name and end the timeline in it.
-      // So: two periods — the earlier one ending "?" (nothing documents when
-      // it gave way), the later one starting from the change that brought the
-      // name back, else "by" its next sighting, else undated (the base map
-      // alone says it is back). The same shape is also what a row on the
-      // WRONG street looks like, so every split is reported for a human eye.
-      const mine = evid.get(ent), others = [...evid].filter(([id]) => id !== ent).flatMap(([, ks]) => ks).sort();
-      const first = mine[0];
-      const intruder = first === undefined ? undefined : others.find(k => k > first);
-      const laterOpen = intruder && open && dkey(open.date) > intruder ? open : null;
-      const laterSight = intruder ? nonOsm.find(s0 => dkey(docDate(s0.doc)) > intruder) : null;
-      const comesBack = intruder && (laterOpen || laterSight || (hasOsm && end === null));
-      if (comesBack && !(close && dkey(close.date) <= intruder)) {
-        const form = sps[0].forms[0];
-        const firstSight = nonOsm[0];
-        const s1 = laterOpen ? (firstSight ? docDate(firstSight.doc) : start) : start;
-        const k1 = laterOpen ? (firstSight ? (firstSight.attests === "planned-on" ? "exact" : "by") : startKind) : startKind;
-        const before = sight.filter(s0 => !s0.osm && dkey(docDate(s0.doc)) <= intruder);
-        periods.push(mkPeriod(ent, form, s1, k1, "?", "unknown",
-          { sightings: before, open: laterOpen ? null : open, close: null, startDoc: firstSight ? firstSight.doc : startDoc,
-            endDoc: null, proseSource: sps[0].source || null, revived: "earlier" }));
-        let s2 = null, k2 = "unknown", d2 = null;
-        if (laterOpen) { s2 = laterOpen.date; k2 = "change"; d2 = laterOpen.doc; }
-        else if (laterSight) { s2 = docDate(laterSight.doc); k2 = laterSight.attests === "planned-on" ? "exact" : "by"; d2 = laterSight.doc; }
-        const after = sight.filter(s0 => s0.osm || dkey(docDate(s0.doc)) > intruder);
-        periods.push(mkPeriod(ent, form, s2, k2, end, endKind,
-          { sightings: after, open: laterOpen, close, startDoc: d2, endDoc, proseSource: sps[0].source || null, revived: "resumed" }));
-        const between = [...evid].filter(([id, ks]) => id !== ent && ks.some(k => k > first && (s2 === null || k < dkey(s2)))).map(([id]) => displayForm(entities[id]));
-        report.revived.push(`${streetName} [${iv.a.toFixed(4)}–${iv.b.toFixed(4)}]: ${form} (${dyear(s1 || "????")}) → ${between.join(", ")} → ${form} (${s2 ? dyear(s2) : "undated"}) — a revived name, or a row on the wrong street`);
-        continue;
-      }
-      periods.push(mkPeriod(ent, sps[0].forms[0], start, startKind, end, endKind,
-        { sightings: sight, open, close, startDoc, endDoc, proseSource: sps[0].source || null }));
+  ev.forEach((e, i) => {
+    if (e.type === "sight") {
+      const s = e.row;
+      if (cur && cur.entity === e.entity) { cur.sightings.push(s); return; }
+      const prev = lastRunOf(e.entity);
+      if (prev && prev.endKind === "change" && !comesBack(e.entity, i)) { prev.sightings.push(s); return; }
+      open(e.entity, { ...sightStart(s), sightings: [s] });
+    } else if (e.type === "respell") {
+      if (!(cur && cur.entity === e.entity)) open(e.entity, {});
+      cur.respells.push(e.row);
     } else {
-      // Boundaries between spelling periods: respell pins first, then prose
-      // dates authored on the periods themselves (§3 prose exception).
-      const bounds = []; // between sps[i] and sps[i+1]
-      const respells = (info.respells || []).slice().sort((x, y) => cmp(dkey(x.date), dkey(y.date)));
-      let ri = respells.length - 1;
-      for (let i = sps.length - 2; i >= 0; i--) {
-        let bnd = null;
-        // A respell whose toForm matches sps[i+1] pins this boundary.
-        const r = respells[ri];
-        if (r && r.toForm && sps[i + 1].forms.some(f => formMatches(r.toForm, f))) { bnd = { date: r.date, kind: "change", doc: r.doc }; ri--; }
-        else if (sps[i + 1].from) bnd = { date: sps[i + 1].from, kind: "prose", source: sps[i + 1].source };
-        else if (sps[i].until) bnd = { date: sps[i].until, kind: "prose", source: sps[i].source };
-        bounds[i] = bnd;
-      }
-      let cursorStart = start, cursorKind = startKind;
-      if (cursorStart === null && sps[0].from) { cursorStart = sps[0].from; cursorKind = "prose"; }
-      for (let i = 0; i < sps.length; i++) {
-        const isLast = i === sps.length - 1;
-        const bnd = bounds[i];
-        const pEnd = isLast ? end : (bnd ? bnd.date : "?");
-        const pEndKind = isLast ? endKind : (bnd ? bnd.kind : "unknown");
-        periods.push(mkPeriod(ent, sps[i].forms[0], cursorStart, cursorKind, pEnd, pEndKind,
-          { sightings: sight, open: i === 0 ? open : (bounds[i - 1] && bounds[i - 1].kind === "change" ? { date: bounds[i - 1].date, doc: bounds[i - 1].doc, respell: true } : null),
-            close: isLast ? close : null, startDoc, endDoc: isLast ? endDoc : null,
-            proseSource: sps[i].source || null, spellingIndex: i,
-            // The bracket the spelling periods share, so an unpinned later
-            // spelling ("?"–"?") sorts with its entity rather than after the
-            // current name (Bixel's Lafayette Street / Lafayette Avenue, 2026-09-17).
-            bracketStart: start }));
-        cursorStart = pEnd === "?" ? null : pEnd;
-        cursorKind = bnd ? bnd.kind : "unknown";
+      const c = e.row, pin = { end: c.date, endKind: "change", endDoc: c.doc, close: c };
+      const start = { start: c.date, startKind: "change", startDoc: c.doc, open: c };
+      if (cur && cur.entity === e.from) {
+        Object.assign(cur, pin);
+        open(e.to, start);
+      } else if (cur && cur.entity === e.to && !cur.open) {
+        // The new name is already lettered here. The change still dates the
+        // transition; the old name is the run before, or implied.
+        const before = runs[runs.length - 2];
+        if (before && before.entity === e.from && before.endKind === "unknown") Object.assign(before, pin);
+        else runs.splice(runs.length - 1, 0, { entity: e.from, sightings: [], respells: [], start: null,
+          startKind: "unknown", startDoc: null, open: null, ...pin });
+        Object.assign(cur, start);
+      } else if (cur && cur.entity === e.to) {
+        // Already brought here by an earlier change. The same renaming told by
+        // a second document (the ordinance and the paper that reported it) is
+        // corroboration; a different one adds nothing to the order of names on
+        // this ground, and is said so.
+        if (cur.open.from !== e.from) report.notes.push(`${streetName} [${iv.a.toFixed(4)}–${iv.b.toFixed(4)}]: ${c.doc.id} renames ` +
+          `${e.from} → ${e.to}, but ${e.to} already holds this ground by ${cur.open.doc.id} — the later row is not drawn`);
+      } else {
+        // Another name, or nothing, is in force: the old name is implied here
+        // up to the change.
+        open(e.from, pin);
+        open(e.to, start);
       }
     }
+  });
+  for (const id of living) {
+    if (!(cur && cur.entity === id)) open(id, {});
+    cur.sightings.push(...iv.rows.filter(r => r.kind === "state" && r.osm && r.entity === id));
+    cur.end = null; cur.endKind = "current";
   }
 
-  // Order by effective date; on a tie (a transition day), the period ENDING
-  // that day precedes the one beginning.
-  periods.sort((x, y) => {
-    const key = p => p.start ? dkey(p.start)
-      : (p.ctx.bracketStart ? dkey(p.ctx.bracketStart) : (p.end && p.end !== "?" ? dkey(p.end) : "9999"));
-    const endsAt = p => p.end && p.end !== "?" && dkey(p.end) === key(p) ? 0 : 1;
-    const kx = key(x), ky = key(y);
-    if (kx !== ky) return kx < ky ? -1 : 1;
-    return endsAt(x) - endsAt(y);
+  // --- runs to periods, cutting spelling periods inside each run ------------
+  const periods = [];
+  runs.forEach((run, ri) => {
+    const earlier = runs.slice(0, ri).filter(r => r.entity === run.entity);
+    const later = runs.slice(ri + 1).some(r => r.entity === run.entity);
+    const revived = earlier.length ? "resumed" : later ? "earlier" : undefined;
+    for (const p of spellingPeriods(run, ri === 0)) {
+      if (revived) p.ctx.revived = revived;
+      periods.push(p);
+    }
+    if (earlier.length) {
+      const was = earlier[earlier.length - 1], e = entities[run.entity];
+      const between = [...new Set(runs.slice(runs.indexOf(was) + 1, ri).map(r => displayForm(entities[r.entity])))];
+      const form = e.spellings[0].forms[0];
+      report.revived.push(`${streetName} [${iv.a.toFixed(4)}–${iv.b.toFixed(4)}]: ${form} (${dyear(was.start || "????")}) → ` +
+        `${between.join(", ")} → ${form} (${run.start ? dyear(run.start) : "undated"}) — a revived name, or a row on the wrong street`);
+    }
   });
   return periods;
+}
+
+// One run of one name → its spelling periods (§3). Almost every entity has a
+// single spelling and this returns one period.
+function spellingPeriods(run, firstOnGround) {
+  const e = entities[run.entity], sps = e.spellings, n = sps.length;
+  const proseStart = j => firstOnGround && sps[j].from ? { start: sps[j].from, startKind: "prose" } : null;
+  if (n === 1) {
+    const st = run.start === null && proseStart(0) || { start: run.start, startKind: run.startKind };
+    return [mkPeriod(run.entity, sps[0].forms[0], st.start, st.startKind, run.end, run.endKind,
+      { sightings: run.sightings, open: run.open, close: run.close, startDoc: run.startDoc,
+        endDoc: run.endDoc, proseSource: sps[0].source || null })];
+  }
+
+  // Which spelling does a piece of evidence show? Those whose forms it letters,
+  // narrowed to those whose prose dates admit its date. A year-only prose date
+  // admits the whole of that year on both sides of it.
+  const lo = d => dkey(d), hi = d => (d + "-12-31").slice(0, 10);
+  const untilOf = j => sps[j].until || (sps[j + 1] && sps[j + 1].from) || null;
+  const admits = (j, k) => (!sps[j].from || k >= lo(sps[j].from)) && (!untilOf(j) || k <= hi(untilOf(j)));
+  const all = sps.map((_, j) => j);
+  const shows = (forms, k) => {
+    const byForm = forms ? all.filter(j => forms.some(w => sps[j].forms.some(f => formMatches(w, f)))) : all;
+    const pool = byForm.length ? byForm : all;
+    const byDate = pool.filter(j => admits(j, k));
+    return byDate.length ? byDate : pool;
+  };
+  const items = [];
+  if (run.open) items.push({ k: dkey(run.open.date), rank: 0, forms: run.open.toForm ? [run.open.toForm] : null });
+  for (const s of run.sightings) if (!s.osm)
+    items.push({ k: dkey(docDate(s.doc)), rank: 1, forms: asWrittenForms(s.asWritten), s });
+  for (const c of run.respells) items.push({ k: dkey(c.date), rank: 2, forms: c.toForm ? [c.toForm] : null, c });
+  items.sort((x, y) => cmp(x.k, y.k) || x.rank - y.rank);
+
+  // parts[j] = what the run shows of spelling j, and how spelling j began.
+  const parts = new Map();
+  let at = null;
+  const begin = (j, bnd) => { parts.set(j, { sightings: [], bnd }); at = j; };
+  for (const it of items) {
+    const c = shows(it.forms, it.k);
+    if (at === null) begin(Math.min(...c), null);
+    else if (!c.includes(at) || it.c) {
+      const up = c.filter(j => j > at);
+      if (up.length) begin(Math.min(...up), it.c
+        ? { date: it.c.date, kind: "change", doc: it.c.doc }
+        : { date: docDate(it.s.doc), kind: it.s.attests === "planned-on" ? "exact" : "by", doc: it.s.doc, sighted: true });
+    }
+    if (it.s) parts.get(at).sightings.push(it.s);
+  }
+
+  // The spellings this run spans. It begins at the first one it shows — or,
+  // with nothing dated, at the entity's first spelling where this name is the
+  // first thing known of the ground, and at its last spelling otherwise. It
+  // runs to the entity's last spelling (a name dies as it was last spelled),
+  // short of any spelling whose prose date is after the run was closed.
+  const shown = [...parts.keys()];
+  const from = shown.length ? shown[0] : firstOnGround ? 0 : n - 1;
+  let to = n - 1;
+  if (run.endKind === "change")
+    while (to > Math.max(from, ...shown) && sps[to].from && lo(sps[to].from) > dkey(run.end)) to--;
+
+  // How spelling j began, when the run was already under way.
+  const boundary = j => {
+    const p = parts.get(j);
+    if (p && p.bnd) return p.bnd;
+    if (sps[j].from) return { date: sps[j].from, kind: "prose" };
+    if (sps[j - 1].until) return { date: sps[j - 1].until, kind: "prose" };
+    return null;
+  };
+  const out = [];
+  for (let j = from; j <= to; j++) {
+    const p = parts.get(j), first = j === from, last = j === to;
+    const bIn = first ? null : boundary(j), bOut = last ? null : boundary(j + 1);
+    let st;
+    if (first) st = run.start === null && proseStart(j) || { start: run.start, startKind: run.startKind };
+    else st = bIn ? { start: bIn.date, startKind: bIn.kind } : { start: null, startKind: "unknown" };
+    // A spelling that gives way to one first seen on a later sheet ends "?":
+    // the sheet dates the new spelling, not the moment of the change.
+    const en = last ? { end: run.end, endKind: run.endKind }
+      : bOut && !bOut.sighted ? { end: bOut.date, endKind: bOut.kind } : { end: "?", endKind: "unknown" };
+    const sightings = (p ? p.sightings : []).concat(last ? run.sightings.filter(s => s.osm) : []);
+    out.push(mkPeriod(run.entity, sps[j].forms[0], st.start, st.startKind, en.end, en.endKind,
+      { sightings,
+        // Every sighting of the NAME in this run, whichever spelling it shows:
+        // between "Lafayette St" in 1875 and "Lafayette Ave" in 1883 the name
+        // is known and only its spelling is not (knownFraction counts names).
+        runSightings: run.sightings,
+        open: first ? run.open : bIn && bIn.kind === "change" ? { date: bIn.date, doc: bIn.doc, respell: true } : null,
+        close: last ? run.close : null,
+        startDoc: first ? run.startDoc : bIn && bIn.doc || null,
+        endDoc: last ? run.endDoc : null,
+        proseSource: sps[j].source || null,
+        // Counted from the run's first period, which is the name's ARRIVAL on
+        // this ground whichever spelling it arrived in.
+        spellingIndex: j - from, bracketStart: run.start }));
+  }
+  return out;
 }
 
 function mkPeriod(entity, form, start, startKind, end, endKind, ctx) {
@@ -1083,7 +1184,7 @@ const ERA_START = 1850;
 function knownFraction(seg, tl, nowYear) {
   const iv = [];
   tl.forEach((p, idx) => {
-    const dated = (p.ctx.sightings || []).filter(x => !x.osm)
+    const dated = (p.ctx.runSightings || p.ctx.sightings || []).filter(x => !x.osm)
       .map(x => +dyear(docDate(x.doc)));
     let s = p.start ? +dyear(p.start) : (dated.length ? Math.min(...dated) : null);
     let e = p.end === null ? nowYear

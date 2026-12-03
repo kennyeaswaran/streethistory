@@ -178,6 +178,10 @@ good search — but they are easy to finish at a desk with the sources to hand.
 
 ## 6. Never tried — whole sources this project has not touched
 
+The ones that need no trip (Baist atlases, the citywide wall maps, the WPA
+land-use survey, bird's-eye views, aerial photographs, the Ruxton Plaza map)
+are in SERIAL-SOURCES.md, "Not yet tried".
+
 - **ProQuest Historical Newspapers: *Los Angeles Times*, 1881– .** An entire second
   newspaper; everything so far is the *Herald* (CDNC) and the *Express*. UCI
   licenses it, so it is a home resource with a UCI login; also via LAPL.

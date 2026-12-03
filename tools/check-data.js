@@ -73,7 +73,13 @@ function checkEntry(id, v) {
     if (last.until !== null) err(id, "nameHistory must end with the current name (until: null)");
     if (v.nameHistory.length >= 2 && !v.categories.includes("renamed")) warn(id, "has nameHistory but no 'renamed' category");
     const HOWS = ["origin", "extension", "renaming", "transfer"];
+    // A period cannot end before it starts. The generator printed "Georgia
+    // Street by 1915 → 1889" for two months before anyone read it (2026-11);
+    // the year is all that is compared, since that is all both ends always have.
+    const yearOf = t => { const m = /\b(1[5-9]\d\d|20\d\d)\b/.exec(String(t == null ? "" : t)); return m ? +m[1] : null; };
     v.nameHistory.forEach((h, j) => {
+      if (yearOf(h.from) !== null && yearOf(h.until) !== null && yearOf(h.from) > yearOf(h.until))
+        err(id, `nameHistory[${j}] "${h.name}" ends (${h.until}) before it starts (${h.from})`);
       if (h.how !== undefined && !HOWS.includes(h.how))
         err(id, `nameHistory[${j}].how "${h.how}" — must be one of ${HOWS.join("/")}`);
     });

@@ -261,8 +261,15 @@ as *Wilshire July 1908 → Dec. 1908 | Orange Dec. 1908 → July 1908* and the 1
 Orange lettering disappeared; the revival check did not fire. **The generator
 cannot hold A → B → A → B on one stretch.** The 1924 row is written (Orange by
 1878 → Wilshire Apr. 1924, correct); `lah-1908-07-14` and `lah-1908-12-05` are
-ready but not written until `tools/generate.js` can give a name two separate
-periods in that shape. The Orange → Wilshire pilot below meets the same wall.
+ready but not written.
+
+**The wall is gone (2026-11-17).** The timeline is now a walk through dated
+evidence (MODEL-SPEC §6.2) and holds any number of periods for one name. A
+what-if build with the two 1908 rows added gives Orange → Wilshire (July
+1908) → Orange (Dec. 1908) → Wilshire (Apr. 1924) and keeps the 1878
+lettering; `tests/test-timeline.js` has the case. What is left is the
+decision this section is about: which document, or which proceeding, carries
+the rows.
 
 ### What can happen without the tool
 
@@ -482,8 +489,8 @@ MODEL-SPEC §§4–5 and CLAUDE.md's broken-rules list stay as they are.
 2. **Legacy cleanup** (§11), and the decision whether `tools/check-legacy.js`
    has done its job.
 3. **The Orange → Wilshire proceeding, written by hand** (§2) — a day, and it
-   settles the shape before anything is built to it. It needs the A → B → A → B
-   fix (§2) to carry the 1908 pair.
+   settles the shape before anything is built to it. The A → B → A → B fix it
+   needed for the 1908 pair is in (2026-11-17).
 4. **§1 Step A**, display unit vs evidence unit — the largest single
    improvement to the map for the least risk to the claims.
 5. **`documents.js` and the coverage layer** (§3, first step).

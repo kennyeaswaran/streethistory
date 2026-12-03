@@ -12,8 +12,8 @@ real OSM geometry. Prototype coverage: Downtown Los Angeles. Static site
 `data/names.js` + `documents/` — never edited by hand), deployed to GitHub Pages,
 where a push runs four gates (`tools/check-data.js --require-generated`,
 `tools/check-model.js`, a regeneration check that fails if the committed
-`generated/streets-data.js` differs from a fresh build, and the test suites
-that need no browser) and deploys only if all pass. What is deployed is the
+`generated/streets-data.js` differs from a fresh build, and the four test
+suites that need no browser) and deploys only if all pass. What is deployed is the
 site — `index.html` and the four files it loads — not the repository
 (handbook/PUBLISHING.md).
 
@@ -393,6 +393,15 @@ keeps every one of its entries subsumed or accepted.
   encode it in folder names, and do not move folders between an inbox /
   in-progress / done tree — the paths inside each file are project-relative
   and every move breaks them.
+- **The timeline is a walk through dated evidence** (2026-11-17; MODEL-SPEC
+  §6.2, `timelineFor` in `tools/generate.js`). One name can hold a stretch
+  any number of times, so a renaming, its repeal and the renaming again can
+  be written; spelling periods are cut from the evidence on the ground, and a
+  spelling's prose dates print only where that name is the first thing known.
+  `node tests/test-timeline.js` runs the function itself on made-up evidence
+  and is a deploy gate; `tools/check-data.js` refuses a period that ends
+  before it starts. If you change the generator's timeline, add the case
+  there first.
 - **A named way that is not a street goes in `NOT_STREETS`** (2026-11-16;
   `data/site-config.js`, whose comment has the reasoning). The generator, the
   map, the map tool and the coverage report all skip those ways, so a station

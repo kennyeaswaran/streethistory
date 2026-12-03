@@ -46,7 +46,7 @@ The deploy runs four gates before it uploads anything:
    it — those rows are dropped and listed in `generated/report.md` and the
    Actions log; a generator that crashes mid-run does.
 4. **The test suites that need no browser** — `tests/test-doc-geometry.js`,
-   `tests/test-review.js`, `tests/test-names-tool.js`. A change to a tool that
+   `tests/test-review.js`, `tests/test-names-tool.js`, `tests/test-timeline.js`. A change to a tool that
    breaks one holds the site back, so run them before pushing a tool change
    (tests/README.md).
 
