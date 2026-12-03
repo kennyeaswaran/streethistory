@@ -287,8 +287,10 @@ keeps every one of its entries subsumed or accepted.
   generator; right on the map, and ROADMAP §9 has the fix. *Unconfirmed
   rows* are listed by document in `generated/report.md`, with what to open;
   the textual ones wait for the review tool (ROADMAP §2, decided that day).
-  *The browser suites run in GitHub Actions* (the `browser` job; not a gate
-  yet).
+  *The browser suites run in GitHub Actions*
+  (`.github/workflows/browser-tests.yml`: only when the code they test
+  changes, and not a gate; its `paths` list must name any new file a suite
+  or a tool starts to read).
 - **Reading a sheet is routine now.** A human aligns and traces coverage, an AI
   pass reads rows off the render plus `<id>-streets.json`, a human confirms and
   sweeps. MR066-035 is the sheet to test a new assistant on: its "Third St" is
@@ -323,8 +325,8 @@ keeps every one of its entries subsumed or accepted.
   tests/test-doc-geometry.js` (pure geometry), `node tests/test-review.js` (the review
   model, extracted from the page rather than copied so it cannot drift), and
   `node tests/browser-test.js` (the real page in Playwright — which is NOT installed
-  on Kenny's machine, so that one runs in the assistant's sandbox, and on every
-  push in GitHub Actions since 2026-12-03). Two bugs
+  on Kenny's machine, so that one runs in the assistant's sandbox, and in
+  GitHub Actions since 2026-12-03 when a push changes the code it tests). Two bugs
   that shipped were invisible to anything but the third: a stylesheet rule that
   hid the review panel and every popup, and stale indices that made buttons
   silently do nothing. **If you change the tool, run the browser suite —

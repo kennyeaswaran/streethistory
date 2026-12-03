@@ -16,8 +16,12 @@ screenshot (`review-mode.png`, `preview-colours.png`) in the working directory.
 | `preview-test.js` | `index.html` over the generated data: reads the polyline colours back (all three colour schemes), and drives the search box and permalinks | `index.html`, `tools/generate.js` | Playwright + `npm install leaflet@1.9.4 --no-save` (sandbox) |
 
 Kenny's machine has no Playwright, so the last three run in an assistant's
-sandbox, and since 2026-12-03 on every push in GitHub Actions (the `browser`
-job in `.github/workflows/deploy.yml`, which does not gate the deploy yet).
+sandbox, and since 2026-12-03 in GitHub Actions
+(`.github/workflows/browser-tests.yml`). That workflow runs only when a push
+changes the code these suites test, and it does not gate the deploy. **If a
+suite starts reading a new file, or a tool starts loading one, add it to the
+`paths` list at the top of that workflow**, or the suite will not run when
+that file changes.
 They need `utilities/project-info.json`, which is gitignored (the launchers
 write it, and the CI job writes its own). Without it, four failures come from
 the sandbox, not the code: browser-test's "every file the page asks for

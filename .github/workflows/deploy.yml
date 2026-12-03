@@ -18,8 +18,9 @@ concurrency:
 # deprecated: every action went to its current major (they run on GitHub's
 # Node 24 runtime) and the scripts' own Node went from 20 to 22. Node 22 is
 # what every checker, the generator and the test suites were run on that day;
-# its support ends in spring 2027, and 24 is the next step (untried). See handbook/PUBLISHING.md, "When the
-# Actions run shows warnings".
+# its support ends in spring 2027, and 24 is the next step (untried). See
+# handbook/PUBLISHING.md, "When the Actions run shows warnings".
+# browser-tests.yml carries the same versions: raise them in both files.
 jobs:
   # Four gates; any failure blocks deployment. Since the 2026-09-19 switchover
   # streets-data.js is the generator's output, committed alongside the
@@ -62,51 +63,15 @@ jobs:
       # the map tool's review model, the names tool's file surgery and the
       # generator's timeline. Seconds
       # to run, and they read only committed files. The Playwright suites
-      # (browser-test, names-browser-test, preview-test) run in the `browser`
-      # job below, which does not gate the deploy.
+      # (browser-test, names-browser-test, preview-test) have their own
+      # workflow, browser-tests.yml, which runs only when the code they test
+      # changes and does not gate the deploy.
       - name: Test suites (no browser)
         run: |
           node tests/test-doc-geometry.js
           node tests/test-review.js
           node tests/test-names-tool.js
           node tests/test-timeline.js
-
-  # The three suites that need a browser (tests/README.md): the map tool, the
-  # names tool and the public map, each driven in Chromium. They read fixtures
-  # and the committed generated data, never the corpus, and fetch no map tiles.
-  #
-  # NOT A GATE YET. `deploy` needs only `check`, so a failure here is a red X
-  # on the commit and the site still publishes. Written 2026-12-03 against a
-  # sandbox set up the same way (a fresh npm install, a project-info.json
-  # naming a different folder) but never run on GitHub before it was pushed.
-  # Once it has been green for a few pushes, add `browser` to deploy's `needs`.
-  browser:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-      # --no-save: the project has no package.json, and node_modules/ is
-      # gitignored. Leaflet stands in for the CDN copy in preview-test.
-      - name: Install Playwright and Leaflet
-        run: |
-          npm install --no-save --no-audit --no-fund playwright@1.63.0 leaflet@1.9.4
-          npx playwright install --with-deps chromium
-      # utilities/project-info.json is gitignored: the launchers write it on
-      # Kenny's machine, and the tools read it to name the folder to connect.
-      - name: Write project-info.json
-        run: |
-          printf '{ "folder": "%s", "path": "%s", "note": "written by the CI job" }\n' \
-            "$(basename "$GITHUB_WORKSPACE")" "$GITHUB_WORKSPACE" > utilities/project-info.json
-      - name: Map tool (tests/browser-test.js)
-        run: node tests/browser-test.js
-      - name: Names tool (tests/names-browser-test.js)
-        if: success() || failure()
-        run: node tests/names-browser-test.js
-      - name: Public map (tests/preview-test.js)
-        if: success() || failure()
-        run: node tests/preview-test.js
 
   deploy:
     needs: check
