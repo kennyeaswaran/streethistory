@@ -272,8 +272,24 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
   {
     // Confirming a row must not quietly re-derive the alignment: the placement
     // the tool holds cannot represent everything a 3-point affine fit can, so a
-    // round trip moves it a metre or two, every time it is written.
+    // hand-made fit with shear in it would lose the shear. (The "metre or two,
+    // every time" this comment used to blame on that was a different thing:
+    // the scale was restored with the wrong yardstick, fixed 2026-12-02 in
+    // data/doc-geometry.js. The next check is the one that sees it.)
     const stored = await page.evaluate(() => loadedDoc.alignment.points);
+
+    // Opening a document must put the scan back where it was saved. Every
+    // pixel a review session writes goes through this placement, and the
+    // generator reads the stored alignment, so the two have to agree.
+    const offM = await page.evaluate(() => Math.max(...controlPoints().map((p, i) => {
+      const s = loadedDoc.alignment.points[i];
+      return Math.hypot((p.ll[0] - s.ll[0]) * 110540,
+                        (p.ll[1] - s.ll[1]) * 111320 * Math.cos(s.ll[0] * Math.PI / 180));
+    })));
+    ok("a reopened scan sits within 0.2 m of its saved corners", offM < 0.2,
+       `${offM.toFixed(2)} m`);
+    ok("the sidecar takes the stored alignment too, when it is untouched",
+       await page.evaluate(() => alignmentToSave() === loadedDoc.alignment));
     const written = await page.evaluate(() => serialiseDoc(""));
     const missing = stored.filter(p =>
       !written.includes(`ll: [${p.ll[0]}, ${p.ll[1]}]`));
@@ -286,6 +302,10 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
     ok("a nudged alignment is rewritten instead", moved !== written);
     ok("…and the old control points are gone from it",
        stored.some(p => !moved.includes(`ll: [${p.ll[0]}, ${p.ll[1]}]`)));
+    ok("…and the sidecar gets the same new corners as the document",
+       await page.evaluate(() => alignmentToSave().points.every(p =>
+         serialiseDoc("").includes(`ll: [${p.ll[0]}, ${p.ll[1]}]`))) &&
+       await page.evaluate(() => alignmentToSave() !== loadedDoc.alignment));
     await page.evaluate(() => { scan.rot -= 0.02; alignmentTouched = false; });
   }
 

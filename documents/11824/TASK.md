@@ -201,15 +201,16 @@ checker. Rows stay `confirmed: false` either way — a human still checks.
 
 ### 7th Street
 
-- `seventh-street` — 7th Street: attested on 7th Street by another sheet; carries the street's present name; ink seen: “7TH ST.”, “7TH STREET”, “7th ST”, “7th Street”, “CALLE 7a”, “SEVENTH ST”, “SEVENTH ST.”, “SEVENTH STR.”, “SEVENTH STREET”, “Seventh St”, “Seventh St.”, “Seventh Street”, “Seventh Street.” [11824, mr003-016, mr003-569, mr006-033, mr006-039, mr011-063, mr013-091, mr014-034, mr015-052, mr018-025, mr018-092, mr021-046, mr030-009-p1, mr030-009-p2, mr053-068, mr053-071, mr054-051, mr055-081, mr066-064, mr070-084, tr0001-046, tr0005-056a, tr0009-100a, tr0011-196, tr0023-054c, tr0718-007-p2, tr1397-017-p5]
+- `seventh-street` — 7th Street: attested on 7th Street by another sheet; carries the street's present name; ink seen: “7TH ST.”, “7TH STREET”, “7th ST”, “7th Street”, “CALLE 7a”, “SEVENTH ST”, “SEVENTH ST.”, “SEVENTH STR.”, “SEVENTH STREET”, “Seventh St”, “Seventh St.”, “Seventh Street”, “Seventh Street.” [11824, mr003-016, mr003-569, mr005-566, mr006-033, mr006-039, mr009-095, mr011-063, mr013-091, mr014-034, mr015-052, mr018-025, mr018-063, mr018-092, mr021-046, mr030-009-p1, mr030-009-p2, mr053-068, mr053-071, mr054-051, mr055-014, mr055-081, mr060-088, mr066-064, mr070-084, mr107-097, tr0001-046, tr0001-072, tr0005-042b, tr0005-056a, tr0009-100a, tr0011-196, tr0014-013b, tr0023-054c, tr0030-069, tr0718-007-p2, tr1397-017-p5]
 
 ### 8th Street
 
-- `eighth-street` — 8th Street: attested on 8th Street by another sheet; carries the street's present name; ink seen: “8TH ST”, “8TH STREET”, “8th St”, “8th St.”, “8th Street”, “CALLE 8a”, “EAST EIGHTH STREET”, “EIGHTH ST”, “EIGHTH ST.”, “EIGHTH STREET”, “Eighth St”, “Eighth St.”, “Eighth Street”, “new 8th Street” [11824, mr003-569, mr011-008, mr018-092, mr021-046, mr026-060, mr029-026, mr029-085, mr053-065, mr053-068, mr054-051, mr055-086, mr070-051, pm017-045, tr0005-156a, tr0007-085, tr0013-048, tr0105-001-p2, tr0141-011]
+- `eighth-street` — 8th Street: attested on 8th Street by another sheet; carries the street's present name; ink seen: “8TH ST”, “8TH STREET”, “8th St”, “8th St.”, “8th Street”, “CALLE 8a”, “EAST EIGHTH STREET”, “EIGHTH ST”, “EIGHTH ST.”, “EIGHTH STREET”, “Eighth St”, “Eighth St.”, “Eighth Street”, “new 8th Street” [11824, mr003-569, mr011-008, mr018-092, mr021-046, mr021-087, mr026-060, mr029-026, mr029-085, mr043-088, mr053-065, mr053-068, mr054-051, mr055-086, mr060-088, mr070-051, pm017-045, tr0001-037, tr0005-042b, tr0005-156a, tr0007-085, tr0012-088a, tr0013-048, tr0014-013b, tr0105-001-p2, tr0141-011]
+- `lincoln-place` — Lincoln Place: attested on 8th Street by another sheet; ink seen: “Lincoln Place” [mr006-193]
 
 ### 9th Street
 
-- `ninth-street` — 9th Street: attested on 9th Street by another sheet; carries the street's present name; ink seen: “9TH STREET”, “9th St.”, “9th Street”, “CALLE 9a”, “East 9th Street”, “NINTH STREET”, “Ninth St.”, “Ninth Street”, “Ninth Street Extension” [11824, mr011-008, mr016-027, mr026-059, mr029-085, mr053-063, mr053-065, mr053-067, mr053-068, mr055-086]
+- `ninth-street` — 9th Street: attested on 9th Street by another sheet; carries the street's present name; ink seen: “9TH STREET”, “9th St.”, “9th Street”, “CALLE 9a”, “East 9th Street”, “NINTH STREET”, “Ninth St.”, “Ninth Street”, “Ninth Street Extension” [11824, mr011-008, mr016-027, mr026-059, mr029-085, mr053-063, mr053-065, mr053-067, mr053-068, mr055-086, tr0005-065]
 - `moran-s-lane` — Moran's Lane: attested on 9th Street by another sheet; ink seen: “Moran's Lane” [11824]
 
 ### Cecelia Street
@@ -218,12 +219,14 @@ checker. Rows stay `confirmed: false` either way — a human still checks.
 
 ### Los Angeles Street
 
-- `los-angeles-street` — Los Angeles Street: attested on Los Angeles Street by another sheet; carries the street's present name; ink seen: “LOS ANGELES ST.”, “LOS ANGELES STREET”, “Los Angeles St.”, “Los Angeles Street” [12017, mr003-146-p2, mr005-005, mr005-110, mr006-378, mr011-063, mr011-094, mr012-026, mr029-026, mr053-016, mr053-063, tr0009-100a]
+- `los-angeles-street` — Los Angeles Street: attested on Los Angeles Street by another sheet; carries the street's present name; ink seen: “LOS ANGELES ST.”, “LOS ANGELES STREET”, “Los Angeles St.”, “Los Angeles Street” [12017, mr003-146-p2, mr005-005, mr005-110, mr006-308, mr006-378, mr011-063, mr011-094, mr012-026, mr029-026, mr039-069, mr053-016, mr053-063, oldplaza1873, tr0005-049b, tr0009-100a, tr0016-005, tr0856-050-p2]
+- `calle-de-los-negros` — Calle De Los Negros: attested on Los Angeles Street by another sheet; ink seen: “CALLE de los NEGROS”, “Calle de los Negros” [oldplaza1873]
 
 ### Main Street (runs straight into Spring Street)
 
-- `main-street-dtla` — Main Street: attested on Main Street by another sheet; attested on Spring Street, which Main Street runs straight into; carries the street's present name; ink seen: “CALLE PRINCIPAL”, “MAIN ST.”, “MAIN STREET”, “Main St.”, “Main Street” [11824, 12017, mr003-038-p2, mr005-105, mr005-110, mr006-378, mr011-094, mr012-026, mr029-026, mr053-016, mr053-063, mr053-068, mr053-069, mr053-071, mr053-073]
-- `los-angeles-street` — Los Angeles Street: attested on Main Street by another sheet; ink seen: “Los Angeles St.” [mr039-069]
+- `main-street-dtla` — Main Street: attested on Main Street by another sheet; attested on Spring Street, which Main Street runs straight into; carries the street's present name; ink seen: “CALLE PRINCIPAL”, “MAIN ST.”, “MAIN STREET”, “Main St”, “Main St.”, “Main Street” [11824, 12017, mr003-038-p2, mr005-105, mr005-110, mr006-378, mr011-094, mr012-026, mr029-026, mr053-016, mr053-063, mr053-068, mr053-069, mr053-071, mr053-073, oldplaza1873, tr0014-033, tr0014-033-1, tr0014-200a]
+- `bath-street-plaza` — Bath Street: attested on Main Street by another sheet; ink seen: “BATH STREET” [oldplaza1873]
+- `san-fernando-st-spring` — San Fernando Street: attested on Spring Street, which Main Street runs straight into; ink seen: “SAN FERNANDO ST.”, “SAN FERNANDO STREET” [tr0009-085, tr0014-033, tr0014-033-1]
 - `spring` — Spring Street: attested on Spring Street, which Main Street runs straight into; ink seen: “CALLE PRIMAVERA”, “SPRING STREET”, “Spring Street” [11824, mr053-067, mr053-068, mr053-069]
 
 ### Maple Avenue
@@ -233,21 +236,22 @@ checker. Rows stay `confirmed: false` either way — a human still checks.
 
 ### Santee Court (runs straight into Santee Street)
 
-- `william` — William Street: attested on Santee Street, which Santee Court runs straight into; ink seen: “William St.”, “William Street” [12017, mr006-378]
 - `botiller-street` — Botiller Street: attested on Santee Street, which Santee Court runs straight into; ink seen: “Botiller Street” [mr029-026]
 - `santee-street` — Santee Street: attested on Santee Street, which Santee Court runs straight into; ink seen: “SANTEE ST.”, “SANTEE STREET”, “Santee Street” [mr011-094, mr053-016, mr053-063]
+- `william-santee` — William Street: attested on Santee Street, which Santee Court runs straight into; ink seen: “William St.”, “William Street” [12017, mr006-378]
 
 ### Santee Street (runs straight into Santee Court)
 
-- `william` — William Street: attested on Santee Street by another sheet; ink seen: “William St.”, “William Street” [12017, mr006-378]
 - `botiller-street` — Botiller Street: attested on Santee Street by another sheet; ink seen: “Botiller Street” [mr029-026]
 - `santee-street` — Santee Street: attested on Santee Street by another sheet; carries the street's present name; ink seen: “SANTEE ST.”, “SANTEE STREET”, “Santee Street” [mr011-094, mr053-016, mr053-063]
+- `william-santee` — William Street: attested on Santee Street by another sheet; ink seen: “William St.”, “William Street” [12017, mr006-378]
 
 ### Spring Street (runs straight into Main Street)
 
+- `san-fernando-st-spring` — San Fernando Street: attested on Spring Street by another sheet; ink seen: “SAN FERNANDO ST.”, “SAN FERNANDO STREET” [tr0009-085, tr0014-033, tr0014-033-1]
+- `main-street-dtla` — Main Street: attested on Spring Street by another sheet; attested on Main Street, which Spring Street runs straight into; ink seen: “CALLE PRINCIPAL”, “MAIN ST.”, “MAIN STREET”, “Main St”, “Main St.”, “Main Street” [11824, 12017, mr003-038-p2, mr005-105, mr005-110, mr006-378, mr011-094, mr012-026, mr029-026, mr053-016, mr053-063, mr053-068, mr053-069, mr053-071, mr053-073, oldplaza1873, tr0014-033, tr0014-033-1, tr0014-200a]
 - `spring` — Spring Street: attested on Spring Street by another sheet; carries the street's present name; ink seen: “CALLE PRIMAVERA”, “SPRING STREET”, “Spring Street” [11824, mr053-067, mr053-068, mr053-069]
-- `main-street-dtla` — Main Street: attested on Spring Street by another sheet; attested on Main Street, which Spring Street runs straight into; ink seen: “CALLE PRINCIPAL”, “MAIN ST.”, “MAIN STREET”, “Main St.”, “Main Street” [11824, 12017, mr003-038-p2, mr005-105, mr005-110, mr006-378, mr011-094, mr012-026, mr029-026, mr053-016, mr053-063, mr053-068, mr053-069, mr053-071, mr053-073]
-- `los-angeles-street` — Los Angeles Street: attested on Main Street, which Spring Street runs straight into; ink seen: “Los Angeles St.” [mr039-069]
+- `bath-street-plaza` — Bath Street: attested on Main Street, which Spring Street runs straight into; ink seen: “BATH STREET” [oldplaza1873]
 
 ### Wall Street
 

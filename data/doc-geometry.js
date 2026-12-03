@@ -252,9 +252,16 @@
     const [lat, lng] = scanToWorld(fit, imgW / 2, imgH / 2);
     const [aLat, aLng] = scanToWorld(fit, 0, 0);
     const [bLat, bLng] = scanToWorld(fit, imgW, 0);
-    const mppx = metres({ lat: aLat, lon: aLng }, { lat: bLat, lon: bLng }) / imgW;
     // the top edge runs along +x in scan space; its bearing is the rotation
+    // and its length the scale. Both are measured in the metres
+    // placementToWorld spends them in (KX, KY), so a placement restored from
+    // an alignment gives that alignment back. The scale came from metres()
+    // until 2026-12-02, the rough yardstick the cross-street search uses, and
+    // a reopened scan sat up to 0.4% larger or smaller about its centre than
+    // it was saved: 0.3 m at the corners of a typical sheet, 7 m on the
+    // largest.
     const east = (bLng - aLng) * KX(lat), south = -(bLat - aLat) * KY;
+    const mppx = Math.hypot(east, south) / imgW;
     return { lat, lng, rot: Math.atan2(south, east), mppx };
   }
 

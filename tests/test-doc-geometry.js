@@ -213,7 +213,10 @@ console.log("scan placement (what the map tool stores)");
     const [lat, lng] = G.placementToWorld(pl, W, H, p.px[0], p.px[1]);
     worst = Math.max(worst, G.metres({ lat, lon: lng }, { lat: p.ll[0], lon: p.ll[1] }));
   }
-  ok("placement reproduces the saved corners within 2 m", worst < 2, `worst ${worst.toFixed(2)} m`);
+  // 0.2 m is rounding: the corners are stored to six decimal places. This
+  // read "within 2 m" until 2026-12-02, which was loose enough to pass while
+  // the scale was being measured with the wrong yardstick.
+  ok("placement reproduces the saved corners within 0.2 m", worst < 0.2, `worst ${worst.toFixed(2)} m`);
 
   const mPerPx = pl.mppx;
   ok("placement scale matches the fit (0.2-2 m/px)", mPerPx > 0.2 && mPerPx < 2, `${mPerPx.toFixed(3)}`);
@@ -231,6 +234,40 @@ console.log("scan placement (what the map tool stores)");
   ok("…nor change its scale", Math.abs(pl.mppx - pl2.mppx) < 0.002,
      `${pl.mppx.toFixed(4)} vs ${pl2.mppx.toFixed(4)}`);
   ok("…nor its rotation", Math.abs(pl.rot - pl2.rot) < 0.001);
+
+  // The same on made-up sheets, so it does not rest on one real one: a small
+  // error in scale is invisible on a 260 m tract map and metres wide on a city
+  // map, and its size depends on which way the sheet is turned. Each case is a
+  // placement written out as corners and read back, twenty times over, as
+  // twenty sessions of opening and saving would do.
+  const corners = (p, w, h) => [[0, 0], [w, 0], [0, h]].map(([px, py]) => {
+    const [lat, lng] = G.placementToWorld(p, w, h, px, py);
+    return { px: [px, py], ll: [+lat.toFixed(6), +lng.toFixed(6)] };
+  });
+  const apart = (a, b) => Math.max(...a.map((p, i) =>
+    Math.hypot((p.ll[0] - b[i].ll[0]) * 110540,
+               (p.ll[1] - b[i].ll[1]) * 111320 * Math.cos(p.ll[0] * Math.PI / 180))));
+  for (const [what, w, h, mppx, deg] of [
+    ["a tract sheet, north up", 1100, 1650, 0.25, 0],
+    ["a tract sheet turned 90°", 1100, 1650, 0.25, 90],
+    ["a city map, north up", 9000, 8000, 0.9, 0],
+    ["a city map turned 37°", 9000, 8000, 0.9, 37],
+    ["a city map turned 90°", 9000, 8000, 0.9, 90],
+    ["a city map turned -120°", 9000, 8000, 0.9, -120]
+  ]) {
+    const made = { lat: 34.05, lng: -118.25, rot: deg * Math.PI / 180, mppx };
+    const saved = corners(made, w, h);
+    const back = G.placementFromAlignment(saved, w, h);
+    // Measured as metres across the sheet's width, because that is what the
+    // six-decimal rounding of a corner costs (about 0.1 m) whatever the scale.
+    const acrossM = Math.abs(back.mppx - mppx) * w;
+    ok(`${what}: reopening keeps the scale`, acrossM < 0.15,
+       `${mppx} m/px came back as ${back.mppx.toFixed(5)}, ${acrossM.toFixed(2)} m across the sheet`);
+    let pts = saved;
+    for (let k = 0; k < 20; k++) pts = corners(G.placementFromAlignment(pts, w, h), w, h);
+    ok(`${what}: twenty reopenings move no corner 0.3 m`, apart(pts, saved) < 0.3,
+       `${apart(pts, saved).toFixed(2)} m`);
+  }
 }
 
 console.log("which space a coverage ring is in");

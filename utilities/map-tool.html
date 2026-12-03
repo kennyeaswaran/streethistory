@@ -410,10 +410,13 @@ let coverageExcept = [];
 // Has the scan been moved since it was restored from the file? The placement
 // the tool holds (centre, rotation, uniform scale) cannot represent everything
 // a 3-point affine fit can, so re-deriving control points from it and writing
-// them back moves the alignment by a metre or two EVERY save. That is fine
-// once, on purpose; it is not fine as a side effect of confirming a row in
-// review, and it compounds. So an untouched alignment is written back byte for
-// byte, and only a real nudge in Align mode replaces it.
+// them back would drop any shear a hand-made fit carries, and rounds the
+// corners (0.1 m) besides. That is fine once, on purpose; it is not fine as a
+// side effect of confirming a row in review. So an untouched alignment is
+// written back byte for byte, and only a real nudge in Align mode replaces it.
+// (This used to say "a metre or two EVERY save". That was not the affine: the
+// scale was being restored with the wrong yardstick, and the scan itself came
+// back a little larger or smaller. Fixed 2026-12-02 in data/doc-geometry.js.)
 let alignmentTouched = false;
 
 // --- projections -----------------------------------------------------------
@@ -3379,11 +3382,19 @@ function renderRelPath() {
   return `documents/${id}/${renderPathUsed}`;
 }
 
-function alignmentBlock() {
+// The alignment a save writes: the stored one, untouched, unless the human
+// moved the scan this session. <id>.js and <id>-alignment.json both take it
+// from here. The sidecar used to be written from controlPoints() regardless,
+// so re-saving a reopened document left the two files with different corners.
+function alignmentToSave() {
   const stored = loadedDoc && loadedDoc.alignment;
-  const use = (!alignmentTouched && stored && stored.points && stored.points.length >= 2)
+  return (!alignmentTouched && stored && stored.points && stored.points.length >= 2)
     ? stored
     : { image: renderRelPath(), dpi: 100, points: controlPoints() };
+}
+
+function alignmentBlock() {
+  const use = alignmentToSave();
   const pts = use.points.map(p =>
     `      { px: [${p.px[0]}, ${p.px[1]}], ll: [${p.ll[0]}, ${p.ll[1]}]` +
     (p.note ? `, note: ${q(p.note)}` : "") + ` }`);
@@ -4079,8 +4090,9 @@ $("save").onclick = async () => {
 
   const docText = serialiseDoc(prefix);
   const alignName = `${id}-alignment.json`;
+  const saving = alignmentToSave();
   const alignText = JSON.stringify(
-    { image: renderRelPath(), points: controlPoints() }, null, 2);
+    { image: saving.image || renderRelPath(), points: saving.points }, null, 2);
 
   // Three save dialogs for three files that all belong in one folder is the
   // wrong shape. If the project folder isn't connected yet, ask for it ONCE,
