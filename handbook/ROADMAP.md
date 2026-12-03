@@ -297,8 +297,36 @@ that tool rather than a document: open one, see every step's clip and excerpt
 in date order down one column, and the resulting rows in the other, and write
 the rows while looking at all of the evidence at once. Same surgical file
 editing as `utilities/names-tool.html`, no canvas. Build it after the two
-hand-written pilots, not before. It is also the **confirmation tool for the 61
-held-back audit rows** (`tools/generate.js` prints the count on every run).
+hand-written pilots, not before. It is also the **confirmation tool for the
+held-back audit rows** (60 rows in 17 textual documents at 2026-12-03, 37 of
+them Ordinance 48; `tools/check-model.js --all` and `generated/report.md`
+list them by document, with the clip to open).
+
+**Decided 2026-12-03 (Kenny): textual rows stay unconfirmed until this tool
+exists.** Three were confirmed by hand that night, on `lah-1889-11-06`, each
+line read off the clip, and the file says who read what; that is the pattern
+if another is ever needed sooner.
+
+**What confirming a textual row checks**, which is what the tool has to put
+in front of the reviewer. Which checks apply depends on the row's `scope`:
+
+1. *The text.* The clip says what the excerpt quotes. Needs the clip beside
+   the excerpt, with the row's `says` highlighted in it.
+2. *The row.* The row claims what the excerpt says: the two names, the
+   direction, the date, and whether a stretch is stated. Also the stage: read
+   and laid over, recommended, adopted, approved. `lah-1889-11-06` is a list
+   laid over whose adoption is a second document (`lah-1889-11-13`), and
+   `lah-1896-06-16` closes "Adopted." under a heading that says
+   "recommended".
+3. *The ground.* The names are the right lineages (the corpus has a Shaw, a
+   Grace, a Keller and two Rubys that are not the streets the 1889 list
+   means), and for an `extent` row the modern cross streets match the
+   historic ones in the wording. Needs the sheets that letter the old name,
+   one click away.
+
+`whole-name`: 1, 2 and the identity half of 3; the ground is derived.
+`extent`: all three. `extent-unresolved`: 1 and 2 only, since it draws
+nothing.
 
 ---
 

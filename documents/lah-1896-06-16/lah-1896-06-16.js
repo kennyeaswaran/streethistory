@@ -56,7 +56,16 @@ module.exports = {
     // Audit 2026-09-18 (handbook/change-rows-audit-2026-09-18.md), bin B.
     // QUALIFIED, UNRESOLVED. Stage: the item closes "Adopted." after a numbered
     // "An ordinance changing the names …" — read as the ordinance adopted, not a
-    // recommendation (contrast lah-1883-08-19). Modern 8th Street does not meet
+    // recommendation (contrast lah-1883-08-19).
+    // ⚠ 2026-12-03: the clip was re-read and does end "Adopted.", so the
+    // reading above stands as far as the crop goes. What the crop does not show
+    // is whose report item "2." belongs to, which is what would say whether the
+    // ordinance itself passed that day or a recommendation to pass one did.
+    // Check that on the CDNC page before confirming. This file's title and
+    // shortTitle say "recommended" / "recommendations", and the shortTitle is
+    // what a popup would print ("renamed, per a newspaper report: …"), so
+    // settle the wording at the same time.
+    // Modern 8th Street does not meet
     // Wilson Street (nearest 495 m), and "Hiscock & Smith's second addition" is a
     // tract, not a cross street. The other five changes here need entities
     // (Wilson, Santa Clara, Kercheval, a South, a second Cooper): bin C.
