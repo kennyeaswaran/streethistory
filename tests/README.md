@@ -11,11 +11,13 @@ screenshot (`review-mode.png`, `preview-colours.png`) in the working directory.
 | `test-review.js` | map-tool's review model, **extracted from `utilities/map-tool.html`**, not copied | `utilities/map-tool.html` (review mode) | node |
 | `test-names-tool.js` | names-tool's surgical save: an exact round trip on the real `data/names.js`, plus promotion, rename and edit composed | `utilities/names-tool.html` | node |
 | `test-timeline.js` | the generator's timeline (`timelineFor`, **cut out of `tools/generate.js`**, not copied): the order of names on one piece of ground, on made-up evidence. Revival, a renaming repealed and re-enacted, a sheet that still letters a name an ordinance ended, spelling periods | `tools/generate.js` (timelines) | node |
+| `test-documents-tool.js` | the documents tool's file surgery (`data/doc-text.js`, required, not sliced out of the page): confirming one row changes one line and can be taken back byte for byte; a row in plain words. On made-up files, and on **every textual document in `documents/`** | `data/doc-text.js`, or the way a textual document file is written | node |
 | `browser-test.js` | `utilities/map-tool.html` in a real browser: panels visible, buttons working, `TASK.md` naming every row kind. Reads no real document: every sheet it opens is a fixture | `utilities/map-tool.html` | Playwright (assistant's sandbox) |
 | `names-browser-test.js` | `utilities/names-tool.html` in a real browser, on a throwaway copy of the project whose name files and documents are made up (`fixtures/names-tool/`) | `utilities/names-tool.html` | Playwright (sandbox) |
+| `documents-browser-test.js` | `utilities/documents-tool.html` in a real browser, on a throwaway copy of the project with made-up documents (`fixtures/documents-tool/`): what is listed, the clip and its tabs, each kind of row explained, and Confirm writing the file through a stand-in for the folder handle | `utilities/documents-tool.html`, `data/doc-text.js` | Playwright (sandbox) |
 | `preview-test.js` | `index.html` over the generated data: reads the polyline colours back (all three colour schemes), and drives the search box and permalinks | `index.html`, `tools/generate.js` | Playwright + `npm install leaflet@1.9.4 --no-save` (sandbox) |
 
-Kenny's machine has no Playwright, so the last three run in an assistant's
+Kenny's machine has no Playwright, so the four browser suites run in an assistant's
 sandbox, and since 2026-12-03 in GitHub Actions
 (`.github/workflows/browser-tests.yml`). That workflow runs only when a push
 changes the code these suites test, and it does not gate the deploy. **If a
@@ -54,6 +56,7 @@ with `documents/` empty (checked 2026-09-20).
 | `_shapes-test` | branches and rings |
 | `_bare-test` | a document file written the old broken way |
 | `names-tool/` | for names-browser-test: a small `names.js` and `names-new.js` in the real files' shape (each entity notes which check it serves), and two sheets, one of them cited by an entity it does not letter |
+| `documents-tool/` | for documents-browser-test: a made-up newspaper report with one row of each kind and two images, a document with nothing waiting, a sheet (which must not be listed), and the name entities their rows use |
 | `streets.js` | every made-up street, in metres, with each sheet's place in that layout |
 | `entities.js` | the made-up name entities the fixtures' rows use |
 
@@ -69,7 +72,10 @@ To test a new shape end to end, add a street to `streets.js` and a row to
 whichever sheet it lies on. Opening a sheet takes the view to it, so a
 fixture out in the bay is on screen as soon as it loads.
 
-**Where real data is the point.** `test-doc-geometry.js` reads the live
+**Where real data is the point.** `test-documents-tool.js` walks every textual document in `documents/` on
+purpose: its claim is that the documents tool can address any row of any real
+file, so the real files are the test. It expects no particular document or row,
+so adding, confirming or removing one cannot break it. `test-doc-geometry.js` reads the live
 M.R. 66-35 alignment and the real street geometry on purpose. It checks that
 the map tool puts real ground where it belongs (3rd × Bixel, the streets
 inside that sheet), and it derives every expectation from the current

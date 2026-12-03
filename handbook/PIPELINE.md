@@ -54,7 +54,9 @@ whose committed output differs from a fresh build (PUBLISHING.md). →
 Textual documents — an ordinance, a newspaper column, a directory's street
 section — go through stages 1, 3 and 4 but not 2: they have no sheet to align
 (MODEL-SPEC §4.1a), and carry their evidence as quoted excerpts instead
-(§5.7). Reading them in is by hand for now; the tool for written evidence is
+(§5.7). Writing their rows is still by hand. Confirming them is done in the
+documents tool (`utilities/start-documents-tool.command`, since 2026-12-03),
+which shows the clip beside each row; what that tool does not do yet is in
 ROADMAP §2.
 
 ## Conventions that cross every stage

@@ -1127,6 +1127,13 @@ instead of that living in a tool's memory. **An absent flag means the row was
 authored directly rather than proposed**, which is why rows written before
 this field existed are not retroactively suspect.
 
+**`confirmedOn`** (optional, `YYYY-MM-DD`) is the day a person confirmed the
+row. The documents tool writes it beside `confirmed: true` when a textual
+row is confirmed (2026-12-03); rows confirmed in the map tool, or before that
+date, have none. `tools/check-model.js` rejects one on a row that is not
+confirmed. Nothing derives from it: it records who stands behind the claim
+since when, as `namedAfterApprovedOn` does for public prose (§3.2).
+
 A document may not be marked `sweptFully` while any row is explicitly
 `confirmed: false`. The `osm` pseudo-document is exempt: it is derived at load
 time, read by nobody, and tertiary anyway (§4.1).
@@ -2061,3 +2068,8 @@ of both when it ships.
 10. *(ROADMAP's suggested order.)*
 11. **Left over from the switchover:** legacy cleanup, and what
     `tools/check-data.js` is for now.
+12. **Smaller jobs from the 2026-12 review**, each self-contained: an About
+    page and a phone layout for the public map, the Overpass download moved
+    out of it, tests that slice code out of files, unapproved public prose, a
+    plain page of every name, repository weight, CLAUDE.md's length, `.git` in
+    Dropbox, and a few loose ends in the data.

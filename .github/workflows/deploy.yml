@@ -72,6 +72,7 @@ jobs:
           node tests/test-review.js
           node tests/test-names-tool.js
           node tests/test-timeline.js
+          node tests/test-documents-tool.js
 
   deploy:
     needs: check

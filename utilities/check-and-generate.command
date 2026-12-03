@@ -56,7 +56,7 @@ run() {                                   # $1 = label, rest = command
 # and each suite's "N passed, M failed" are what is worth reading.
 run_tests() {
   local t code=0
-  for t in test-doc-geometry test-review test-names-tool test-timeline; do
+  for t in test-doc-geometry test-review test-names-tool test-timeline test-documents-tool; do
     node "tests/$t.js" 2>&1 | grep -v -e '^  ok' -e '^$' | tail -4
     [ "${PIPESTATUS[0]}" -eq 0 ] || code=1
   done

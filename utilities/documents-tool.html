@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This page lives in utilities/ but works on the whole project: every
+     relative URL below (scripts, fetches, clips) resolves against the
+     PROJECT ROOT, one level up, so paths stored in documents stay
+     project-relative ("documents/<id>/..."). Remove this and nothing loads. -->
+<base href="../">
+<title>Streetymology — documents tool</title>
+<link rel="icon" href="data:,">
+
+<!--
+  The documents tool — the review utility for TEXTUAL documents (an ordinance,
+  a newspaper column, a set of minutes), the way map-tool.html is for a sheet.
+  A sheet's rows are confirmed against the scan in the map tool; a textual
+  document has a clip and quoted excerpts instead, and until 2026-12-03 nothing
+  could review one: clearing `confirmed: false` meant editing the file by hand.
+
+  WHAT IT DOES (the first version, ROADMAP §2): lists the textual documents
+  that have unconfirmed rows; shows one document's clip beside its rows, each
+  with the excerpt it cites, what it claims in plain words and which checks
+  apply; and confirms a row by changing that row in the document file and
+  nothing else. The file surgery, and the proof that it changed only what was
+  asked, is data/doc-text.js, which tests/test-documents-tool.js runs over
+  every textual document in the corpus.
+
+  WHAT IT LEAVES ROOM FOR. ROADMAP §2 lists the features wanted later
+  (proceedings, stage and date, the ground, editing, lines with no row,
+  reject and notes, all documents, the effect on the map). Each has its place
+  in this layout already: an element with class "later", hidden until the
+  "Show planned" box is ticked. Building one means filling its element, not
+  rearranging the page. The list is rendered as GROUPS of documents for the
+  same reason: a group is where a proceeding will go, and today every
+  document is alone in its own.
+
+  MUST BE SERVED, not opened as file:// — the File System Access API needs a
+  secure context and the tool fetches documents/ over HTTP.
+      utilities/start-documents-tool.command   (double-click it)
+-->
+<style>
+  html, body { margin:0; height:100%; font-family: Georgia, serif;
+               background:#fffef7; color:#241f18; overflow:hidden; }
+  #app { display:flex; flex-direction:column; height:100%; }
+  code { font-size:11.5px; }
+  a { color:#2e5f8a; }
+
+  #top { flex:0 0 auto; border-bottom:1px solid #c9b98a; background:#fdfbf2; padding:8px 14px 6px; }
+  #top h1 { font-size:15px; margin:0 0 6px; display:inline-block; }
+  #top h1 .sub { font-weight:normal; color:#6b5f4a; font-size:12px; margin-left:8px; }
+  #bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:12px; }
+  #bar label { cursor:pointer; color:#4a4034; }
+  #counts { color:#6b5f4a; }
+  #dirState, #status { font-size:11px; color:#6b5f4a; margin-top:5px; line-height:1.4; }
+  #status.good { color:#1f5c3c; }
+  #status.bad { color:#8a3c1e; }
+
+  button { font:inherit; font-size:12px; padding:3px 8px; border:1px solid #b8a97c;
+           background:#f3ecd8; border-radius:4px; cursor:pointer; }
+  button:hover { background:#e9dfc4; }
+  button.primary { background:#3c5f8a; color:#fff; border-color:#2e4a6d; }
+  button.primary:hover { background:#33527a; }
+  button:disabled { opacity:0.45; cursor:default; }
+  .warn { color:#8a3c1e; }
+  .hint { color:#6b5f4a; font-size:11px; line-height:1.45; }
+
+  /* Space kept for what is not built yet. One rule, so "what is planned" can
+     be found by searching this file for class="later". */
+  .later { display:none; }
+  body.planned .later { display:block; border:1px dashed #b8a97c; border-radius:4px; color:#6b5f4a;
+                        font-size:11px; line-height:1.4; padding:5px 8px; margin:6px 0; background:#fffdf5; }
+  body.planned button.later { display:inline-block; margin:0; padding:3px 8px; }
+  .later b { font-weight:normal; color:#4a4034; }
+
+  #panes { flex:1 1 auto; display:flex; min-height:0; }
+  #listPane { flex:0 0 250px; overflow-y:auto; border-right:1px solid #c9b98a; background:#fdfbf2; padding:6px 0 30px; }
+  #clipPane { flex:1 1 50%; min-width:0; display:flex; flex-direction:column; padding:8px 12px 0; }
+  #rowPane  { flex:1 1 50%; min-width:340px; overflow-y:auto; border-left:1px solid #c9b98a;
+              background:#fdfbf2; padding:8px 14px 40px; }
+
+  /* ---- the list: groups of documents (a group is a future proceeding) ---- */
+  #listPane .later { margin:6px 8px; }
+  .grp { border-bottom:1px solid #efe8d4; }
+  .doc { padding:6px 10px; cursor:pointer; font-size:12.5px; line-height:1.35; }
+  .doc:hover { background:#f6f0dd; }
+  .doc.on { background:#e9dfc4; }
+  .doc .meta { color:#6b5f4a; font-size:11px; }
+  .doc .wait { color:#8a5c00; }
+  .doc .done { color:#1f5c3c; }
+  #listEmpty { padding:14px 12px; color:#6b5f4a; font-size:12.5px; line-height:1.5; }
+
+  /* ---- the document and its clip ---- */
+  #docHead h2 { font-size:14px; margin:0 0 2px; line-height:1.35; }
+  #docHead .meta { font-size:12px; color:#4a4034; line-height:1.5; }
+  #imgBar { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:8px 0 6px; font-size:12px; }
+  #imgTabs { display:flex; gap:0; flex-wrap:wrap; }
+  #imgTabs button { border-radius:0; margin-right:-1px; }
+  #imgTabs button.on { background:#3c5f8a; color:#fff; border-color:#2e4a6d; }
+  #imgBar .sp { flex:1; }
+  #clipBox { flex:1 1 auto; min-height:0; overflow:auto; border:1px solid #c9b98a; background:#ece6d4; }
+  #clipBox img { display:block; }
+  #clipBox .none { padding:20px; color:#6b5f4a; font-size:13px; }
+  #pick { padding:30px 20px; color:#6b5f4a; font-size:13px; line-height:1.6; }
+
+  /* ---- rows ---- */
+  h3 { font-size:11px; margin:14px 0 4px; text-transform:uppercase; letter-spacing:0.06em; color:#6b5f4a; }
+  .rowcard { border:1px solid #d9cda8; border-radius:5px; background:#fff; padding:8px 11px 9px; margin:8px 0; }
+  .rowcard.waiting { border-color:#c08a3c; box-shadow:inset 3px 0 0 #c08a3c; }
+  .rowcard.confirmed { border-color:#a9cdb6; box-shadow:inset 3px 0 0 #6aa884; }
+  .rowcard .rh { display:flex; justify-content:space-between; font-size:11px; color:#8a7a52;
+                 text-transform:uppercase; letter-spacing:0.05em; }
+  .rowcard .rh .st.waiting { color:#8a5c00; }
+  .rowcard .rh .st.confirmed { color:#1f5c3c; }
+  .rowcard .claim { font-size:14px; line-height:1.4; margin:5px 0 2px; }
+  .rowcard .ids { font-size:11px; color:#6b5f4a; margin:0 0 6px; }
+  table.facts { border-collapse:collapse; font-size:12.5px; line-height:1.45; margin:4px 0; width:100%; }
+  table.facts td { padding:2px 8px 2px 0; vertical-align:top; }
+  table.facts td:first-child { color:#8a6d1f; white-space:nowrap; width:1%; }
+  blockquote { margin:6px 0; padding:5px 9px; border-left:3px solid #c9b98a; background:#fbf8f0;
+               font-size:12.5px; line-height:1.5; }
+  blockquote .exid { display:block; font-size:10.5px; color:#8a7a52; text-transform:uppercase; letter-spacing:0.05em; }
+  blockquote .exnote { display:block; margin-top:4px; color:#6b5f4a; font-size:11.5px; font-style:italic; }
+  blockquote.missing { border-left-color:#8a3c1e; color:#8a3c1e; }
+  .rnote { font-size:12px; color:#4a4034; line-height:1.45; margin:6px 0; }
+  .rnote b { font-weight:normal; color:#8a6d1f; }
+  ol.checks { margin:8px 0 6px; padding-left:20px; font-size:12px; line-height:1.45; }
+  ol.checks li { margin:2px 0; }
+  ol.checks li.na { color:#8a7a52; }
+  ol.checks b { font-weight:600; }
+  .acts { display:flex; gap:6px; align-items:center; margin-top:6px; flex-wrap:wrap; }
+  .acts .said { font-size:11px; color:#6b5f4a; }
+  details#allExcerpts { margin-top:16px; font-size:12.5px; }
+  details#allExcerpts summary { cursor:pointer; color:#4a4034; }
+  .cited { font-size:10.5px; color:#8a7a52; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <h1>Documents tool <span class="sub">textual documents: read the clip, confirm the rows</span></h1>
+    <div id="bar">
+      <button id="connectDir">Connect project folder…</button>
+      <span id="counts">loading…</span>
+      <label title="Shows where the features in ROADMAP §2 will go. None of them does anything yet.">
+        <input type="checkbox" id="plannedBox"> Show planned</label>
+    </div>
+    <div id="dirState"></div>
+    <div id="status"></div>
+    <div class="later" id="laterFilters"><b>Search and filters.</b> All textual documents, not only those with
+      rows waiting: the reports with no rows at all, by type, and a search across excerpts.</div>
+  </div>
+
+  <div id="panes">
+    <div id="listPane">
+      <div class="later" id="laterSelection"><b>Selection.</b> Link the selected documents into one proceeding,
+        split one out of a group it was wrongly put in, export reviewers' notes for the next AI pass.</div>
+      <div id="list"></div>
+    </div>
+
+    <div id="clipPane">
+      <div id="pick">Pick a document on the left. Its clip appears here, and its rows on the right.</div>
+      <div id="docHead" hidden></div>
+      <div class="later" id="laterStage"><b>Stage and effective date.</b> How far the act had got in this
+        document (laid over, recommended, adopted, approved, published), and which names cite it.</div>
+      <div class="later" id="laterSteps"><b>The proceeding.</b> Every document reporting on the same renaming,
+        as steps in date order.</div>
+      <div class="later" id="laterTranscript"><b>The transcription.</b> A document's transcription file, as
+        another tab beside its images.</div>
+      <div id="imgBar" hidden>
+        <div id="imgTabs"></div><span class="sp"></span>
+        <button id="zOut" title="Smaller">−</button><button id="zIn" title="Larger">+</button>
+        <button id="zFit">Fit width</button><button id="zOne">Actual size</button>
+        <a id="srcLink" target="_blank" rel="noopener">the source page</a>
+      </div>
+      <div id="clipBox" hidden></div>
+    </div>
+
+    <div id="rowPane">
+      <div id="rows"></div>
+      <details id="allExcerpts" hidden><summary></summary><div id="excerptList"></div></details>
+      <div class="later" id="laterLines"><b>Lines with no row.</b> Each item of a long list marked as having a
+        row, naming a street not in the corpus, or lying off the map.</div>
+      <div class="later" id="laterAdd"><b>Add an excerpt, add a row.</b> Editing lives here and in each card.</div>
+      <div class="later" id="laterEffect"><b>Effect on the map.</b> The street's timeline before and after
+        confirming.</div>
+    </div>
+  </div>
+</div>
+
+<script src="data/doc-text.js"></script>
+<script src="data/names.js"></script>
+<script src="data/names-new.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g,
+  c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const T = DocText;
+
+// ===========================================================================
+// Names — only to say "California Street" where the row says an id.
+// ===========================================================================
+const ENTITIES = Object.assign({},
+  typeof NAME_ENTITIES === "undefined" ? {} : NAME_ENTITIES,
+  typeof NEW_NAME_ENTITIES === "undefined" ? {} : NEW_NAME_ENTITIES);
+const ALIAS = {};
+for (const [id, e] of Object.entries(ENTITIES)) for (const a of e.aliases || []) ALIAS[a] = id;
+function nameOf(id) {
+  const e = ENTITIES[id] || ENTITIES[ALIAS[id]];
+  if (!e || !e.spellings || !e.spellings.length) return null;
+  const last = e.spellings[e.spellings.length - 1];
+  return (last.forms && last.forms[0]) || null;
+}
+
+// ===========================================================================
+// State
+// ===========================================================================
+// ALL: every textual document read from documents/, by id. Each entry keeps
+// the file's TEXT as well as the document, because a confirmation is an edit
+// to the text.
+const ALL = new Map();          // id -> { id, text, doc }
+// A document stays in the list for the session once it has been shown there,
+// so confirming its last row does not make it vanish from under the cursor.
+const LISTED = new Set();
+let selected = null;            // id
+let images = [];                // project-relative paths, the document's own scan first
+let imageOn = 0;
+let zoom = { fit: true, scale: 1 };
+
+// A GROUP is where a proceeding will go (ROADMAP §2). Today every document is
+// alone in its own, and a group of one draws no heading.
+function groups() {
+  const key = d => { const x = d.date || {}; return x.on || x.before || x.after || "9999"; };
+  return [...LISTED].map(id => ALL.get(id)).filter(Boolean)
+    .sort((a, b) => key(a.doc) < key(b.doc) ? -1 : key(a.doc) > key(b.doc) ? 1 : a.id < b.id ? -1 : 1)
+    .map(e => ({ proceeding: null, docs: [e] }));
+}
+
+// ===========================================================================
+// Loading documents/
+// ===========================================================================
+async function documentIds() {
+  if (projectDir && await ensureDirPermission(false)) {
+    try {
+      const docs = await projectDir.getDirectoryHandle("documents");
+      const out = [];
+      for await (const [name, h] of docs.entries())
+        if (h.kind === "directory" && !name.startsWith("_") && !name.startsWith(".")) out.push(name);
+      return out.sort();
+    } catch (e) { /* fall through to the server's listing */ }
+  }
+  const html = await (await fetch("documents/")).text();
+  const out = [];
+  for (const m of html.matchAll(/href="([^"?/]+)\/"/g)) {
+    const name = decodeURIComponent(m[1]);
+    if (!name.startsWith("_") && !name.startsWith(".")) out.push(name);
+  }
+  return [...new Set(out)].sort();
+}
+
+let loadProblems = [];
+async function loadAll() {
+  let ids;
+  try { ids = await documentIds(); }
+  catch (e) { $("counts").innerHTML = `<span class="warn">could not list documents/ — is the page being served by the launcher?</span>`; return; }
+  ALL.clear(); loadProblems = [];
+  let next = 0, sheetsWaiting = 0;
+  async function worker() {
+    while (next < ids.length) {
+      const id = ids[next++];
+      try {
+        const r = await fetch(`documents/${id}/${id}.js?t=${Date.now()}`);
+        if (!r.ok) continue;                       // a folder with no .js yet
+        const text = await r.text();
+        const doc = T.evalDocument(text);
+        if (!doc || doc.id !== id) continue;
+        if (T.isTextual(doc)) ALL.set(id, { id, text, doc });
+        else if (T.unconfirmedCount(doc)) sheetsWaiting++;
+      } catch (e) { loadProblems.push(`${id}: ${e.message}`); }
+    }
+  }
+  await Promise.all(Array.from({ length: 8 }, worker));
+  for (const e of ALL.values()) if (T.unconfirmedCount(e.doc)) LISTED.add(e.id);
+  renderCounts(sheetsWaiting);
+  renderList();
+  const want = decodeURIComponent((location.hash.match(/doc=([^&]+)/) || [])[1] || "");
+  if (want && ALL.has(want)) { LISTED.add(want); renderList(); select(want); }
+}
+let sheetsWaitingShown = 0;
+function renderCounts(sheetsWaiting) {
+  if (sheetsWaiting !== undefined) sheetsWaitingShown = sheetsWaiting;
+  let docs = 0, rows = 0;
+  for (const e of ALL.values()) { const n = T.unconfirmedCount(e.doc); if (n) { docs++; rows += n; } }
+  $("counts").innerHTML = `${rows} row${rows === 1 ? "" : "s"} waiting in ${docs} textual document${docs === 1 ? "" : "s"}` +
+    ` (of ${ALL.size} read)` +
+    (sheetsWaitingShown ? ` · ${sheetsWaitingShown} sheet${sheetsWaitingShown === 1 ? " has" : "s have"} unconfirmed rows: those are reviewed in the map tool` : "") +
+    (loadProblems.length ? ` · <span class="warn" title="${esc(loadProblems.join("\n"))}">${loadProblems.length} file(s) could not be read</span>` : "");
+}
+
+// ===========================================================================
+// The list
+// ===========================================================================
+function renderList() {
+  const gs = groups();
+  $("list").innerHTML = gs.map(g => `<div class="grp">` +
+      // The heading a proceeding will have. A group of one has none.
+      (g.proceeding ? `<div class="grphead">${esc(g.proceeding)}</div>` : "") +
+      g.docs.map(e => {
+        const n = T.unconfirmedCount(e.doc);
+        return `<div class="doc${e.id === selected ? " on" : ""}" data-id="${esc(e.id)}">` +
+          `<div>${esc(e.doc.shortTitle || e.doc.title || e.id)}</div>` +
+          `<div class="meta"><code>${esc(e.id)}</code> · ` +
+          (n ? `<span class="wait">${n} waiting</span>` : `<span class="done">all confirmed</span>`) + `</div></div>`;
+      }).join("") + `</div>`).join("") ||
+    `<div id="listEmpty">No textual document has a row waiting to be confirmed.</div>`;
+}
+$("list").onclick = ev => { const d = ev.target.closest(".doc"); if (d) select(d.dataset.id); };
+
+// ===========================================================================
+// One document
+// ===========================================================================
+async function select(id) {
+  const e = ALL.get(id); if (!e) return;
+  selected = id;
+  // The page's own path, spelled out: with <base href="../"> a bare "#doc=…"
+  // resolves against the PROJECT ROOT, and a reload would open the folder
+  // listing instead of this tool.
+  history.replaceState(null, "", location.pathname + location.search + "#doc=" + encodeURIComponent(id));
+  renderList();
+  const doc = e.doc;
+  $("pick").hidden = true;
+  $("docHead").hidden = false;
+  $("docHead").innerHTML =
+    `<h2>${esc(doc.title || doc.shortTitle || id)}</h2>` +
+    `<div class="meta"><code>${esc(id)}</code> · ${esc((doc.type || "").replace("-", " "))} · ${esc(T.dateText(doc))}</div>`;
+  $("imgBar").hidden = false; $("clipBox").hidden = false;
+  if (doc.url) { $("srcLink").href = doc.url; $("srcLink").hidden = false; } else $("srcLink").hidden = true;
+
+  // The document's own scan first, then any other image in its folder (a
+  // second clip, the pages of an ordinance book).
+  images = doc.scan && /\.(jpe?g|png|gif|webp)$/i.test(doc.scan) ? [doc.scan] : [];
+  imageOn = 0; zoom = { fit: true, scale: 1 };
+  renderImage();
+  renderRows();
+  try {
+    const html = await (await fetch(`documents/${encodeURIComponent(id)}/`)).text();
+    if (selected !== id) return;
+    const found = [];
+    for (const m of html.matchAll(/href="([^"?/]+\.(?:jpe?g|png|gif|webp))"/gi)) {
+      const p = `documents/${id}/${decodeURIComponent(m[1])}`;
+      if (!images.includes(p) && !found.includes(p)) found.push(p);
+    }
+    if (found.length) { images = images.concat(found.sort()); renderImage(); }
+  } catch (err) { /* no listing: the document's own scan is what there is */ }
+}
+
+function renderImage() {
+  $("imgTabs").innerHTML = images.length > 1
+    ? images.map((p, i) => `<button data-i="${i}" class="${i === imageOn ? "on" : ""}">${esc(p.split("/").pop())}</button>`).join("")
+    : "";
+  if (!images.length) {
+    $("clipBox").innerHTML = `<div class="none">This document has no clip in its folder. Its source is linked above.</div>`;
+    return;
+  }
+  const src = images[imageOn];
+  let img = $("clip");
+  if (!img || img.dataset.src !== src) {
+    $("clipBox").innerHTML = `<img id="clip" alt="clip of ${esc(selected)}">`;
+    img = $("clip"); img.dataset.src = src;
+    img.onload = applyZoom;
+    img.onerror = () => { $("clipBox").innerHTML = `<div class="none warn">Could not load ${esc(src)}.</div>`; };
+    img.src = src;
+  }
+  applyZoom();
+}
+function applyZoom() {
+  const img = $("clip"); if (!img) return;
+  img.style.width = zoom.fit ? "100%" : Math.round((img.naturalWidth || 400) * zoom.scale) + "px";
+}
+$("imgTabs").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; imageOn = +b.dataset.i; renderImage(); };
+function zoomBy(f) {
+  const img = $("clip"); if (!img) return;
+  // Leaving "fit" starts from the size on screen, so the first press of + or −
+  // is a step from what the reviewer is looking at.
+  if (zoom.fit) zoom = { fit: false, scale: img.clientWidth / (img.naturalWidth || img.clientWidth || 1) };
+  zoom.scale = Math.max(0.1, Math.min(8, zoom.scale * f));
+  applyZoom();
+}
+$("zIn").onclick = () => zoomBy(1.25);
+$("zOut").onclick = () => zoomBy(0.8);
+$("zFit").onclick = () => { zoom = { fit: true, scale: 1 }; applyZoom(); };
+$("zOne").onclick = () => { zoom = { fit: false, scale: 1 }; applyZoom(); };
+
+// ===========================================================================
+// Rows
+// ===========================================================================
+const idLine = row => {
+  const one = id => id ? `<code>${esc(id)}</code>${ENTITIES[id] || ENTITIES[ALIAS[id]] ? "" : ` <span class="warn">(no such name entity)</span>`}` : "";
+  return row.kind === "change" ? `${one(row.from)} → ${one(row.to)}` : one(row.name);
+};
+function renderRows() {
+  const e = ALL.get(selected); if (!e) return;
+  const doc = e.doc, rows = doc.rows || [];
+  const ex = new Map((doc.excerpts || []).map(x => [x.id, x]));
+  const citedBy = new Map();
+  rows.forEach((r, i) => (r.says || []).forEach(s => citedBy.set(s, (citedBy.get(s) || []).concat(i + 1))));
+
+  $("rows").innerHTML = (rows.length ? "" : `<p class="hint">This document has no rows.</p>`) + rows.map((row, i) => {
+    const d = T.describeRow(row, doc, nameOf);
+    const state = row.confirmed === false ? "waiting" : row.confirmed === true ? "confirmed" : "authored";
+    const stateText = state === "waiting" ? "waiting to be confirmed"
+      : state === "confirmed" ? `confirmed${row.confirmedOn ? " " + esc(row.confirmedOn) : ""}`
+      : "written directly, never a proposal";
+    const quotes = (row.says || []).map(s => {
+      const x = ex.get(s);
+      return x ? `<blockquote><span class="exid">excerpt ${esc(s)}</span>${esc(x.text)}` +
+                 (x.note ? `<span class="exnote">${esc(x.note)}</span>` : "") + `</blockquote>`
+               : `<blockquote class="missing"><span class="exid">excerpt ${esc(s)}</span>Not quoted yet: the file has no excerpt with this id.</blockquote>`;
+    }).join("") || `<blockquote class="missing">This row cites no excerpt.</blockquote>`;
+    return `<div class="rowcard ${state}" data-i="${i}">
+      <div class="rh"><span>row ${i + 1} of ${rows.length}</span><span class="st ${state}">${stateText}</span></div>
+      <p class="claim">${esc(d.claim)}</p>
+      <div class="ids">${idLine(row)}${row.mechanism ? ` · ${esc(row.mechanism)}` : ""}</div>
+      <table class="facts">
+        ${d.wording ? `<tr><td>The document says</td><td>“${esc(d.wording)}”</td></tr>` : ""}
+        ${d.puts ? `<tr><td>${d.draws && (row.scope === "extent" || row.kind === "state") ? "The row puts it on" : "On the map"}</td><td>${esc(d.puts)}</td></tr>` : ""}
+        <tr><td>Dated</td><td>${esc(d.when)}</td></tr>
+      </table>
+      ${quotes}
+      ${row.note ? `<div class="rnote"><b>Note in the file:</b> ${esc(row.note)}</div>` : ""}
+      <ol class="checks">${d.checks.map(c =>
+        `<li class="${c.applies ? "" : "na"}"><b>${esc(c.label)}.</b> ${esc(c.detail)}</li>`).join("")}</ol>
+      <div class="later"><b>The ground.</b> The sheets that letter each name in this row, and where.</div>
+      <div class="later"><b>Reviewer's note.</b> Kept with the row, and exported for the next AI pass.</div>
+      <div class="acts">
+        ${state === "waiting" ? `<button class="primary" data-act="confirm">Confirm this row</button>` : ""}
+        ${state === "confirmed" && row.confirmedOn ? `<button data-act="unconfirm">Take the confirmation back</button>` : ""}
+        <button class="later" disabled>Reject</button><button class="later" disabled>Edit</button>
+        <span class="said"></span>
+      </div>
+    </div>`;
+  }).join("");
+
+  const all = doc.excerpts || [];
+  $("allExcerpts").hidden = !all.length;
+  $("allExcerpts").querySelector("summary").textContent = `All ${all.length} excerpt${all.length === 1 ? "" : "s"} in this document`;
+  $("excerptList").innerHTML = all.map(x =>
+    `<blockquote><span class="exid">excerpt ${esc(x.id)} <span class="cited">${
+       citedBy.has(x.id) ? "· cited by row " + citedBy.get(x.id).join(", ") : "· cited by no row"}</span></span>${esc(x.text)}` +
+    (x.note ? `<span class="exnote">${esc(x.note)}</span>` : "") + `</blockquote>`).join("");
+}
+
+$("rows").onclick = async ev => {
+  const b = ev.target.closest("button[data-act]"); if (!b) return;
+  const card = b.closest(".rowcard");
+  b.disabled = true;
+  const done = await setRow(selected, +card.dataset.i, b.dataset.act === "confirm");
+  if (!done) b.disabled = false;      // the card was not redrawn, so the button is still this one
+};
+
+// ===========================================================================
+// Confirming: read the file as it is on disk NOW, change one row, prove the
+// change, write. Nothing is held in memory waiting for a Save.
+// ===========================================================================
+const today = () => { const d = new Date(), p = n => String(n).padStart(2, "0");
+                      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+function say(text, kind) { $("status").className = kind || ""; $("status").innerHTML = text; }
+
+async function setRow(id, index, value) {
+  const e = ALL.get(id); if (!e) return false;
+  const st = await useProjectDir(true);
+  if (st !== "ok") {
+    say(st === "bad" ? "That folder is not the project folder. Connect it again."
+                     : `Nothing was written: the project folder is not connected. Press “Connect project folder…” first.`, "bad");
+    return false;
+  }
+  let current;
+  try { current = await readFrom(projectDir, ["documents", id], `${id}.js`); }
+  catch (err) { say(`Could not read documents/${esc(id)}/${esc(id)}.js from the connected folder: ${esc(err.message)}`, "bad"); return false; }
+
+  // Somebody else (an assistant, an editor) may have changed the file since it
+  // was loaded. If the row on disk is not the row on screen, the reviewer has
+  // not read what they would be confirming: show the new one and stop.
+  if (current !== e.text) {
+    let fresh;
+    try { fresh = T.evalDocument(current); }
+    catch (err) { say(`documents/${esc(id)}/${esc(id)}.js no longer evaluates (${esc(err.message)}). Nothing was written.`, "bad"); return false; }
+    const same = T.stable(JSON.parse(JSON.stringify((fresh.rows || [])[index] || null))) ===
+                 T.stable(JSON.parse(JSON.stringify(e.doc.rows[index])));
+    e.text = current; e.doc = fresh;
+    if (!same) {
+      renderList(); if (selected === id) renderRows(); renderCounts();
+      say(`The file changed on disk since it was loaded, and this row is different now. It has been reloaded; nothing was written. Read it again.`, "bad");
+      return true;
+    }
+  }
+  let out;
+  try { out = T.setConfirmed(current, index, value, today()); }
+  catch (err) { say(`Nothing was written: ${esc(err.message)}`, "bad"); return false; }
+  try { await writeInto(projectDir, ["documents", id], `${id}.js`, out); }
+  catch (err) { say(`Could not write the file: ${esc(err.message)}`, "bad"); return false; }
+  e.text = out; e.doc = T.evalDocument(out);
+  renderList(); if (selected === id) renderRows(); renderCounts();
+  say(`${value ? "Confirmed" : "Took back"} row ${index + 1} of <code>${esc(id)}</code>: wrote <code>documents/${esc(id)}/${esc(id)}.js</code>. ` +
+      `Before committing, run <code>utilities/check-and-generate.command</code> so the map data follows.`, "good");
+  return true;
+}
+
+async function readFrom(dir, parts, name) {
+  let d = dir;
+  for (const part of parts) d = await d.getDirectoryHandle(part);
+  return await (await (await d.getFileHandle(name)).getFile()).text();
+}
+async function writeInto(dir, parts, name, text) {
+  let d = dir;
+  for (const part of parts) d = await d.getDirectoryHandle(part);
+  const fh = await d.getFileHandle(name);
+  const w = await fh.createWritable();
+  await w.write(text); await w.close();
+}
+
+// ===========================================================================
+// The project folder — same handle, same guards, same IndexedDB slot as
+// map-tool.html and names-tool.html, so connecting it in one connects it in
+// all three.
+// ===========================================================================
+let projectDir = null;
+function idb(fn) {
+  return new Promise((res, rej) => {
+    const open = indexedDB.open("streetymology", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("handles");
+    open.onerror = () => rej(open.error);
+    open.onsuccess = () => {
+      const tx = open.result.transaction("handles", "readwrite");
+      const req = fn(tx.objectStore("handles"));
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    };
+  });
+}
+const saveHandle = h => idb(st => st.put(h, "projectDir")).catch(() => {});
+const loadHandle = () => idb(st => st.get("projectDir")).catch(() => null);
+
+let projectFolderName = null;
+fetch("utilities/project-info.json").then(r => r.ok ? r.json() : null)
+  .then(j => { if (j && j.folder) { projectFolderName = j.folder; renderDirState(); } })
+  .catch(() => {});
+const folderAdvice = () => projectFolderName
+  ? `Pick the folder named <b>${esc(projectFolderName)}</b> — the one this tool is being served from.`
+  : `Pick the folder holding <code>index.html</code>, <code>data/</code> and <code>documents/</code>.`;
+
+let dirMsg = { text: "Not connected, and confirming needs it.", warn: false };
+function setDirState(text, warn) { dirMsg = { text, warn }; renderDirState(); }
+function renderDirState() {
+  $("dirState").innerHTML = (dirMsg.warn ? `<span class="warn">${dirMsg.text}</span>` : dirMsg.text) +
+    (projectDir ? "" : ` ${folderAdvice()}`);
+}
+
+const ROOT_MARKERS = ["index.html", "data/names.js"];
+async function looksLikeProjectRoot(dir) {
+  for (const m of ROOT_MARKERS) {
+    const parts = m.split("/");
+    try {
+      let d = dir;
+      for (const p of parts.slice(0, -1)) d = await d.getDirectoryHandle(p);
+      await d.getFileHandle(parts[parts.length - 1]);
+    } catch (e) { return false; }
+  }
+  return true;
+}
+async function ensureDirPermission(gesture) {
+  if (!projectDir) return false;
+  const opts = { mode: "readwrite" };
+  if (await projectDir.queryPermission(opts) === "granted") return true;
+  if (!gesture) return false;
+  return await projectDir.requestPermission(opts) === "granted";
+}
+async function useProjectDir(gesture) {
+  if (!projectDir) return "no";
+  if (!await ensureDirPermission(gesture)) return "no";
+  if (await looksLikeProjectRoot(projectDir)) return "ok";
+  const bad = projectDir.name;
+  projectDir = null; await saveHandle(null);
+  setDirState(`"${esc(bad)}" is not the project folder — forgotten.`, true);
+  return "bad";
+}
+const CONNECTED = name => `connected: <b>${esc(name)}</b> — Confirm writes the document's own file in place`;
+
+$("connectDir").onclick = async () => {
+  if (!window.showDirectoryPicker)
+    return setDirState("This browser has no directory access — use Chrome.", true);
+  try {
+    const dir = await window.showDirectoryPicker({ mode: "readwrite", id: "streetymology" });
+    if (!await looksLikeProjectRoot(dir))
+      return setDirState(`"${esc(dir.name)}" is not the project folder — no index.html and data/names.js in it.`, true);
+    projectDir = dir;
+    await saveHandle(projectDir);
+    setDirState(CONNECTED(projectDir.name));
+  } catch (e) { if (e.name !== "AbortError") setDirState(esc(e.message), true); }
+};
+
+$("plannedBox").onchange = ev => document.body.classList.toggle("planned", ev.target.checked);
+
+(async () => {
+  const h = await loadHandle();
+  if (h) {
+    projectDir = h;
+    const granted = await ensureDirPermission(false);
+    if (granted && !await looksLikeProjectRoot(h)) {
+      projectDir = null; await saveHandle(null);
+      setDirState("the folder remembered from last time is not the project root — forgotten", true);
+    } else {
+      setDirState(granted ? CONNECTED(h.name)
+                          : `<b>${esc(h.name)}</b> remembered — the first Confirm will ask to re-confirm access once`);
+    }
+  } else renderDirState();
+  await loadAll();
+})();
+</script>
+</body>
+</html>

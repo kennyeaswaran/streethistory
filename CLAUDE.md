@@ -43,6 +43,8 @@ JavaScript-only archives, and committing to git.
 | **using** the map tool (Kenny) | **handbook/MAP-TOOL-GUIDE.md** — serve the folder, open via localhost, align, draw coverage, save |
 | reviewing or editing a NAME entity | **utilities/names-tool.html** — every entity in data/names.js and data/names-new.js, sortable, with an editor for every field. Kenny: `utilities/start-names-tool.command` |
 | building the names tool | **utilities/names-tool.html** itself (its header explains the surgical save); run `node tests/test-names-tool.js` after any change, and `node tests/names-browser-test.js` in a sandbox |
+| confirming the rows of a TEXTUAL document (an ordinance, a newspaper report) | **utilities/documents-tool.html** — the clip beside each row, the row in plain words, Confirm writes that one row. Kenny: `utilities/start-documents-tool.command` |
+| building the documents tool | **utilities/documents-tool.html** (its header) and **data/doc-text.js** (the file surgery and its proof); ROADMAP §2 lists what it leaves room for. Run `node tests/test-documents-tool.js` after any change, and `node tests/documents-browser-test.js` in a sandbox |
 | building the map tool | **handbook/MAP-TOOL-SPEC.md** (align → AI proposals → review). Built end to end in `utilities/map-tool.html`; run `node tests/browser-test.js` after any change |
 | running a checker or a test suite | **tools/README.md** (the checkers, two of them deploy gates, and the helpers) and **tests/README.md** (which suite covers what, and which need Playwright). Run both from the project root |
 | curious how the data got this shape | the git history — the 2026-07 segment migration and the 2026-08 move to documents are both in it |
@@ -60,12 +62,14 @@ The 1897 council minutes and the omnibus renaming files are in
   README.md  CLAUDE.md          the two files tools look for by name
   utilities/                    what Kenny opens:
     start-map-tools.command       double-click: serves the project folder and
-    start-names-tool.command      opens the map tool / names tool
+    start-names-tool.command      opens the map tool / names tool /
+    start-documents-tool.command  documents tool
     new-map.command               inbox/ scan -> documents/<id>/
     check-and-generate.command    before a commit: the deploy gates,
                                   run locally, and whether generated/ changed
     map-tool.html                 align + bound a scan, review its rows
     names-tool.html               review + edit data/names.js
+    documents-tool.html           confirm the rows of a textual document
     project-info.json             written by the launchers (gitignored)
   data/                         what the build reads and the pages load
     names.js                      the authored name layer
@@ -73,6 +77,9 @@ The 1897 council minutes and the omnibus renaming files are in
                                   research and a move into names.js
     site-config.js                vocabulary, normalizeName, NAME_ALIASES
     doc-geometry.js               the geometry core the tool and scripts share
+    doc-text.js                   finding and changing one row in a document
+                                  file's source, shared by the documents tool
+                                  and its test
     streets-geometry.js           the OSM street geometry
   generated/                    written by tools/generate.js, never by hand:
     streets-data.js               the map data. Commit it with the change that
@@ -286,7 +293,7 @@ keeps every one of its entries subsumed or accepted.
   at a sheet's edge* are written by the map tool and clipped by the
   generator; right on the map, and ROADMAP §9 has the fix. *Unconfirmed
   rows* are listed by document in `generated/report.md`, with what to open;
-  the textual ones wait for the review tool (ROADMAP §2, decided that day).
+  the textual ones are confirmed in the documents tool, built that day.
   *The browser suites run in GitHub Actions*
   (`.github/workflows/browser-tests.yml`: only when the code they test
   changes, and not a gate; its `paths` list must name any new file a suite
@@ -400,15 +407,26 @@ keeps every one of its entries subsumed or accepted.
   of a renaming (179 of 186 textual documents carry no rows), historic sheets
   on the site, a year slider, search that folds "eleventh"/"11th", a category
   tree. Read it before starting anything that is not a document or a namesake.
-- **WANTED: a review tool for TEXTUAL documents** (handbook/ROADMAP.md §2,
-  "The tool"; 79 unconfirmed rows were held back at 2026-12-03, 60 of them on 17 textual documents waiting for it — `generated/report.md` lists them by document). Review mode confirms rows against a sheet; the five textual documents —
-  two Herald reports, the 1874 and 1887 ordinances, Ord 4093 — have excerpts and
-  a page clip instead, and nothing can review them. Clearing `confirmed: false`
-  on such a row currently means editing the file by hand, which is how a
+- **The documents tool is built, in a first version** (2026-12-03):
+  `utilities/documents-tool.html` is to a textual document what review mode is
+  to a sheet. It lists the textual documents with unconfirmed rows (60 rows
+  on 17 documents that day, 37 of them Ordinance 48), shows the clip beside
+  each row with the excerpt it cites, says what the row claims and which of
+  three checks apply (the text, the row, the ground: ROADMAP §2), and Confirm
+  changes that one row in the file, adding `confirmedOn`. Before it, clearing
+  `confirmed: false` meant editing the file by hand, which is how a
   transcription came to be marked swept on 2026-09-04 without a human having
-  read it. Much smaller than the map tool: no geometry, no alignment, no
-  coverage — the excerpt beside the clip, `says` linking each row to the
-  sentences that license it, and the `scope` choice made visible.
+  read it. **The edit is surgical and proves itself** (`data/doc-text.js`):
+  every byte outside the row unchanged, and the document equal to the old one
+  but for that row's flag and date, or nothing is written. It re-reads the
+  file from disk first and refuses if the row is no longer the one on screen.
+  `node tests/test-documents-tool.js` runs that over every textual document
+  in the corpus and is a deploy gate; `node tests/documents-browser-test.js`
+  drives the page (sandbox, and GitHub Actions). **Not built, with space
+  kept for each** (the "Show planned" box shows where): proceedings, stage
+  and effective date, the sheets that letter each name, editing, lines with
+  no row, reject and reviewer's notes, all textual documents, the effect on
+  the map. The proceedings part still waits for the hand-written pilots.
 - **`TASK.md` is generated by the tool**, so it goes stale silently every time
   the model gains a way to say something. It is the brief the AI pass reads and
   the only thing standing between a new row kind and a hundred rows in the old

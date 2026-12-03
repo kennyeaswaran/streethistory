@@ -1,7 +1,7 @@
 name: Browser tests
 
-# The three suites that need a browser (tests/README.md): the map tool, the
-# names tool and the public map, each driven in Chromium. They read fixtures
+# The four suites that need a browser (tests/README.md): the map tool, the
+# names tool, the documents tool and the public map, each driven in Chromium. They read fixtures
 # and the committed generated data, never the corpus, and fetch no map tiles.
 #
 # RUNS ONLY WHEN THE CODE UNDER TEST CHANGES (the `paths` list below). Most
@@ -38,6 +38,7 @@ on:
       - "tests/**"
       - "tools/generate.js"
       - "data/doc-geometry.js"
+      - "data/doc-text.js"
       - "data/site-config.js"
       - "data/streets-geometry.js"
       - ".github/workflows/browser-tests.yml"
@@ -75,6 +76,9 @@ jobs:
       - name: Names tool (tests/names-browser-test.js)
         if: success() || failure()
         run: node tests/names-browser-test.js
+      - name: Documents tool (tests/documents-browser-test.js)
+        if: success() || failure()
+        run: node tests/documents-browser-test.js
       - name: Public map (tests/preview-test.js)
         if: success() || failure()
         run: node tests/preview-test.js

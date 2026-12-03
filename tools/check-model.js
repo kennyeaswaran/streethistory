@@ -473,15 +473,25 @@ for (const doc of DOCUMENTS) {
         err(d, `sweptFully:true but rows[${i}] is still an unconfirmed proposal (§5.5)`);
 
   // WHAT IS WAITING FOR A PERSON, document by document, with what to open.
-  // A sheet is confirmed in the map tool's Review mode. A textual document has
-  // no tool yet (ROADMAP §2): someone reads the clip against the row's excerpt
-  // and `confirmed: false` is cleared in the file, with a comment saying who
-  // read what (documents/lah-1889-11-06 is the pattern).
+  // A sheet is confirmed in the map tool's Review mode, a textual document in
+  // the documents tool (utilities/documents-tool.html, since 2026-12-03),
+  // which shows the clip beside each row and writes `confirmed` and
+  // `confirmedOn` into the file.
   {
     const n = (doc.rows || []).filter(r => r.confirmed === false).length;
     if (n && doc.type !== "osm")
       queue(Q.unconfirmed, `${d} — ${doc.shortTitle || doc.title}: ${n} of ${doc.rows.length} row(s); ` +
-        (doc.alignment ? "map tool, Review mode" : `read ${doc.scan || doc.url} against the excerpts in ${d}.js`), n);
+        (doc.alignment ? "map tool, Review mode" : "documents tool (utilities/start-documents-tool.command)"), n);
+  }
+  // `confirmedOn` (§5.5): the day a person confirmed the row. The documents
+  // tool writes it; a row confirmed in the map tool, or by hand before
+  // 2026-12-03, has none, and that is not a fault.
+  for (const [i, row] of (doc.rows || []).entries()) {
+    if (row.confirmedOn === undefined) continue;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(row.confirmedOn)))
+      err(`${d}.rows[${i}]`, "confirmedOn must be YYYY-MM-DD, got:", row.confirmedOn);
+    if (row.confirmed !== true)
+      err(`${d}.rows[${i}]`, "confirmedOn on a row that is not confirmed — a date for a confirmation that is not recorded");
   }
 
   // THE SAME ROW TWICE, field for field. Never meant: the map tool wrote four

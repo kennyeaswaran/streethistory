@@ -73,6 +73,8 @@ module.exports = {
     // "from Morris and Montgomery to Seventeenth street" off
     // lah-1889-11-06-clip.jpg. The California, Consuelo, Pine and Rowland rows
     // are still proposals: nobody has read those lines against the clip.
+    // (`confirmedOn` was added to the three when the documents tool arrived the
+    // same day; it is the field that tool writes.)
     // Audit 2026-09-18 (handbook/change-rows-audit-2026-09-18.md), bin A.
     // ⚠ TWO-DOCUMENT WARRANT. This list was read on Nov. 5 and LAID OVER; the
     // adoption is documents/lah-1889-11-13, "as published a week ago in the HERALD
@@ -99,7 +101,7 @@ module.exports = {
       scope: "whole-name",
       says: ["laid-over", "the-list"],
       mechanism: "renaming",
-      confirmed: true,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Read Nov. 5 and adopted Nov. 12, 1889, as printed here, with Adele Street." },
     // `adele-st`, the other half of this clause, gets no row: its only lettering
     // is a vanished trace (mr010-077), so a whole-name change would land nowhere.
@@ -133,13 +135,13 @@ module.exports = {
       scope: "whole-name",
       says: ["laid-over", "the-list"],
       mechanism: "renaming",
-      confirmed: true,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Read Nov. 5 and adopted Nov. 12, 1889, as printed here, with Laurel Street." },
     { kind: "change", from: "montgomery-street", to: "seventeenth-street",
       scope: "whole-name",
       says: ["laid-over", "the-list"],
       mechanism: "renaming",
-      confirmed: true,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Read Nov. 5 and adopted Nov. 12, 1889, as printed here, with Morris Street, which no sheet in the corpus letters." }
   ]
 };

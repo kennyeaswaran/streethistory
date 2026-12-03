@@ -80,6 +80,7 @@ echo
 echo "  Streetymology — serving $(pwd)"
 echo
 echo "    names tool      $BASE/utilities/names-tool.html"
+echo "    documents tool  $BASE/utilities/documents-tool.html"
 echo "    map tool        $BASE/utilities/map-tool.html"
 echo "    the map         $BASE/index.html"
 echo

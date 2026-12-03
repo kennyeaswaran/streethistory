@@ -328,6 +328,42 @@ in front of the reviewer. Which checks apply depends on the row's `scope`:
 `extent`: all three. `extent-unresolved`: 1 and 2 only, since it draws
 nothing.
 
+### The first version of the tool, and the room it leaves (built 2026-12-03)
+
+Kenny's decision: build a small tool now, ahead of the pilots, because the
+held-back rows are waiting on it and a read-and-confirm page does not depend
+on the proceedings design. It is `utilities/documents-tool.html`, opened by
+`utilities/start-documents-tool.command`; the file surgery is
+`data/doc-text.js`, and the tests are `tests/test-documents-tool.js` (a
+deploy gate) and `tests/documents-browser-test.js`. It also shows every
+image in a document's folder as a tab, which the plan had left for later,
+because an ordinance on two pages could not be confirmed without it.
+
+**In the first version:** the textual documents that have unconfirmed rows,
+listed with how many are waiting; for one document, the clip beside its
+excerpts and the rows that cite each; for each row, what it claims in plain
+words, which of the three checks below apply, and for an `extent` row the
+historic wording beside the modern cross streets; a Confirm button per row
+that writes the document file surgically, as the names tool writes
+`names.js`, changing that row and recording the date.
+
+**Wanted later, and the layout leaves room for each** so that adding one
+is filling a space and not a redesign. None of these is built; each is an
+element with class `later` in the page, hidden until "Show planned" is
+ticked, and `tests/documents-browser-test.js` asserts every one is there.
+
+| Later feature | Where it goes | What it needs |
+|---|---|---|
+| **Proceedings**: several documents linked as one renaming (petition, adoption, approval, repeal), and a document moved out of a group it was wrongly put in | the list on the left is a TREE from the start, proceeding above document, every document alone in its own group for now; a bar above the list for actions on a selection; a strip across the top of the main area for the steps in date order | multi-select in the list, link and split, the `proceedings/<id>.js` shape above; the hard part is the model, and the pilots still come first |
+| **Stage and effective date** of each document (laid over, recommended, adopted, approved, published) | a header strip above the clip, showing today only the document's date, type and link | the closed stage list above; `lah-1889-11-06` and `lah-1896-06-16` are the cases that need it |
+| **The ground**: the sheets that letter each name in a row, and where | a collapsed panel inside each row card | the corpus scan the names tool already does; later a small map |
+| **Editing**: a new excerpt, a new or changed row, the cross streets of an `extent` row | the row cards and excerpt blocks are forms shown read-only; an "add" button at the end of each list, disabled | writing more than one field of a row |
+| **Lines with no row**: each item of a long list (41 names on the 1889 list, 7 rows) marked as has a row / old name not in the corpus / off the map | under each excerpt, between its text and its rows | splitting an excerpt into items; it is what would have caught Adele and Montgomery, and it turns into a WANTED list |
+| **Reject, and a reviewer's note** on a row, exported for the next AI pass (the same gap as the map tool's, §9) | beside Confirm in each row card; an export button in the bar above the list | a note field on the row |
+| **A transcription beside the images** (the tabs for several images are built) | another tab above the image | reading the `.md` in the document's folder |
+| **All textual documents**, not only those with rows waiting: the 156 reports with no rows, and which names cite each | filter chips and a search box above the list; "cited by" in the header strip | the reverse of a name's `sources` |
+| **What confirming would change on the map**: the timeline before and after | a panel along the bottom of the right-hand column | the generator's timeline run in the page on one street; the heaviest item here |
+
 ---
 
 ## 3. Historic maps on the public site — *someday; a cheap first step exists*
@@ -559,13 +595,17 @@ MODEL-SPEC §§4–5 and CLAUDE.md's broken-rules list stay as they are.
 5. **`documents.js` and the coverage layer** (§3, first step).
 6. **The bridging report, then the rectangle rule and existence hull** (§1B).
 7. **Ordinance 48 as a proceeding**; migrate `ord-4093`, Buena Vista and the
-   Miramar chain; **then the textual review tool**, which also clears the 61
-   held-back rows (§2). If those rows start to matter, the tool can move ahead
-   of Ordinance 48.
+   Miramar chain. **The textual review tool moved ahead of all of this and
+   was built on 2026-12-03**, in a small first version (§2, "The first
+   version of the tool"); the proceedings part of it still waits for the
+   pilots.
 8. **The year slider** (§5a); the imagery overlay (§3) once the rights and
    repo-size questions have answers; "runs off the sheet" (§1C) once §1B has
    shown what the bridging actually produces.
 9. A new neighbourhood (§8), when Kenny wants to spend the alignment time.
+
+Outside this order: the two map-tool fixes in §9 and the smaller jobs in §12
+do not depend on anything above and can be done whenever.
 
 ---
 
@@ -598,3 +638,78 @@ The guard against the generated map having lost something the hand-made one
 said is `node tools/check-legacy.js` (legacy/README.md). It is temporary: the
 first time it fails on a difference that was intended, consider retiring it,
 along with `legacy/` and `tools/diff-street.js`, instead of adding an accept.
+
+---
+
+## 12. Smaller jobs from the 2026-12 review — each can be done alone
+
+Written 2026-12-03 so that any one of these can be picked up in a separate
+session. Each says what is wrong, where, and what done looks like. The two
+map-tool jobs from the same review are in §9, and the document tool is §2.
+
+- **An About page and a way to send a correction** — *quick to medium;
+  `index.html`.* The header offers only "Similar projects". Nothing tells a
+  reader what the colours mean (a document speaks about this ground, or only
+  the base map does), what "by 1873" claims, what "per a newspaper report"
+  means, or how the dates are derived. Method belongs here and not in a popup
+  (CLAUDE.md rule 8). Needs one decision from Kenny: where corrections go (an
+  email address, or the repository's issues). `tests/preview-test.js` should
+  open it.
+- **A phone layout** — *medium; `index.html`.* There are no media queries. The
+  panel is 250 px wide at the top left and covers most of a phone screen; the
+  popup is a 320 px box that scrolls. Collapse the panel to a button on a
+  narrow screen, and consider a drawer for a street's history, which would
+  also suit §1 Step A's stretch table. `tests/preview-test.js` at a phone
+  viewport.
+- **Move the Overpass download out of the public page** — *quick to medium.*
+  `index.html` carries four Overpass endpoints, a localStorage cache and a
+  hidden "Save geometry file" button, about 180 lines. Visitors never use
+  them: the deploy always ships `data/streets-geometry.js` and fails without
+  it. It is NOT dead code, though. It is how the geometry file is made when
+  coverage changes (ADDING-A-NEIGHBORHOOD.md step; README; PUBLISHING.md
+  step 1), so it wants a home of its own, a helper page in `utilities/` or a
+  script, with those three documents updated to point at it.
+- **Tests that cut code out of a file by searching for text** — *medium.*
+  `tests/test-review.js` slices the review model out of
+  `utilities/map-tool.html` between string markers, and
+  `tests/test-timeline.js` cuts `timelineFor` out of `tools/generate.js` by
+  line. That is how `test-review.js` once went dead without anyone noticing
+  (CLAUDE.md). `data/doc-geometry.js` is the pattern to copy: one module that
+  the page loads and the test requires.
+- **Public prose nobody has approved** — *a decision, then quick.*
+  `tools/check-model.js` reports `namedAfter` approved on 64 of 331 entities,
+  and the site prints the other 267 the same way. Either mark unapproved
+  text on the site, or sort the names tool's approval list by street length
+  so the most-read lines are approved first.
+- **A plain page of every name** — *medium; generator only.* A site made of
+  popups cannot be found by a search engine or cited. An A to Z page from the
+  same data (name, what it is named for, dates, sources, a link into the
+  map), written by `tools/generate.js` and staged by the deploy.
+- **The repository is heavier than it needs to be** — *quick, then a
+  decision.* The pack is 383 MB. About 120 MB of tracked files are 17 phone
+  photographs in the parked `documents/_viole-1904/photos/`; the transcription
+  made from them (`index.tsv`, `NOTES.md`) is what is worth keeping in git.
+  Quick part: ignore that folder and stop tracking it (a git step, so
+  Kenny's). Decision: whether to rewrite history to shrink the pack, which
+  also holds an 18 MB `tmp/pdfs/…pgm`; that means a force-push.
+- **CLAUDE.md is 441 lines and asks to be kept short** — *quick.* About a
+  third is the "State" section, a changelog whose counts go stale. Move it to
+  a handbook file and keep the map and the eight rules.
+- **`.git` lives inside Dropbox** — *a decision.* The likely source of the
+  lock debris CLAUDE.md describes. `git init --separate-git-dir` would keep
+  the history outside Dropbox while the working tree stays in it; try it on a
+  copy first and check that GitHub Desktop accepts it.
+- **Unconfirmed rows still choose citations** — *a decision; left as it is
+  2026-12-03.* `DOCS_ATTESTING` in `tools/generate.js` counts a row whether or
+  not it is confirmed, so a held-back row can change which document a stretch
+  cites as the earliest to letter its name (it never reaches the timeline).
+  The popup then lists a source its history does not yet use, which
+  under-claims and seemed acceptable.
+- **Loose ends in the data, none urgent.** The pairs under "Rows of one
+  document covering the same ground" in `generated/report.md` that are not
+  two roadways (12685 Olive Court, mr006-308 Toriumi Plaza, mr053-069 2nd
+  Street). `montgomery-street` in `data/names-new.js` is spelled "Montgomery
+  Street." with the plat's full stop, and the map prints it so. Node 22 in
+  the two workflows reaches its end in spring 2027 (PUBLISHING.md). The
+  project note `claude/switchover-status.md` in claude.ai is from September
+  and stale; delete it there.

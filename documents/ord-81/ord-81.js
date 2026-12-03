@@ -117,7 +117,7 @@ module.exports = {
       scope: "extent-unresolved",
       says: ["sec-1", "title"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "The document\u2019s own words for the extent: \u201Cextending from Wilmington street to " +
             "Alameda street, lying between Requena and First streets\u201D. In modern terms that is " +
             "Judge John Aiso Street east to Alameda Street, between Temple Street and 1st Street \u2014 " +

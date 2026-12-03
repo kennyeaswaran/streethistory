@@ -128,26 +128,25 @@
   - tr0013-048.rows[4]: state row on Crocker Street
   - tr0030-086.rows[5]: state row on Georgia Street
   - tr0030-086.rows[6]: state row on Delong Street
-- **79 unconfirmed row(s), held back from the map until a person checks each against its sheet or clip (§5.5)**
-  - lae-1924-04-12 — Orange street becomes Wilshire boulevard: 1 of 1 row(s); read documents/lae-1924-04-12/lae-1924-04-12-clip.jpg against the excerpts in lae-1924-04-12.js
-  - lah-1886-01-15 — Ord. 207, the 1886 William Street renamings: 2 of 2 row(s); read documents/lah-1886-01-15/lah-1886-01-15-clip.jpg against the excerpts in lah-1886-01-15.js
-  - lah-1886-07-23 — Ord. 242, Guadalupe → Davies and Cemetery → Castelar: 1 of 1 row(s); read documents/lah-1886-07-23/lah-1886-07-23-clip.jpg against the excerpts in lah-1886-07-23.js
-  - lah-1889-05-10 — Ord. 48, the 1889 omnibus (212 changes): 37 of 37 row(s); read documents/lah-1889-05-10/lah-1889-05-10-clip.jpg against the excerpts in lah-1889-05-10.js
-  - lah-1889-09-19 — Ord. 364, Diamond and Second → First Street: 1 of 1 row(s); read documents/lah-1889-09-19/lah-1889-09-19-clip.jpg against the excerpts in lah-1889-09-19.js
-  - lah-1889-11-06 — the Nov. 1889 numbering list: 4 of 7 row(s); read documents/lah-1889-11-06/lah-1889-11-06-clip.jpg against the excerpts in lah-1889-11-06.js
-  - lah-1889-12-14 — Ord. 482, Regent → Maple: 2 of 2 row(s); read documents/lah-1889-12-14/lah-1889-12-14-clip.jpg against the excerpts in lah-1889-12-14.js
-  - lah-1893-09-17 — Ord. 1834, Balboa → Norwood and five others: 1 of 1 row(s); read documents/lah-1893-09-17/lah-1893-09-17-clip.jpg against the excerpts in lah-1893-09-17.js
-  - lah-1893-10-29 — Ord. 1888, the making of Sunset Boulevard: 1 of 1 row(s); read documents/lah-1893-10-29/lah-1893-10-29-clip.jpg against the excerpts in lah-1893-10-29.js
-  - lah-1894-07-24 — the 1894 Castelar → Hill renaming: 1 of 1 row(s); read documents/lah-1894-07-24/lah-1894-07-24-clip.jpg against the excerpts in lah-1894-07-24.js
-  - lah-1895-07-02 — the 1895 Hoover Street rule and Grand Avenue: 1 of 1 row(s); read documents/lah-1895-07-02/lah-1895-07-02-clip.jpg against the excerpts in lah-1895-07-02.js
-  - lah-1896-06-16 — the June 1896 Lemon Street recommendations: 1 of 1 row(s); read documents/lah-1896-06-16/lah-1896-06-16-clip.jpg against the excerpts in lah-1896-06-16.js
-  - lah-1896-09-03 — the Aug. 1896 renamings (Herald list): 3 of 3 row(s); read documents/lah-1896-09-03/lah-1896-09-03-clip.jpg against the excerpts in lah-1896-09-03.js
-  - lah-1897-02-24 — the adoption of Ordinance No. 4093: 1 of 1 row(s); read documents/lah-1897-02-24/lah-1897-02-24-clip.jpg against the excerpts in lah-1897-02-24.js
+- **78 unconfirmed row(s), held back from the map until a person checks each against its sheet or clip (§5.5)**
+  - lae-1924-04-12 — Orange street becomes Wilshire boulevard: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
+  - lah-1886-01-15 — Ord. 207, the 1886 William Street renamings: 2 of 2 row(s); documents tool (utilities/start-documents-tool.command)
+  - lah-1886-07-23 — Ord. 242, Guadalupe → Davies and Cemetery → Castelar: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
+  - lah-1889-05-10 — Ord. 48, the 1889 omnibus (212 changes): 37 of 37 row(s); documents tool (utilities/start-documents-tool.command)
+  - lah-1889-09-19 — Ord. 364, Diamond and Second → First Street: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
+  - lah-1889-11-06 — the Nov. 1889 numbering list: 4 of 7 row(s); documents tool (utilities/start-documents-tool.command)
+  - lah-1889-12-14 — Ord. 482, Regent → Maple: 2 of 2 row(s); documents tool (utilities/start-documents-tool.command)
+  - lah-1893-09-17 — Ord. 1834, Balboa → Norwood and five others: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
+  - lah-1893-10-29 — Ord. 1888, the making of Sunset Boulevard: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
+  - lah-1894-07-24 — the 1894 Castelar → Hill renaming: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
+  - lah-1895-07-02 — the 1895 Hoover Street rule and Grand Avenue: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
+  - lah-1896-06-16 — the June 1896 Lemon Street recommendations: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
+  - lah-1896-09-03 — the Aug. 1896 renamings (Herald list): 3 of 3 row(s); documents tool (utilities/start-documents-tool.command)
+  - lah-1897-02-24 — the adoption of Ordinance No. 4093: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
   - mr005-035 — W. G. Spencer Subdivision: 3 of 3 row(s); map tool, Review mode
   - mr055-071 — F. T. Bicknell's Subdivision: 2 of 2 row(s); map tool, Review mode
-  - ord-105 — Ord. 105, High street dedicated through Block 35½: 1 of 1 row(s); read documents/ord-105/ord-105-p332.jpg against the excerpts in ord-105.js
-  - ord-81 — Ord. 81, Turner street west of Alameda becomes Jackson: 1 of 1 row(s); read documents/ord-81/ord-81-p234.jpg against the excerpts in ord-81.js
-  - ord-92 — Ord. 92, Commercial street named Ducommun: 1 of 1 row(s); read documents/ord-92/ord-92-p274.jpg against the excerpts in ord-92.js
+  - ord-105 — Ord. 105, High street dedicated through Block 35½: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
+  - ord-92 — Ord. 92, Commercial street named Ducommun: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
   - tr0013-008 — Tract No. 54: 6 of 6 row(s); map tool, Review mode
   - tr0015-161b — Tract No. 680: 2 of 2 row(s); map tool, Review mode
   - tr0016-089 — Tract No. 841: 6 of 6 row(s); map tool, Review mode
