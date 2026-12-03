@@ -164,7 +164,7 @@ console.log("\nthe entity serialiser");
     namedAfter: "{{Georgia Herrick Bell}} (1845–1899)",
     namedAfterLink: "https://en.wikipedia.org/wiki/x",
     categories: ["person", "alive"],
-    sources: [{ title: "S", url: "https://y/" }],
+    sources: [{ title: "S", url: "https://y/" }, { title: "C", url: "https://z/", context: true }],
     basis: "eponymous", rival: true, sharesWarrantWith: ["georgia-east"],
     refuted: [{ candidate: "the state", killedBy: "the plat letters the family", kind: "namesake" }],
     disputed: false, note: "public", internalNote: "private",
@@ -182,6 +182,8 @@ console.log("\nthe entity serialiser");
   // These name the fields explicitly so a future omission fails loudly.
   for (const f of ["basis", "rival", "sharesWarrantWith", "refuted"])
     ok(`\`${f}\` survives the serialiser`, new RegExp(`\\n    ${f}:`).test(text));
+  ok("a source's `context` flag survives the serialiser", /\n        context: true \}/.test(text) &&
+     back.sources[1].context === true && !("context" in back.sources[0]));
   ok("basis is written between sources and disputed",
      text.indexOf("\n    basis:") > text.indexOf("\n    sources:") &&
      text.indexOf("\n    basis:") < text.indexOf("\n    disputed:"));
@@ -300,6 +302,25 @@ console.log("\nvalidation");
        .some(x => /which letters this name/.test(x.msg)));
   ok("citing one that does NOT letter it is flagged differently",
      cwrns(cited).some(m => /does NOT letter this name/.test(m)));
+  // A document with no rows letters nothing, so it cannot answer the question
+  // (tools/check-model.js counts these as a queue instead of warning).
+  ok("…but not when the cited document carries no rows at all",
+     !cwrns(cited, { ...corpus, rowless: new Set(["mr030-009-p5"]) })
+       .some(m => /does NOT letter this name/.test(m)));
+  // `context: true` on the citation: the author says it is cited for something
+  // other than the name appearing on it. One entity's one source.
+  const ctx = { ...base(), sources: [{ title: "t", url, context: true }] };
+  ok("a citation marked `context: true` is not flagged",
+     !cwrns(ctx).some(m => /does NOT letter this name/.test(m)));
+  ok("…and another entity citing the same document without the flag still is",
+     (validateAll({ a: ctx, b: cited }, corpus).b || []).some(x => /does NOT letter this name/.test(x.msg)));
+  ok("…and `context: false` is refused, since the flag is true or absent",
+     errs({ a: { ...base(), sources: [{ title: "t", url: "https://x/", context: false }] } })
+       .some(m => /`context` is a flag/.test(m)));
+  ok("…and it is still flagged when another document at that url does have rows",
+     cwrns(cited, { docsByUrl: { [url]: ["mr030-009-p5", "mr030-009-p1"] }, attesting: { a: ["mr030-009-p2"] },
+                    rowless: new Set(["mr030-009-p5"]) })
+       .some(m => /does NOT letter this name/.test(m)));
   ok("…and says where the name IS lettered", cwrns(cited).some(m => /mr030-009-p2/.test(m)));
   // The county serves all five Wolfskill sheets as one PDF, and the LAPL scan
   // of the Ord survey is a copy of all five Ord sheets: a citation of either

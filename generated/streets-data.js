@@ -4462,7 +4462,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1875",
-            "until": "?",
+            "until": "Nov. 1889",
             "name": "Laurel Street",
             "entityId": "laurel-dtla",
             "formInForce": "Laurel Street",
@@ -4471,19 +4471,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
           },
           {
-            "from": "?",
+            "from": "Nov. 1889",
             "until": null,
             "name": "15th Street",
             "entityId": "fifteenth-street",
             "formInForce": "15th Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed, per a newspaper report: the Nov. 1889 numbering list {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           }
         ],
         "note": null,
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.86,
         "earliest": {
           "year": 1875,
           "kind": "by"
@@ -4545,99 +4545,6 @@ const STREET_DATA = {
         "label": "part of (Laurel St)",
         "name": "15th Street",
         "entityId": "fifteenth-street",
-        "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 15th Street",
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1875",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1875",
-            "until": "?",
-            "name": "Laurel Street",
-            "entityId": "laurel-dtla",
-            "formInForce": "Laurel Street",
-            "how": "origin",
-            "origin": "labeled “LAUREL STREET” on the 1875 Vineyard Subdivision and the 1875 Morris Plan {{(source)}} — The laurel, one of four tree names lettered together on the Morris Plan — Elm, Laurel, Palm and Pine",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
-          },
-          {
-            "from": "?",
-            "until": null,
-            "name": "15th Street",
-            "entityId": "fifteenth-street",
-            "formInForce": "15th Street",
-            "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
-          }
-        ],
-        "note": null,
-        "attested": true,
-        "knownFraction": 0,
-        "earliest": {
-          "year": 1875,
-          "kind": "by"
-        },
-        "categories": [
-          "number",
-          "renamed",
-          "basis-intrinsic"
-        ],
-        "ancestors": [
-          "abstract",
-          "basis"
-        ],
-        "formerCategories": [
-          "tree"
-        ],
-        "formerAncestors": [
-          "nature"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: 1st Street (on the numbering system)",
-            "url": "https://lastreetnames.com/street/0001st-street/"
-          },
-          {
-            "title": "Vineyard Subdivision, Los Angeles Cal., for Sale by Wiley & Berry (M.R. 3-38, May 4, 1875; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
-          },
-          {
-            "title": "Los Angeles Herald, Nov. 13, 1889 — the same ordinance “was read and adopted” at the Council meeting of Nov. 12",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891113.1.2"
-          },
-          {
-            "title": "George Garrigues, What Ever Became of Those Old L.A. City Streets? — “Laurel St., bet. Pacific & Magnolia, is part of W. 15th St. (06)”",
-            "url": "https://stevemorse.org/census/changes/LosAngelesChanges2.htm"
-          }
-        ],
-        "minLng": -118.2642,
-        "maxLng": -118.2625,
-        "from": {
-          "px": [
-            122,
-            1193
-          ]
-        },
-        "to": {
-          "px": [
-            202,
-            393
-          ]
-        }
-      },
-      {
-        "label": "part of (Laurel St)",
-        "name": "15th Street",
-        "entityId": "fifteenth-street",
         "namedAfter": "Its ordinal position in the downtown grid — the numbering system was in place by 1849",
         "namedAfterLink": null,
         "planned": {
@@ -4648,28 +4555,28 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1875",
-            "until": "?",
+            "until": "Nov. 1889",
             "name": "Laurel Street",
             "entityId": "laurel-dtla",
             "formInForce": "Laurel Street",
             "how": "origin",
-            "origin": "labeled “LAUREL STREET” and “Laurel Street” on the 1875 Vineyard Subdivision and the 1886 Josefa Subdivision {{(source)}} — The laurel, one of four tree names lettered together on the Morris Plan — Elm, Laurel, Palm and Pine",
+            "origin": "labeled “LAUREL STREET” and “Laurel Street” on the 1875 Vineyard Subdivision, the 1875 Morris Plan and the 1886 Josefa Subdivision {{(source)}} — The laurel, one of four tree names lettered together on the Morris Plan — Elm, Laurel, Palm and Pine",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
           },
           {
-            "from": "by 1893",
+            "from": "Nov. 1889",
             "until": null,
             "name": "15th Street",
             "entityId": "fifteenth-street",
             "formInForce": "15th Street",
             "how": "origin",
-            "origin": "labeled “15th ST.” and “(formerly Laura St)” on the 1893 Miguel Subdivision {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-016.pdf"
+            "origin": "renamed, per a newspaper report: the Nov. 1889 numbering list {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           }
         ],
         "note": null,
         "attested": true,
-        "knownFraction": 0.82,
+        "knownFraction": 0.86,
         "earliest": {
           "year": 1875,
           "kind": "by"
@@ -4704,12 +4611,12 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-094.pdf"
           },
           {
-            "title": "Miguel Subdivision, part of the Celis Vineyard Tract in Los Angeles City, Cal. (M.R. 53-16, Mar. 25, 1893; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-016.pdf"
-          },
-          {
             "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
+          },
+          {
+            "title": "Miguel Subdivision, part of the Celis Vineyard Tract in Los Angeles City, Cal. (M.R. 53-16, Mar. 25, 1893; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-016.pdf"
           },
           {
             "title": "Los Angeles Herald, Nov. 13, 1889 — the same ordinance “was read and adopted” at the Council meeting of Nov. 12",
@@ -4720,12 +4627,12 @@ const STREET_DATA = {
             "url": "https://stevemorse.org/census/changes/LosAngelesChanges2.htm"
           }
         ],
-        "minLng": -118.2625,
+        "minLng": -118.2642,
         "maxLng": -118.2619,
         "from": {
           "px": [
-            202,
-            393
+            122,
+            1193
           ]
         },
         "to": {
@@ -4749,7 +4656,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Nov. 1889",
             "name": "Laurel Street",
             "entityId": "laurel-dtla",
             "formInForce": "Laurel Street",
@@ -4758,19 +4665,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-094.pdf"
           },
           {
-            "from": "by 1893",
+            "from": "Nov. 1889",
             "until": null,
             "name": "15th Street",
             "entityId": "fifteenth-street",
             "formInForce": "15th Street",
             "how": "origin",
-            "origin": "labeled “15th ST.” and “(formerly Laura St)” on the 1893 Miguel Subdivision {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-016.pdf"
+            "origin": "renamed, per a newspaper report: the Nov. 1889 numbering list {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           }
         ],
         "note": null,
         "attested": true,
-        "knownFraction": 0.76,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -4801,16 +4708,16 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-094.pdf"
           },
           {
+            "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
+          },
+          {
             "title": "Miguel Subdivision, part of the Celis Vineyard Tract in Los Angeles City, Cal. (M.R. 53-16, Mar. 25, 1893; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-016.pdf"
           },
           {
             "title": "Vineyard Subdivision, Los Angeles Cal., for Sale by Wiley & Berry (M.R. 3-38, May 4, 1875)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           },
           {
             "title": "Los Angeles Herald, Nov. 13, 1889 — the same ordinance “was read and adopted” at the Council meeting of Nov. 12",
@@ -4947,7 +4854,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Nov. 1889",
             "name": "Montgomery Street.",
             "entityId": "montgomery-street",
             "formInForce": "Montgomery Street.",
@@ -4956,19 +4863,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR009/MR009-052.pdf"
           },
           {
-            "from": "by 1915",
+            "from": "Nov. 1889",
             "until": null,
             "name": "17th Street",
             "entityId": "seventeenth-street",
             "formInForce": "17th Street",
             "how": "origin",
-            "origin": "labeled “17TH STREET” on the 1915 Whiffen Tract {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0030/TR0030-086.pdf"
+            "origin": "renamed, per a newspaper report: the Nov. 1889 numbering list {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           }
         ],
         "note": "The numbering ordinance read to the Council on Nov. 5, 1889 and adopted a week later turned Morris and Montgomery Streets into Seventeenth Street — so this stretch of the numbered grid arrived by renaming rather than by extension, as most of the grid south of Pico did.",
         "attested": true,
-        "knownFraction": 0.63,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -4985,107 +4892,24 @@ const STREET_DATA = {
         "disputed": false,
         "sources": [
           {
-            "title": "Los Angeles Herald, Nov. 6, 1889 — the numbering ordinance as read to the Council: “from Morris and Montgomery to Seventeenth street”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
-          },
-          {
             "title": "Los Angeles Herald, Nov. 13, 1889 — the same ordinance “was read and adopted” at the Council meeting of Nov. 12",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891113.1.2"
           },
           {
             "title": "Map of Collins Subdivision of Block 1, Bell's Addition to Los Angeles, Cal. (M.R. 9-52, Jan. 1886; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR009/MR009-052.pdf"
+          },
+          {
+            "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           },
           {
             "title": "Map of Whiffen Tract (Oct. 1915; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0030/TR0030-086.pdf"
           }
         ],
-        "maxLng": -118.2721,
-        "from": null,
-        "to": {
-          "px": [
-            1613,
-            1271
-          ]
-        }
-      },
-      {
-        "label": "part of (Montgomery Street.)",
-        "name": "17th Street",
-        "entityId": "seventeenth-street",
-        "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 17th Street",
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1886",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR009/MR009-052.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1886",
-            "until": "?",
-            "name": "Montgomery Street.",
-            "entityId": "montgomery-street",
-            "formInForce": "Montgomery Street.",
-            "how": "origin",
-            "origin": "labeled “Montgomery Street.” on the 1886 Collins Subdivision {{(source)}} — no namesake documented",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR009/MR009-052.pdf"
-          },
-          {
-            "from": "?",
-            "until": null,
-            "name": "17th Street",
-            "entityId": "seventeenth-street",
-            "formInForce": "17th Street",
-            "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
-          }
-        ],
-        "note": "The numbering ordinance read to the Council on Nov. 5, 1889 and adopted a week later turned Morris and Montgomery Streets into Seventeenth Street — so this stretch of the numbered grid arrived by renaming rather than by extension, as most of the grid south of Pico did.",
-        "attested": true,
-        "knownFraction": 0,
-        "earliest": {
-          "year": 1886,
-          "kind": "by"
-        },
-        "categories": [
-          "number",
-          "renamed",
-          "basis-intrinsic"
-        ],
-        "ancestors": [
-          "abstract",
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "Los Angeles Herald, Nov. 6, 1889 — the numbering ordinance as read to the Council: “from Morris and Montgomery to Seventeenth street”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
-          },
-          {
-            "title": "Los Angeles Herald, Nov. 13, 1889 — the same ordinance “was read and adopted” at the Council meeting of Nov. 12",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891113.1.2"
-          },
-          {
-            "title": "Map of Collins Subdivision of Block 1, Bell's Addition to Los Angeles, Cal. (M.R. 9-52, Jan. 1886; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR009/MR009-052.pdf"
-          },
-          {
-            "title": "Map of Whiffen Tract (Oct. 1915)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0030/TR0030-086.pdf"
-          }
-        ],
-        "minLng": -118.2721,
         "maxLng": -118.2708,
-        "from": {
-          "px": [
-            1613,
-            1271
-          ]
-        },
+        "from": null,
         "to": {
           "px": [
             932,
@@ -5115,16 +4939,12 @@ const STREET_DATA = {
         "disputed": false,
         "sources": [
           {
-            "title": "Los Angeles Herald, Nov. 6, 1889 — the numbering ordinance as read to the Council: “from Morris and Montgomery to Seventeenth street”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
-          },
-          {
             "title": "Los Angeles Herald, Nov. 13, 1889 — the same ordinance “was read and adopted” at the Council meeting of Nov. 12",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891113.1.2"
           },
           {
-            "title": "Map of Whiffen Tract (Oct. 1915)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0030/TR0030-086.pdf"
+            "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           }
         ],
         "minLng": -118.2708,
@@ -22638,7 +22458,7 @@ const STREET_DATA = {
             "entityId": "belmont-ave",
             "formInForce": "Belmont Avenue",
             "how": "renaming",
-            "origin": "renamed per the 1887 Texas → Belmont renaming {{(source)}}",
+            "origin": "renamed, per a newspaper report: the 1887 Texas → Belmont renaming {{(source)}}",
             "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18870104.1.7"
           }
         ],
@@ -25597,7 +25417,7 @@ const STREET_DATA = {
             "entityId": "broadway",
             "formInForce": "Broadway",
             "how": "renaming",
-            "origin": "renamed per the 1890 Fort Street renaming (Herald report) {{(source)}}",
+            "origin": "renamed, per a newspaper report: the 1890 Fort Street renaming {{(source)}}",
             "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18900220.1.2"
           }
         ],
@@ -25687,7 +25507,7 @@ const STREET_DATA = {
             "entityId": "broadway",
             "formInForce": "Broadway",
             "how": "renaming",
-            "origin": "renamed per the 1890 Fort Street renaming (Herald report) {{(source)}}",
+            "origin": "renamed, per a newspaper report: the 1890 Fort Street renaming {{(source)}}",
             "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18900220.1.2"
           }
         ],
@@ -33489,7 +33309,7 @@ const STREET_DATA = {
             "entityId": "pearl",
             "formInForce": "Pearl Street",
             "how": "renaming",
-            "origin": "renamed per the Feb. 1874 council action (Herald report) {{(source)}} — no namesake is documented in the 1874 council report; in 1897 ex-Mayor J. R. Toberman claimed the naming as his own — a claim about who did the naming, not about what the name was for",
+            "origin": "renamed, per a newspaper report: the Feb. 1874 council action {{(source)}} — no namesake is documented in the 1874 council report; in 1897 ex-Mayor J. R. Toberman claimed the naming as his own — a claim about who did the naming, not about what the name was for",
             "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18740227.2.10"
           },
           {
@@ -33612,7 +33432,7 @@ const STREET_DATA = {
             "entityId": "pearl",
             "formInForce": "Pearl Street",
             "how": "renaming",
-            "origin": "renamed per the Feb. 1874 council action (Herald report) {{(source)}} — no namesake is documented in the 1874 council report; in 1897 ex-Mayor J. R. Toberman claimed the naming as his own — a claim about who did the naming, not about what the name was for",
+            "origin": "renamed, per a newspaper report: the Feb. 1874 council action {{(source)}} — no namesake is documented in the 1874 council report; in 1897 ex-Mayor J. R. Toberman claimed the naming as his own — a claim about who did the naming, not about what the name was for",
             "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18740227.2.10"
           },
           {
@@ -33740,7 +33560,7 @@ const STREET_DATA = {
             "entityId": "pearl",
             "formInForce": "Pearl Street",
             "how": "origin",
-            "origin": "renamed per the Feb. 1874 council action (Herald report) {{(source)}} — no namesake is documented in the 1874 council report; in 1897 ex-Mayor J. R. Toberman claimed the naming as his own — a claim about who did the naming, not about what the name was for",
+            "origin": "renamed, per a newspaper report: the Feb. 1874 council action {{(source)}} — no namesake is documented in the 1874 council report; in 1897 ex-Mayor J. R. Toberman claimed the naming as his own — a claim about who did the naming, not about what the name was for",
             "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18740227.2.10"
           },
           {
@@ -34095,7 +33915,7 @@ const STREET_DATA = {
             "entityId": "pearl",
             "formInForce": "Pearl Street",
             "how": "renaming",
-            "origin": "renamed per the Feb. 1874 council action (Herald report) {{(source)}} — no namesake is documented in the 1874 council report; in 1897 ex-Mayor J. R. Toberman claimed the naming as his own — a claim about who did the naming, not about what the name was for",
+            "origin": "renamed, per a newspaper report: the Feb. 1874 council action {{(source)}} — no namesake is documented in the 1874 council report; in 1897 ex-Mayor J. R. Toberman claimed the naming as his own — a claim about who did the naming, not about what the name was for",
             "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18740227.2.10"
           },
           {
@@ -52197,7 +52017,7 @@ const STREET_DATA = {
             "entityId": "walters-street",
             "formInForce": "Walters Street",
             "how": "renaming",
-            "origin": "renamed per the 1886 High → Walters renaming {{(source)}} — the name given to High Street, north of the plaza, by an ordinance of September 1886, and still in official use in May 1890, when the city engineer's map of Walters Street was declared official. An omnibus ordinance passed that October would have made it Ord Street, but the mayor returned it unsigned; the change to Ord came by an instrument not yet found",
+            "origin": "renamed, per a newspaper report: the 1886 High → Walters renaming {{(source)}} — the name given to High Street, north of the plaza, by an ordinance of September 1886, and still in official use in May 1890, when the city engineer's map of Walters Street was declared official. An omnibus ordinance passed that October would have made it Ord Street, but the mayor returned it unsigned; the change to Ord came by an instrument not yet found",
             "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18860921.1.5"
           },
           {
@@ -52312,7 +52132,7 @@ const STREET_DATA = {
             "entityId": "walters-street",
             "formInForce": "Walters Street",
             "how": "renaming",
-            "origin": "renamed per the 1886 High → Walters renaming {{(source)}} — the name given to High Street, north of the plaza, by an ordinance of September 1886, and still in official use in May 1890, when the city engineer's map of Walters Street was declared official. An omnibus ordinance passed that October would have made it Ord Street, but the mayor returned it unsigned; the change to Ord came by an instrument not yet found",
+            "origin": "renamed, per a newspaper report: the 1886 High → Walters renaming {{(source)}} — the name given to High Street, north of the plaza, by an ordinance of September 1886, and still in official use in May 1890, when the city engineer's map of Walters Street was declared official. An omnibus ordinance passed that October would have made it Ord Street, but the mayor returned it unsigned; the change to Ord came by an instrument not yet found",
             "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18860921.1.5"
           },
           {
@@ -52429,7 +52249,7 @@ const STREET_DATA = {
             "entityId": "walters-street",
             "formInForce": "Walters Street",
             "how": "renaming",
-            "origin": "renamed per the 1886 High → Walters renaming {{(source)}} — the name given to High Street, north of the plaza, by an ordinance of September 1886, and still in official use in May 1890, when the city engineer's map of Walters Street was declared official. An omnibus ordinance passed that October would have made it Ord Street, but the mayor returned it unsigned; the change to Ord came by an instrument not yet found",
+            "origin": "renamed, per a newspaper report: the 1886 High → Walters renaming {{(source)}} — the name given to High Street, north of the plaza, by an ordinance of September 1886, and still in official use in May 1890, when the city engineer's map of Walters Street was declared official. An omnibus ordinance passed that October would have made it Ord Street, but the mayor returned it unsigned; the change to Ord came by an instrument not yet found",
             "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18860921.1.5"
           },
           {
@@ -52540,7 +52360,7 @@ const STREET_DATA = {
             "entityId": "walters-street",
             "formInForce": "Walters Street",
             "how": "renaming",
-            "origin": "renamed per the 1886 High → Walters renaming {{(source)}} — the name given to High Street, north of the plaza, by an ordinance of September 1886, and still in official use in May 1890, when the city engineer's map of Walters Street was declared official. An omnibus ordinance passed that October would have made it Ord Street, but the mayor returned it unsigned; the change to Ord came by an instrument not yet found",
+            "origin": "renamed, per a newspaper report: the 1886 High → Walters renaming {{(source)}} — the name given to High Street, north of the plaza, by an ordinance of September 1886, and still in official use in May 1890, when the city engineer's map of Walters Street was declared official. An omnibus ordinance passed that October would have made it Ord Street, but the mayor returned it unsigned; the change to Ord came by an instrument not yet found",
             "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18860921.1.5"
           },
           {

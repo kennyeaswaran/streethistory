@@ -476,6 +476,41 @@ sources. What neither says yet, because nobody has done it:
   formatted as a prompt for another round, which is what makes the AI pass and
   review alternate rather than being one-shot — is specified and not built.
   And a row's `basis` is still file-only: review mode cannot set it.
+- **Rows that end in `null` at the edge of a sheet** — *medium: the map tool,
+  then a conversion* (found 2026-12-02). When a stretch answered in review
+  runs to the end of the street's run inside the coverage, the tool writes
+  `null` for that end (`endAt` returns `null` for `atRunEnd`), and its own
+  label for it is "the street's end in coverage". MODEL-SPEC §5.4, `TASK.md`
+  and `tools/check-model.js` all read `null` as the MODERN STREET's own end.
+  The generator clips every row to the coverage (`coverageScalarHull`), so
+  the map is right: all 43 such rows were checked that day and none claims
+  pavement outside its sheet. Two things would make one wrong. A coverage
+  polygon redrawn larger on a reviewed sheet stretches these rows to the new
+  edge, no unanswered stretch appears, and the sheet stays swept. And a
+  street that leaves the coverage and comes back in would be claimed across
+  the part outside (none does today).
+  **To do:** have the tool write the point where the run meets the coverage
+  ring when the street continues beyond it, and keep `null` for a street that
+  really ends inside. Convert the existing rows the same way: 51 review-added
+  rows had a null end, 43 of them on streets that leave the coverage
+  (`node tools/check-model.js --all` lists them under their queue). A larger
+  polygon then leaves ordinary unanswered stretches, which the sweep gate
+  already lists and refuses, and that is the notice. When it is done the
+  queue in `check-model.js` goes back to being a warning. Mind the tolerance:
+  a point rounded to a pixel must not leave a sliver for the sweep list to
+  show. Needs a fixture street that crosses the coverage ring, answered as a
+  stretch, in `tests/browser-test.js`.
+- **A stretch answered twice** — *quick to medium* (same day). On a plaza
+  ring, answering a stretch added a row without closing it, so each further
+  press added the same row again: mr010-008 had four identical `absent` rows
+  and three identical `coverageExcept` entries for one stretch, mr001-489
+  three doubled pairs. And where a row's ends are in the wrong order the tool
+  does not count it, shows the stretch as unanswered, and the answer is a
+  second row on the same two points (12685 Olive Court, mr006-308 Toriumi
+  Plaza). The tool should refuse to add a row identical to one that exists,
+  and should say that a row's ends are reversed instead of ignoring the row.
+  `tools/check-model.js` now warns on exact copies, and `generated/report.md`
+  lists rows of one document on the same ground.
 
 Not proposed: anything that changes what a row can claim. Every item above is
 about how claims are grouped, shown, found or connected; the evidence rules in
@@ -520,7 +555,7 @@ in §2.
   `utilities/names-tool.html` and `tools/generate.js`'s `NAME_CATEGORY_INDEX`
   (`unknown` / `unresearched`). Also the `documents/tr0002-008b`,
   `tr0002-062a` and `tr0012-088a` folders with no `.js` yet, which
-  `tools/generate.js` skips with a warning.
+  every tool skips (`tools/check-model.js` counts them as a queue).
 - **What `tools/check-data.js` is for after the flip.** The authored layers
   have `tools/check-model.js`; the generated file is the output of a
   deterministic program. What is still worth checking there is the contract

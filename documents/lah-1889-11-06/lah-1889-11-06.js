@@ -68,6 +68,11 @@ module.exports = {
   ],
 
   rows: [
+    // CONFIRMED 2026-12-03 (Kenny, reading the clip): the Laurel, Adele and
+    // Montgomery rows. He read "from Laurel and Adele to Fifteenth street" and
+    // "from Morris and Montgomery to Seventeenth street" off
+    // lah-1889-11-06-clip.jpg. The California, Consuelo, Pine and Rowland rows
+    // are still proposals: nobody has read those lines against the clip.
     // Audit 2026-09-18 (handbook/change-rows-audit-2026-09-18.md), bin A.
     // ⚠ TWO-DOCUMENT WARRANT. This list was read on Nov. 5 and LAID OVER; the
     // adoption is documents/lah-1889-11-13, "as published a week ago in the HERALD
@@ -94,7 +99,7 @@ module.exports = {
       scope: "whole-name",
       says: ["laid-over", "the-list"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true,
       note: "Read Nov. 5 and adopted Nov. 12, 1889, as printed here, with Adele Street." },
     // `adele-st`, the other half of this clause, gets no row: its only lettering
     // is a vanished trace (mr010-077), so a whole-name change would land nowhere.
@@ -109,6 +114,32 @@ module.exports = {
       says: ["laid-over", "the-list"],
       mechanism: "renaming",
       confirmed: false,
-      note: "Read Nov. 5 and adopted Nov. 12, 1889, as printed here; the ordinance spells it Rowland." }
+      note: "Read Nov. 5 and adopted Nov. 12, 1889, as printed here; the ordinance spells it Rowland." },
+    // Added 2026-12-02. THE RULE FOR THIS LIST: every line is in the excerpt, and
+    // a row is written for every old name that some sheet in the corpus letters
+    // on the ground the line is about. That is seven of the forty-one, and with
+    // these two all seven have their row. Matched by ground, not by spelling:
+    // the corpus has a Shaw, a Grace, a Keller and two Rubys, and none is the
+    // street this list sends to 29th, 36th, 38th or 39th.
+    //   Adele: the Harvey Tract (documents/mr010-077, 1886) letters "Adele St" on
+    //   a vanished line one block north of "Rowland St" (Venice Boulevard, the
+    //   old 16th), on the westward extension of modern 15th Street.
+    //   Montgomery: the Collins Subdivision (documents/mr009-052, 1886) letters
+    //   "Montgomery Street." along what is now 17th Street.
+    // Still without a row because no sheet letters the old name: Greenwell and
+    // Vejar (14th), Morris (17th), Pacheco and Ocean (18th), Church (Lyon). The
+    // other twenty-seven are streets from 20th to 39th, south of this map.
+    { kind: "change", from: "adele-st", to: "fifteenth-street",
+      scope: "whole-name",
+      says: ["laid-over", "the-list"],
+      mechanism: "renaming",
+      confirmed: true,
+      note: "Read Nov. 5 and adopted Nov. 12, 1889, as printed here, with Laurel Street." },
+    { kind: "change", from: "montgomery-street", to: "seventeenth-street",
+      scope: "whole-name",
+      says: ["laid-over", "the-list"],
+      mechanism: "renaming",
+      confirmed: true,
+      note: "Read Nov. 5 and adopted Nov. 12, 1889, as printed here, with Morris Street, which no sheet in the corpus letters." }
   ]
 };

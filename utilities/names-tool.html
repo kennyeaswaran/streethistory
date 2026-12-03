@@ -430,7 +430,11 @@ function renderEntity(e, opts) {
   const src = (e.sources || []).filter(s => s.title || s.url);
   L.push(src.length
     ? `    sources: [\n` + src.map(s =>
-        `      { title: ${J(s.title || "")},\n        url: ${J(s.url || "")} }`).join(",\n") + `\n    ],`
+        `      { title: ${J(s.title || "")},\n        url: ${J(s.url || "")}` +
+        // §3: cited for something other than lettering this name. Written only
+        // when set. Until 2026-12-02 a source was title and url and nothing
+        // else, so any third field was dropped by the first save.
+        (s.context === true ? `,\n        context: true` : "") + ` }`).join(",\n") + `\n    ],`
     : `    sources: [],`);
   // §3.1. `basis` is required on every curated entity and the four
   // companions are optional, so each is written only when present — but every
@@ -499,8 +503,11 @@ function validateAll(all, corpus, where) {
             close = (e.namedAfter.match(/\}\}/g) || []).length;
       if (open !== close || open > 1) push(id, "err", "namedAfter has unbalanced or multiple {{}} markers");
     }
-    for (const s of e.sources || [])
+    for (const s of e.sources || []) {
       if (!/^https?:\/\//.test(s.url || "")) push(id, "err", "bad source url: " + (s.url || "(empty)"));
+      if (s.context !== undefined && s.context !== true)
+        push(id, "err", "a source's `context` is a flag: set it to true or leave it off");
+    }
     if (e.possiblySameAs && !ids.has(e.possiblySameAs))
       push(id, "err", "possiblySameAs references unknown id: " + e.possiblySameAs);
     for (const a of e.aliases || []) {
@@ -610,6 +617,14 @@ function validateAll(all, corpus, where) {
           `so this hand copy only freezes one sheet; drop it`);
         continue;
       }
+      // `context: true` on THIS name's citation: cited for something other than
+      // lettering the name (tools/check-model.js has the rule and the reason).
+      if (s.context === true) continue;
+      // A cited document with NO ROWS AT ALL (a Herald report, a history, minutes
+      // nobody has written rows for) letters nothing, so it cannot answer this
+      // question and is not flagged. tools/check-model.js counts those as a
+      // queue instead; the rule and the reason are there.
+      if (corpus.rowless && cited.every(d => corpus.rowless.has(d))) continue;
       const what = cited.length === 1 ? `documents/${cited[0]}/`
         : `documents/${cited[0]}/ (and ${cited.length - 1} more sharing that scan)`;
       push(id, "wrn", `sources cites ${what}, which does NOT letter this name — fine if it is ` +
@@ -749,7 +764,7 @@ async function scanDocuments() {
     owner[id] = id;
     for (const a of e.aliases || []) owner[a] = id;
   }
-  const out = {}, docsByUrl = {};
+  const out = {}, docsByUrl = {}, rowless = new Set();
   for (const did of ids) {
     let doc;
     try {
@@ -762,6 +777,7 @@ async function scanDocuments() {
     const at = u => { if (!docsByUrl[u]) docsByUrl[u] = []; return docsByUrl[u]; };
     if (doc.url) at(doc.url).push(doc.id || did);
     for (const c of doc.copies || []) if (c.url) at(c.url).push(doc.id || did);
+    if (!Array.isArray(doc.rows) || !doc.rows.length) rowless.add(doc.id || did);
     if (!Array.isArray(doc.rows)) continue;
     const seen = new Map();
     for (const r of doc.rows) {
@@ -799,7 +815,7 @@ async function scanDocuments() {
       '<span class="warn" id="vocabWarn" style="margin-left:8px">site-config.js unreadable — ' +
       'category checking is off</span>');
   }
-  corpus = { docsByUrl, categoryIds, categoryTree, attesting: Object.fromEntries(
+  corpus = { docsByUrl, rowless, categoryIds, categoryTree, attesting: Object.fromEntries(
     Object.entries(out).map(([id, l]) => [id, l.map(x => x.doc)])) };
   rebuild();
   render();
@@ -1450,10 +1466,17 @@ function openEditor(id) {
           <span class="acts"><button class="mini" data-a="del">×</button></span></div>
         <input type="text" data-a="title" value="${esc(s.title || "")}" placeholder="title">
         <input type="url" data-a="url" style="margin-top:3px" value="${esc(s.url || "")}" placeholder="https://…">
+        <label class="hint" style="display:block;margin-top:3px"
+               title="For a source that is a document in documents/. Tick it when the document is cited for something other than this name appearing on it, so the “does NOT letter this name” warning stops for this citation only.">
+          <input type="checkbox" data-a="context" style="width:auto"${s.context === true ? " checked" : ""}>
+          cited for context: this document does not letter the name</label>
       </div>`).join("") || '<p class="hint">No sources. Our own reasoning counts, if it is labelled as such.</p>';
     $("sources").oninput = ev => {
       const card = ev.target.closest(".card"); if (!card) return;
-      beginEdit(id).sources[+card.dataset.i][ev.target.dataset.a] = ev.target.value;
+      const src = beginEdit(id).sources[+card.dataset.i];
+      // The flag is true or absent, never false: an unticked box removes it.
+      if (ev.target.dataset.a === "context") { if (ev.target.checked) src.context = true; else delete src.context; }
+      else src[ev.target.dataset.a] = ev.target.value;
       touch();
     };
     $("sources").onclick = ev => {

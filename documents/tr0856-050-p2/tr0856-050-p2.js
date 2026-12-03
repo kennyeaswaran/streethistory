@@ -129,23 +129,6 @@ module.exports = {
         ]
       },
       "note": "The covered modern segment is outside the mapped street corridors."
-    },
-    {
-      "kind": "absent",
-      "street": "Toriumi Plaza",
-      "from": {
-        "px": [
-          1643,
-          977
-        ]
-      },
-      "to": {
-        "px": [
-          1642,
-          1044
-        ]
-      },
-      "note": "No corresponding roadway is drawn in this short covered segment."
     }
   ]
 };

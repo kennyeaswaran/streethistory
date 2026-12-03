@@ -22,7 +22,7 @@ for (const [id, e] of Object.entries(NEW_NAME_ENTITIES)) {
 }
 
 const DocGeom = require("../data/doc-geometry.js");
-const { DOCUMENTS } = require("../documents/index.js");
+const { DOCUMENTS, SKIPPED_FOLDERS } = require("../documents/index.js");
 // The category vocabulary is authored in data/site-config.js (moved there
 // 2026-09-15, MODEL-IMPLEMENTATION checklist A), so a tag the map cannot label
 // is caught here and not on the site: four ids were in use and undeclared
@@ -48,6 +48,45 @@ const driftCount = { note: 0, namedAfter: 0 };
 let errors = 0;
 const err = (...m) => { errors++; console.error("ERROR:", ...m); };
 const warn = (...m) => console.warn("warn: ", ...m);
+
+// QUEUES ARE STANDING WORK, NOT FAULTS, and are printed as one count each.
+// A warning is a line somebody should look at; a queue is a pile everybody
+// already knows is there (prose over its length budget, a sheet aligned and
+// not yet read, a name waiting for research). Until 2026-12-02 both were
+// `warn` lines, 230 of them on every run, about 175 of which were queues, and
+// a new warning had to be noticed among them. `--all` lists every item, and
+// tools/generate.js copies those lists into generated/report.md.
+const ALL = process.argv.includes("--all");
+const queues = new Map();                  // title -> { n, items }
+const queue = (title, item, n = 1) => {
+  if (!queues.has(title)) queues.set(title, { n: 0, items: [] });
+  const q = queues.get(title);
+  q.n += n; q.items.push(item);
+};
+const Q = {
+  noJs:     "document folder(s) with no <id>.js yet — skipped by every tool",
+  stub:     "stub document(s): aligned, no rows, and title / url / date still to be read off the sheet",
+  unconfirmed: "unconfirmed row(s), held back from the map until a person checks each against its sheet or clip (§5.5)",
+  proposal: "unconfirmed proposal row(s) not yet meeting the row contract — review supplies what is missing (§5.5)",
+  note:     "note(s) over 420 chars — popups are fact boxes; trim toward one or two lines",
+  named:    "namedAfter line(s) over 190 chars — one line",
+  rowless:  "source(s) citing a document that carries no rows, so nothing on it can confirm or " +
+            "contradict the citation (the ROADMAP §2 backlog)",
+  pending:  "entit(ies) in data/names-new.js awaiting research (namesake, sources, basis), then a move into names.js",
+  inert:    "row(s) on a name listed in NOT_STREETS — they reach nothing; delete when the sheet is next edited",
+  nullEnd:  "row(s) ending in null on a street that runs beyond the sheet's coverage — the generator " +
+            "clips them, so the map is right; the map tool writes them (ROADMAP §9)"
+};
+function printQueues() {
+  for (const [title, q] of queues) {
+    console.log(`queue: ${q.n} ${title}`);
+    if (ALL) for (const it of q.items) console.log(`         - ${it}`);
+  }
+  if (queues.size && !ALL)
+    console.log("       (standing work, not faults — `node tools/check-model.js --all` lists " +
+                "each item; generated/report.md has the same lists)");
+}
+for (const id of SKIPPED_FOLDERS) queue(Q.noJs, id);
 
 // ---- geometry (for street / cross-street existence and extent sanity) -----
 // Keyed by data/site-config.js's normalizeName (directionals stripped, NAME_ALIASES
@@ -98,9 +137,9 @@ for (const [id, e] of Object.entries(NAME_ENTITIES)) {
   // stretch it names: Cesar E Chavez's one long note was thirteen warnings, and
   // 206 of them together were a list nobody read (ROADMAP §11).
   if (typeof e.note === "string" && e.note.length > 420)
-    warn(id, `note is ${e.note.length} chars — trim toward one or two lines`);
+    queue(Q.note, `${id} (${e.note.length})`);
   if (typeof e.namedAfter === "string" && e.namedAfter.length > 190)
-    warn(id, `namedAfter is ${e.namedAfter.length} chars — one line`);
+    queue(Q.named, `${id} (${e.namedAfter.length})`);
   // CATEGORIES SAY WHAT THE NAME POINTS AT. When we do not know what it points
   // at, the honest entry is nothing at all — tagging `place` on a street whose
   // namesake is deliberately withheld would assert more than `namedAfter: null`
@@ -151,10 +190,12 @@ for (const [id, e] of Object.entries(NAME_ENTITIES)) {
   // BASIS — how strongly the identification is grounded (§3.1).
   //
   // Entities minted by the map tool into data/names-new.js cannot carry it: the tool
-  // does not know the vocabulary and rewrites that file whole. They are warned,
-  // not failed, and acquire a basis when they are moved into data/names.js by hand.
+  // does not know the vocabulary and rewrites that file whole. They are not
+  // failed, and acquire a basis when they are moved into data/names.js by hand.
+  // Nor warned one by one: the names-new.js queue at the end of this file is
+  // the same list of entities.
   if (e.basis === undefined) {
-    (e.pendingResearch ? warn : err)(id, "no basis — every curated entity must grade its " +
+    if (!e.pendingResearch) err(id, "no basis — every curated entity must grade its " +
       "identification (§3.1); use \"none\" when there is no candidate at all");
   } else if (!BASIS_VALUES.has(e.basis)) {
     err(id, `basis "${e.basis}" is not one of: ${[...BASIS_VALUES].join(", ")}`);
@@ -276,7 +317,8 @@ for (const doc of DOCUMENTS) {
   // pass's job (TASK.md asks for them), so a stub is warned about, not failed:
   // blocking would have meant discarding an alignment only a human can make.
   const stub = !(doc.rows || []).length && doc.type !== "osm";
-  const need = (f, msg) => stub ? warn(d, "stub:", msg) : err(d, msg);
+  const stubMissing = [];
+  const need = (f, msg) => stub ? stubMissing.push(f) : err(d, msg);
   for (const f of ["id", "type", "attests", "completeness", "form"])
     if (!doc[f]) err(d, "missing", f);
   for (const f of ["title", "url"])
@@ -285,6 +327,7 @@ for (const doc of DOCUMENTS) {
     need("date", "missing/empty date");
   else for (const k of ["on", "after", "before"])
     if (doc.date[k] && !DATE_RE.test(doc.date[k]) && doc.date[k] !== "unknown") err(d, `date.${k} malformed:`, doc.date[k]);
+  if (stubMissing.length) queue(Q.stub, `${d}: ${stubMissing.join(", ")}`);
   // §4: `date` is when the CONTENT was made; `recorded` is when the artifact was
   // filed or copied, and only appears where the two differ. Nothing derives
   // from it, so the only thing to check is that it is a date and that it is
@@ -384,6 +427,21 @@ for (const doc of DOCUMENTS) {
           err(d, `coverageExcept and sweptFor both list "${n}"`);
       } else if (x.from === undefined || x.to === undefined) {
         err(d, `coverageExcept entry for "${n}" needs from and to (null for the street's own end)`);
+      } else if (doc.coverageExcept.indexOf(x) === doc.coverageExcept.findIndex(y => JSON.stringify(y) === JSON.stringify(x)) &&
+                 (doc.rows || []).some(r => r.street === n &&
+                 JSON.stringify([r.from, r.to]) === JSON.stringify([x.from, x.to]))) {
+        // "Not covered" and "covered, and here is what it shows" about one
+        // stretch. mr010-008 said both of a plaza ring the tool could not close.
+        warn(d, `coverageExcept drops ${n} from ${JSON.stringify(x.from)} to ${JSON.stringify(x.to)}, ` +
+                `and a row speaks for exactly that stretch — it is covered or it is not`);
+      }
+    }
+    if (Array.isArray(doc.coverageExcept)) {
+      const seen = new Set();
+      for (const x of doc.coverageExcept) {
+        const k = JSON.stringify(x);
+        if (seen.has(k)) warn(d, `coverageExcept lists the same entry twice: ${k}`);
+        seen.add(k);
       }
     }
   }
@@ -414,13 +472,40 @@ for (const doc of DOCUMENTS) {
       if (row.confirmed === false)
         err(d, `sweptFully:true but rows[${i}] is still an unconfirmed proposal (§5.5)`);
 
+  // WHAT IS WAITING FOR A PERSON, document by document, with what to open.
+  // A sheet is confirmed in the map tool's Review mode. A textual document has
+  // no tool yet (ROADMAP §2): someone reads the clip against the row's excerpt
+  // and `confirmed: false` is cleared in the file, with a comment saying who
+  // read what (documents/lah-1889-11-06 is the pattern).
+  {
+    const n = (doc.rows || []).filter(r => r.confirmed === false).length;
+    if (n && doc.type !== "osm")
+      queue(Q.unconfirmed, `${d} — ${doc.shortTitle || doc.title}: ${n} of ${doc.rows.length} row(s); ` +
+        (doc.alignment ? "map tool, Review mode" : `read ${doc.scan || doc.url} against the excerpts in ${d}.js`), n);
+  }
+
+  // THE SAME ROW TWICE, field for field. Never meant: the map tool wrote four
+  // identical `absent` rows on a plaza ring (mr010-008) and three doubled
+  // pairs on mr001-489, each press adding a row that did not close the gap it
+  // answered. Harmless on the map, and a sign the tool and the row disagree.
+  // Rows that differ by a pixel are not caught here; generated/report.md lists
+  // rows of one document that cover the same ground.
+  if (doc.type !== "osm") {
+    const first = new Map();
+    for (const [i, row] of (doc.rows || []).entries()) {
+      const k = JSON.stringify(row);
+      if (first.has(k)) warn(`${d}.rows[${i}]`, `is an exact copy of rows[${first.get(k)}] — delete one`);
+      else first.set(k, i);
+    }
+  }
+
   // A row still marked `confirmed: false` is a proposal nobody has checked;
   // holding it to the full contract would mean the checker fails on every
   // fresh AI pass, which trains people to ignore it. Warn instead — and note
   // that sweptFully:true is already blocked while any proposal remains, so an
   // incomplete proposal can never reach the generated data unnoticed.
   const proposalOrErr = (row, r, msg) =>
-    row.confirmed === false ? warn(r, "proposal:", msg) : err(r, msg);
+    row.confirmed === false ? queue(Q.proposal, `${r}: ${msg}`) : err(r, msg);
 
   // §5.4: `null` means the modern street's own end, which for a long street is
   // far outside any one sheet. A row that ends in `null` on a street whose
@@ -440,10 +525,16 @@ for (const doc of DOCUMENTS) {
       const pts = streets.get(row.street);
       if (!pts) continue;
       const outside = pts.filter(p => !DocGeom.pointInPolygon([p.lat, p.lon], ring)).length;
+      // A QUEUE, NOT A WARNING, since 2026-12-02. 40 of the 43 rows this fired
+      // on were written by the map tool itself: answering a stretch that runs
+      // to the edge of the coverage writes `null` for that end, and the
+      // generator clips every row to the coverage, so none of them claims
+      // ground the sheet does not show (each was checked that day). The
+      // disagreement is between the tool and §5.4, and ROADMAP §9 has the fix:
+      // the tool should write the point on the coverage edge. Until it does,
+      // a coverage polygon redrawn larger stretches these rows with it.
       if (outside)
-        warn(`${d}.rows[${i}]`, `${row.kind} row on ${row.street} ends in null, but that ` +
-             `street runs outside this document's coverage — null means the STREET's end, ` +
-             `not the coverage edge, so this claims more ground than the sheet shows`);
+        queue(Q.nullEnd, `${d}.rows[${i}]: ${row.kind} row on ${row.street}`);
     }
   }
 
@@ -594,6 +685,7 @@ for (const doc of DOCUMENTS) {
 // 53-73, which is a citation one sheet off.
 {
   const attesting = new Map();          // entity id -> Set of document ids
+  const rowCount = new Map(DOCUMENTS.map(doc => [doc.id, (doc.rows || []).length]));
   for (const doc of DOCUMENTS) {
     if (doc.type === "osm") continue;
     for (const r of doc.rows || [])
@@ -619,6 +711,8 @@ for (const doc of DOCUMENTS) {
   }
   for (const [id, e] of Object.entries(NAME_ENTITIES)) {
     for (const src of e.sources || []) {
+      if (src.context !== undefined && src.context !== true)
+        err(id, "a source's `context` is a flag: set it to true or leave it off");
       if (src.url === e.namedAfterLink) {
         warn(id, "sources repeats namedAfterLink — the namedAfter line already links it, " +
                  "and the generator prints it once; drop it from sources");
@@ -633,7 +727,24 @@ for (const doc of DOCUMENTS) {
              "registry, so this hand copy only freezes one sheet; drop it (tools/prune-sources.js does)");
         continue;
       }
+      // `context: true` ON THIS NAME'S CITATION (§3): the author says this
+      // document is cited for something other than lettering the name — an
+      // earlier sheet of the same owner's land, an ordinance that uses the
+      // street as a boundary. It is a statement about one entity's one source,
+      // so another name citing the same document is still checked.
+      if (src.context === true) continue;
       const elsewhere = [...on];
+      // THE CITED DOCUMENT HAS NO ROWS AT ALL — a Herald report, a history, a
+      // set of minutes nobody has written rows for. It letters nothing, so this
+      // check cannot pass and says nothing about the citation: 46 of the 51
+      // lines this warning printed on 2026-12-02 were that, 26 of them the Oct.
+      // 1888 committee list. Counted as a queue. The warning is kept for a
+      // document that HAS rows and none for this name, where a wrong sheet or
+      // a row nobody wrote is a real possibility.
+      if (cited.every(d => !rowCount.get(d))) {
+        queue(Q.rowless, `${id} → ${cited.join(", ")}`);
+        continue;
+      }
       const what = cited.length === 1 ? `documents/${cited[0]}/`
                                       : `documents/${cited[0]}/ (and ${cited.length - 1} more sharing that scan)`;
       warn(id, `sources cites ${what}, which does NOT letter this name —`,
@@ -739,9 +850,7 @@ for (const [form, owners] of formOwners) {
 // Entities minted in review mode are usable but un-researched. Named here so
 // they stay visible: an entry in data/names-new.js is a to-do, not a resting place.
 const pending = Object.entries(NAME_ENTITIES).filter(([, e]) => e.pendingResearch).map(([id]) => id);
-if (pending.length)
-  warn("names-new.js", `${pending.length} entit${pending.length === 1 ? "y" : "ies"} awaiting ` +
-       `research (namesake, sources), then a move into names.js:`, pending.join(", "));
+for (const id of pending) queue(Q.pending, id);
 
 // Rows on a named way that data/site-config.js lists in NOT_STREETS. The ways
 // stay in the geometry index above, so such a row is not an error and a listed
@@ -750,12 +859,10 @@ if (pending.length)
   const inert = new Map();
   for (const doc of DOCUMENTS) for (const row of doc.rows || [])
     if (doc.type !== "osm" && NOT_STREET_KEYS.has(row.street)) inert.set(doc.id, (inert.get(doc.id) || 0) + 1);
-  if (inert.size)
-    warn(`${[...inert.values()].reduce((a, b) => a + b, 0)} row(s) sit on a name listed in NOT_STREETS ` +
-      `(data/site-config.js) and reach nothing — safe to delete when the sheet is next edited: ` +
-      [...inert].map(([id, n]) => `${id} ×${n}`).join(", "));
+  for (const [id, n] of inert) queue(Q.inert, `${id} ×${n}`, n);
 }
 
+printQueues();
 if (errors) { console.error(`\n${errors} error(s).`); process.exit(1); }
 console.log(`Model checks pass: ${Object.keys(NAME_ENTITIES).length} entities, ` +
   `${DOCUMENTS.length} documents, ${DOCUMENTS.reduce((n, d) => n + (d.rows || []).length, 0)} rows.`);

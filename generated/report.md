@@ -2,34 +2,274 @@
 
 **Overwritten every build** (`node tools/generate.js`).
 
-- Streets: 272; entries: 953
+- Streets: 272; entries: 951
 - Stub entities minted from OSM (unresearched): 128
 - Curated entities: 331
 - Named ways treated as not streets (NOT_STREETS in data/site-config.js): East West Bank Plaza at The Broad; Metro Red/Purple Lines Entrance; Marketplace
-- 14 row(s) sit on those names and are ignored (safe to delete when the sheet is next edited): 12685: Metro Red/Purple Lines Entrance; 12685: West Bank Plaza at The Broad ×2; mr001-489: Marketplace ×3; mr001-489: Metro Red/Purple Lines Entrance ×2; mr001-489: West Bank Plaza at The Broad ×2; mr053-069: Marketplace ×2; mr053-069: Metro Red/Purple Lines Entrance ×2
+- 13 row(s) sit on those names and are ignored (safe to delete when the sheet is next edited): 12685: Metro Red/Purple Lines Entrance; 12685: West Bank Plaza at The Broad ×2; mr001-489: Marketplace ×2; mr001-489: Metro Red/Purple Lines Entrance ×2; mr001-489: West Bank Plaza at The Broad ×2; mr053-069: Marketplace ×2; mr053-069: Metro Red/Purple Lines Entrance ×2
+
+## Standing queues (`node tools/check-model.js --all`)
+
+- **11 document folder(s) with no <id>.js yet — skipped by every tool**
+  - mr037-091
+  - mr042-088
+  - mr059-069
+  - tr0001-056a
+  - tr0002-008b
+  - tr0002-033a
+  - tr0002-062a
+  - tr0015-168b
+  - tr0015-188
+  - tr0016-128b
+  - tr0031-024
+- **20 namedAfter line(s) over 190 chars — one line**
+  - huber-st (246)
+  - aztec-avenue (196)
+  - patton-street (205)
+  - court-street (192)
+  - lake-avenue (219)
+  - boylston (209)
+  - eternity (191)
+  - william-santee (200)
+  - botiller-street (210)
+  - regent-street (201)
+  - requena-street (248)
+  - francisco (220)
+  - winston-st (196)
+  - kohler (237)
+  - agatha (193)
+  - carolina-arts-district (241)
+  - victor-ave (203)
+  - angelina-st (195)
+  - sainsevain-street (196)
+  - teed-street (212)
+- **42 note(s) over 420 chars — popups are fact boxes; trim toward one or two lines**
+  - guadalupe (443)
+  - boylston (656)
+  - ruth-ave (553)
+  - charity (434)
+  - cameron-lane (477)
+  - tulip (470)
+  - court-house-street (605)
+  - wall-street (524)
+  - requena-street (427)
+  - grand-ave (581)
+  - orange-st-wilshire (594)
+  - loomis-st (528)
+  - wilshire (551)
+  - messer-street (523)
+  - japanese-village-plaza-mall (448)
+  - california-street-14th (596)
+  - laurel-dtla (441)
+  - pine-street-venice (550)
+  - consuelo (888)
+  - atlantic-st-dtla (437)
+  - lemon-st-arts-district (711)
+  - industrial-st (531)
+  - molino-st (540)
+  - market-st (717)
+  - sainsevain-street (528)
+  - weill (469)
+  - labory-lane (689)
+  - lafayette-bixel (523)
+  - potts-st (626)
+  - rouland-street (472)
+  - virginia-conv-center (438)
+  - beaudry-avenue (456)
+  - canal-street-beaudry (487)
+  - st-paul-avenue (530)
+  - teed-street (734)
+  - anderson (446)
+  - clarence-st (463)
+  - utah-st (509)
+  - atchison-st (657)
+  - nichols-ave (519)
+  - garland (569)
+  - cesar-e-chavez-avenue (476)
+- **41 row(s) ending in null on a street that runs beyond the sheet's coverage — the generator clips them, so the map is right; the map tool writes them (ROADMAP §9)**
+  - 12685.rows[25]: state row on 2nd Street
+  - 12685.rows[26]: state row on 3rd Street
+  - 12685.rows[27]: state row on 4th Street
+  - 12685.rows[32]: state row on Hope Street
+  - 12685.rows[34]: state row on Hope Street
+  - mr001-489.rows[23]: absent row on Flower Street
+  - mr001-489.rows[25]: absent row on Marketplace
+  - mr001-489.rows[26]: state row on 2nd Street
+  - mr001-489.rows[29]: state row on Grand Avenue
+  - mr001-489.rows[30]: state row on Hill Street
+  - mr001-489.rows[32]: state row on 3rd Street
+  - mr001-489.rows[33]: state row on 4th Street
+  - mr002-092-p1.rows[6]: state row on 1st Street
+  - mr002-526-p1.rows[7]: absent row on Aliso Street
+  - mr004-012-p2.rows[29]: absent row on I-10 Metro ExpressLanes
+  - mr005-069.rows[12]: absent row on Bixel Street
+  - mr005-069.rows[13]: state row on Edgeware Road
+  - mr005-069.rows[16]: state row on Bixel Street
+  - mr005-431.rows[8]: state row on L. A. Live Way
+  - mr005-573.rows[8]: unnamed row on Grand Avenue
+  - mr006-138.rows[2]: state row on Colton Street
+  - mr006-138.rows[4]: state row on Court Street
+  - mr006-138.rows[15]: absent row on Douglas Street
+  - mr006-138.rows[16]: absent row on Glendale Boulevard
+  - mr007-026-p1.rows[26]: state row on Boylston Street
+  - mr010-008.rows[6]: state row on Judge John Aiso Street
+  - mr010-008.rows[7]: absent row on Toriumi Plaza
+  - mr010-008.rows[9]: state row on 1st Street
+  - mr010-081.rows[11]: state row on 2nd Street
+  - mr011-042.rows[1]: state row on Imperial Street
+  - mr012-025.rows[11]: state row on Boylston Street
+  - mr017-041.rows[12]: absent row on Myers Street
+  - mr053-067.rows[18]: unnamed row on 12th Street
+  - mr053-067.rows[19]: unnamed row on 11th Street
+  - mr053-069.rows[45]: state row on Hill Street
+  - tr0007-085.rows[2]: state row on 8th Street
+  - tr0007-085.rows[3]: state row on Stanford Avenue
+  - tr0009-075.rows[7]: state row on Alameda Street
+  - tr0013-048.rows[4]: state row on Crocker Street
+  - tr0030-086.rows[5]: state row on Georgia Street
+  - tr0030-086.rows[6]: state row on Delong Street
+- **79 unconfirmed row(s), held back from the map until a person checks each against its sheet or clip (§5.5)**
+  - lae-1924-04-12 — Orange street becomes Wilshire boulevard: 1 of 1 row(s); read documents/lae-1924-04-12/lae-1924-04-12-clip.jpg against the excerpts in lae-1924-04-12.js
+  - lah-1886-01-15 — Ord. 207, the 1886 William Street renamings: 2 of 2 row(s); read documents/lah-1886-01-15/lah-1886-01-15-clip.jpg against the excerpts in lah-1886-01-15.js
+  - lah-1886-07-23 — Ord. 242, Guadalupe → Davies and Cemetery → Castelar: 1 of 1 row(s); read documents/lah-1886-07-23/lah-1886-07-23-clip.jpg against the excerpts in lah-1886-07-23.js
+  - lah-1889-05-10 — Ord. 48, the 1889 omnibus (212 changes): 37 of 37 row(s); read documents/lah-1889-05-10/lah-1889-05-10-clip.jpg against the excerpts in lah-1889-05-10.js
+  - lah-1889-09-19 — Ord. 364, Diamond and Second → First Street: 1 of 1 row(s); read documents/lah-1889-09-19/lah-1889-09-19-clip.jpg against the excerpts in lah-1889-09-19.js
+  - lah-1889-11-06 — the Nov. 1889 numbering list: 4 of 7 row(s); read documents/lah-1889-11-06/lah-1889-11-06-clip.jpg against the excerpts in lah-1889-11-06.js
+  - lah-1889-12-14 — Ord. 482, Regent → Maple: 2 of 2 row(s); read documents/lah-1889-12-14/lah-1889-12-14-clip.jpg against the excerpts in lah-1889-12-14.js
+  - lah-1893-09-17 — Ord. 1834, Balboa → Norwood and five others: 1 of 1 row(s); read documents/lah-1893-09-17/lah-1893-09-17-clip.jpg against the excerpts in lah-1893-09-17.js
+  - lah-1893-10-29 — Ord. 1888, the making of Sunset Boulevard: 1 of 1 row(s); read documents/lah-1893-10-29/lah-1893-10-29-clip.jpg against the excerpts in lah-1893-10-29.js
+  - lah-1894-07-24 — the 1894 Castelar → Hill renaming: 1 of 1 row(s); read documents/lah-1894-07-24/lah-1894-07-24-clip.jpg against the excerpts in lah-1894-07-24.js
+  - lah-1895-07-02 — the 1895 Hoover Street rule and Grand Avenue: 1 of 1 row(s); read documents/lah-1895-07-02/lah-1895-07-02-clip.jpg against the excerpts in lah-1895-07-02.js
+  - lah-1896-06-16 — the June 1896 Lemon Street recommendations: 1 of 1 row(s); read documents/lah-1896-06-16/lah-1896-06-16-clip.jpg against the excerpts in lah-1896-06-16.js
+  - lah-1896-09-03 — the Aug. 1896 renamings (Herald list): 3 of 3 row(s); read documents/lah-1896-09-03/lah-1896-09-03-clip.jpg against the excerpts in lah-1896-09-03.js
+  - lah-1897-02-24 — the adoption of Ordinance No. 4093: 1 of 1 row(s); read documents/lah-1897-02-24/lah-1897-02-24-clip.jpg against the excerpts in lah-1897-02-24.js
+  - mr005-035 — W. G. Spencer Subdivision: 3 of 3 row(s); map tool, Review mode
+  - mr055-071 — F. T. Bicknell's Subdivision: 2 of 2 row(s); map tool, Review mode
+  - ord-105 — Ord. 105, High street dedicated through Block 35½: 1 of 1 row(s); read documents/ord-105/ord-105-p332.jpg against the excerpts in ord-105.js
+  - ord-81 — Ord. 81, Turner street west of Alameda becomes Jackson: 1 of 1 row(s); read documents/ord-81/ord-81-p234.jpg against the excerpts in ord-81.js
+  - ord-92 — Ord. 92, Commercial street named Ducommun: 1 of 1 row(s); read documents/ord-92/ord-92-p274.jpg against the excerpts in ord-92.js
+  - tr0013-008 — Tract No. 54: 6 of 6 row(s); map tool, Review mode
+  - tr0015-161b — Tract No. 680: 2 of 2 row(s); map tool, Review mode
+  - tr0016-089 — Tract No. 841: 6 of 6 row(s); map tool, Review mode
+- **2 unconfirmed proposal row(s) not yet meeting the row contract — review supplies what is missing (§5.5)**
+  - mr055-071.rows[0]: state row has no name id — identity is assigned in review (§5.5)
+  - tr0013-008.rows[5]: vanished row has no name id — identity is assigned in review (§5.5)
+- **14 stub document(s): aligned, no rows, and title / url / date still to be read off the sheet**
+  - tr0010-055: title, url, date
+  - tr0013-060: title, url, date
+  - tr0015-086b: title, url, date
+  - tr0018-181b: title, url, date
+  - tr0023-058a: title, url, date
+  - tr0030-057-p1: title, url, date
+  - tr0032-042-p1: title, url, date
+  - tr0035-050: title, url, date
+  - tr0043-059: title, url, date
+  - tr0082-050: title, url, date
+  - tr0130-049-p2: title, url, date
+  - tr0147-027-p2: title, url, date
+  - tr0157-045-p2: title, url, date
+  - tr0157-045-p3: title, url, date
+- **45 source(s) citing a document that carries no rows, so nothing on it can confirm or contradict the citation (the ROADMAP §2 backlog)**
+  - bixel → lah-1897-12-07
+  - bull → lah-1874-02-13
+  - requena-street → guinn-1912
+  - wilshire → lah-1897-12-07
+  - winston-st → lah-1887-06-14
+  - california-street-14th → lah-1888-10-11
+  - california-street-14th → lah-1889-11-13
+  - laurel-dtla → lah-1889-11-13
+  - pine-street-venice → lah-1889-11-13
+  - consuelo → lah-1888-10-11
+  - consuelo → lah-1889-11-13
+  - warren-st-arts-district → lah-1888-10-11
+  - decatur-st → lah-1888-10-11
+  - molino-st → lah-1896-08-11
+  - belmont-kincaid → lah-1888-10-11
+  - market-st → guinn-1912
+  - crescent-park-tract → lah-1888-10-11
+  - jewel-st → lah-1897-12-07
+  - sapphire → lah-1919-11-27
+  - cummings-ave → lah-1888-10-11
+  - virginia-st-angeleno-hgts → lah-1888-10-11
+  - sainsevain-street → lah-1888-10-11
+  - weill → lah-1888-10-11
+  - lafayette-bixel → lah-1888-10-11
+  - potts-st → newmark-1916
+  - rouland-street → lah-1888-10-11
+  - rouland-street → lah-1889-11-13
+  - adele-st → lah-1889-11-13
+  - virginia-conv-center → lah-1888-10-11
+  - canal-street-beaudry → lah-1888-10-11
+  - seventeenth-street → lah-1889-11-13
+  - teed-street → newmark-1916
+  - north-ave → lah-1888-10-11
+  - northern-ave → lah-1888-10-11
+  - anderson → lah-1888-10-11
+  - rio-avenue → lah-1888-10-11
+  - rio-st → lah-1888-10-11
+  - grace → lah-1888-10-11
+  - stevenson-ave → lah-1888-10-11
+  - atchison-st → lah-1888-10-11
+  - topeka-st → lah-1888-10-11
+  - nichols-ave → lah-1888-10-11
+  - logan-ave → lah-1888-10-11
+  - ventura-ingraham → lah-1888-10-11
+  - walters-street → lah-1890-05-22
+- **12 entit(ies) in data/names-new.js awaiting research (namesake, sources, basis), then a move into names.js**
+  - bath-street-plaza
+  - calle-de-los-negros
+  - grattan-street
+  - green-ave
+  - mallard-street
+  - marchessault-street
+  - montgomery-street
+  - rosabell-street
+  - san-fernando-st-spring
+  - valencia-street-poindexter
+  - whittier-columbia
+  - wine-street-plaza
+- **13 row(s) on a name listed in NOT_STREETS — they reach nothing; delete when the sheet is next edited**
+  - 12685 ×3
+  - mr001-489 ×6
+  - mr053-069 ×4
 
 ## Segmentation (ROADMAP §1)
 
-953 segments on 272 streets (147 with anything but stubs); 681 boundaries between adjacent segments of one street.
+951 segments on 272 streets (147 with anything but stubs); 679 boundaries between adjacent segments of one street.
 
 | what differs across the boundary | boundaries |
 |---|---|
 | a document speaks on one side and nothing but OSM on the other | 223 |
 | a different name lineage on each side (a name change) | 112 |
-| same names; the names carry different dates | 273 |
+| same names; the names carry different dates | 271 |
 | same names and dates; only planned / built / absentAsOf differ | 58 |
 | other (how, namesake text, note, categories or sources differ) | 8 |
 | nothing differs but geometry (a pavement gap) | 7 |
 
 Most segments: 2nd Street 29, 3rd Street 25, Los Angeles Street 22, 4th Street 20, 6th Street 19, 7th Street 18, 8th Street 18, 1st Street 16, 5th Street 16, Main Street 15.
 
-## Row problems
-- mr010-008: row on Japanese Village Plaza Mall — the street does not enter this document's coverage at all
-- tr0856-050-p2: row on Toriumi Plaza (absent) spans nothing — its two ends resolve to the same point. the two cross streets meet this one at the same place.
+## Rows of one document covering the same ground (two roadways under one name are expected; a doubled row is not)
+- 12685: two state rows on Olive Court (olive) share 29 m (they are 29 m and 29 m long)
+- mr001-489: two state rows on Community Terrace (court-house-street) share 54 m (they are 54 m and 54 m long)
+- mr001-489: two state rows on Community Terrace (court-house-street) share 54 m (they are 62 m and 54 m long)
+- mr001-489: two state rows on Olive Court (olive) share 37 m (they are 37 m and 37 m long)
+- mr003-060-p1: two state rows on 1st Street (first-street) share 335 m (they are 335 m and 336 m long)
+- mr003-146-p1: two absent rows on Toriumi Plaza share 38 m (they are 48 m and 38 m long)
+- mr006-308: two absent rows on Toriumi Plaza share 64 m (they are 64 m and 64 m long)
+- mr007-021: two state rows on Pico Boulevard (pico) share 36 m (they are 43 m and 36 m long)
+- mr009-052: two absent rows on Santa Monica Freeway share 202 m (they are 202 m and 218 m long)
+- mr010-008: two absent rows on Toriumi Plaza share 59 m (they are 61 m and 59 m long)
+- mr053-069: two absent rows on 2nd Street share 26 m (they are 35 m and 26 m long)
+- mr053-071: two absent rows on Frances K. Hashimoto Plaza share 109 m (they are 109 m and 110 m long)
+- mr053-071: two absent rows on Frances K. Hashimoto Plaza share 109 m (they are 109 m and 117 m long)
+- mr053-071: two absent rows on Frances K. Hashimoto Plaza share 109 m (they are 117 m and 110 m long)
+- tr0116-085-p1: two state rows on 1st Street (first-street) share 272 m (they are 273 m and 273 m long)
+- tr0122-053-p3: two state rows on 1st Street (first-street) share 284 m (they are 291 m and 287 m long)
 
 ## Notes
 - OSM "Belmont Avenue": bound to belmont-ave; belmont-kincaid match(es) the name but exist only as vanished trace(s)
 - ord-97: georgia-bell → georgia-bell is unqualified and georgia-bell is attested nowhere at or before 1883-09-01 (1 later sighting(s) deliberately not counted) — the renaming is recorded but cannot be drawn
+- lah-1889-11-06: adele-st → fifteenth-street is unqualified and adele-st is attested nowhere at or before 1889-11-06 — the renaming is recorded but cannot be drawn
 - ord-1613: wyoming-avenue → scott-avenue is unqualified and wyoming-avenue is attested nowhere at or before 1893-04-03 — the renaming is recorded but cannot be drawn
 - ord-1613: cooper-street → scott-avenue is unqualified and cooper-street is attested nowhere at or before 1893-04-03 — the renaming is recorded but cannot be drawn
 - ord-4093: georgia-bell → georgia-bell is unqualified and georgia-bell is attested nowhere at or before 1897-02-23 (1 later sighting(s) deliberately not counted) — the renaming is recorded but cannot be drawn

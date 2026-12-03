@@ -19,13 +19,14 @@ const ids = fs.readdirSync(here, { withFileTypes: true })
   .map(e => e.name)
   .sort();
 
-const DOCUMENTS = [];
+// A folder with no <id>.js yet (a scan downloaded or aligned, nothing read off
+// it) is skipped. It is named in SKIPPED_FOLDERS and not printed here: every
+// script that loads the registry used to print one line per folder, every run.
+// tools/check-model.js counts them, and generated/report.md lists them.
+const DOCUMENTS = [], SKIPPED_FOLDERS = [];
 for (const id of ids) {
   const file = path.join(here, id, `${id}.js`);
-  if (!fs.existsSync(file)) {
-    console.warn(`warn:  documents/${id}/ has no ${id}.js — skipped`);
-    continue;
-  }
+  if (!fs.existsSync(file)) { SKIPPED_FOLDERS.push(id); continue; }
   const doc = require(file);
   if (doc.id !== id)
     throw new Error(`documents/${id}/${id}.js declares id "${doc.id}" — folder and id must match`);
@@ -33,4 +34,4 @@ for (const id of ids) {
 }
 DOCUMENTS.push(osm.load());
 
-module.exports = { DOCUMENTS };
+module.exports = { DOCUMENTS, SKIPPED_FOLDERS };

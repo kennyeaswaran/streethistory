@@ -417,23 +417,6 @@ module.exports = {
       "note": "Added in review: the sheet covers this 48 m and draws no street along it."
     },
     {
-      "kind": "absent",
-      "street": "Marketplace",
-      "from": "Broadway",
-      "to": null,
-      "note": "Added in review: the sheet covers this 48 m and draws no street along it."
-    },
-    {
-      "kind": "state",
-      "asWritten": "Second Street",
-      "street": "2nd Street",
-      "from": null,
-      "to": "Hill Street",
-      "basis": "alignment",
-      "note": "Added in review: the sheet draws and letters this stretch and the AI pass had no row for it.",
-      "name": "second-street"
-    },
-    {
       "kind": "state",
       "asWritten": "Second Street",
       "street": "2nd Street",
@@ -606,26 +589,6 @@ module.exports = {
       "basis": "alignment",
       "note": "Added in review: the sheet draws and letters this stretch and the AI pass had no row for it.",
       "name": "olive"
-    },
-    {
-      "kind": "state",
-      "asWritten": "Hill Street",
-      "street": "Hill Street",
-      "from": {
-        "px": [
-          735,
-          888
-        ]
-      },
-      "to": {
-        "px": [
-          676,
-          890
-        ]
-      },
-      "basis": "alignment",
-      "note": "Added in review: the sheet draws and letters this stretch and the AI pass had no row for it.",
-      "name": "hill-street-downtown"
     }
   ]
 };

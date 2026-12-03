@@ -32,11 +32,6 @@ module.exports = {
     ]
   },
 
-  // The polygon strays onto these; the document does not inform about them.
-  // NOT the same as a absent row, which says the sheet covers the ground and
-  // draws nothing there (MODEL-SPEC §4.4, §5.2).
-  coverageExcept: [{"street":"Toriumi Plaza","from":"Astronaut Ellison S Onizuka Street","to":"1st Street"},{"street":"Toriumi Plaza","from":"Astronaut Ellison S Onizuka Street","to":"1st Street"},{"street":"Toriumi Plaza","from":"Astronaut Ellison S Onizuka Street","to":"1st Street"}],
-
   sweptFully: true,
   sweptFor: ["1st Street","Astronaut Ellison S Onizuka Street","Judge John Aiso Street","San Pedro Street","Toriumi Plaza"],
 
@@ -75,23 +70,6 @@ module.exports = {
       "basis": "alignment",
       "note": "The modern Onizuka Street centerline follows the older roadway lettered San Pedro St. along the garden's western side.",
       "name": "san-pedro"
-    },
-    {
-      "kind": "absent",
-      "street": "Japanese Village Plaza Mall",
-      "from": {
-        "px": [
-          1008,
-          1035
-        ]
-      },
-      "to": {
-        "px": [
-          838,
-          1256
-        ]
-      },
-      "note": "The modern mall passage crosses the interiors and boundary lines of the southeastern lots; no roadway is drawn there."
     },
     {
       "kind": "absent",
@@ -134,27 +112,6 @@ module.exports = {
         ]
       },
       "note": "The modern plaza passage lies across numbered parcels and a building footprint north of First Street; no roadway is drawn on its alignment."
-    },
-    {
-      "kind": "absent",
-      "street": "Toriumi Plaza",
-      "from": "Astronaut Ellison S Onizuka Street",
-      "to": "1st Street",
-      "note": "Added in review: the sheet covers this 32 m and draws no street along it."
-    },
-    {
-      "kind": "absent",
-      "street": "Toriumi Plaza",
-      "from": "Astronaut Ellison S Onizuka Street",
-      "to": "1st Street",
-      "note": "Added in review: the sheet covers this 32 m and draws no street along it."
-    },
-    {
-      "kind": "absent",
-      "street": "Toriumi Plaza",
-      "from": "Astronaut Ellison S Onizuka Street",
-      "to": "1st Street",
-      "note": "Added in review: the sheet covers this 32 m and draws no street along it."
     },
     {
       "kind": "absent",

@@ -12,6 +12,14 @@ Those rows are listed in the report, and a few at any time are normal.
 
 **Checkers.** Run the one for the layer you touched, then `node tools/generate.js`.
 
+`check-model.js` prints three kinds of line. `ERROR:` fails the check. `warn:`
+is something to look at. `queue:` is standing work, one count per pile (prose
+over its length budget, sheets aligned and not yet read, names awaiting
+research); `node tools/check-model.js --all` lists every item, and
+`generated/report.md` carries the same lists under "Standing queues". Keep the
+warnings few enough to read: if a new check fires on dozens of things everyone
+already knows about, it is a queue.
+
 | script | checks | notes |
 |---|---|---|
 | `check-model.js` | the authored layers, `data/names.js` + `data/names-new.js` + `documents/` (MODEL-SPEC §9) | **deploy gate** |

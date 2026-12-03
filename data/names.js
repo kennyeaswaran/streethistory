@@ -12,6 +12,11 @@
 //                 rows to derive from (each such period must carry `source`).
 //   namedAfter    who/what the name honors ({{...}} marks the link span), or null
 //   namedAfterLink, categories, sources, disputed, note, possiblySameAs, aliases
+//                 A source is { title, url }, plus `context: true` when it is a
+//                 document in documents/ cited for something other than this
+//                 name appearing on it (an earlier sheet of the same land, an
+//                 ordinance that uses the street as a boundary). The flag is
+//                 about this entity's citation only.
 //   basis         how strongly the identification is grounded (§3.1), plus
 //                 searched / rival / refuted / sharesWarrantWith
 //   *Approved     the last version of a public field a HUMAN wrote (§3.2)
@@ -2421,7 +2426,8 @@ const NAME_ENTITIES = {
     categories: ["person", "alive", "landowner"],
     sources: [
       { title: "Council minutes, Sept. 21, 1896 — H. G. Wilshire's petition about Sixth Street (documents/min-1896-09-21)",
-        url: "https://clerkapps.lacity.org/oldcfidocs/" },
+        url: "https://clerkapps.lacity.org/oldcfidocs/",
+        context: true },
       { title: "Los Angeles Herald, Dec. 7, 1897 — “Sixth street, Hoover street to west city boundary, changed to Wilshire boulevard” (documents/lah-1897-12-07)",
         url: "https://cdnc.ucr.edu/?a=d&d=LAH18971207.1.11" }
     ],
@@ -2782,7 +2788,8 @@ const NAME_ENTITIES = {
       { title: "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Consuelo St. changed to California St.”",
         url: "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3" },
       { title: "Ordinance No. 207, adopted Jan. 6, 1886 — bounds the Elm Street renaming “from Pico street to California street”, which places this street where the sheets draw it",
-        url: "https://cdnc.ucr.edu/?a=d&d=LAH18860115.1.1" },
+        url: "https://cdnc.ucr.edu/?a=d&d=LAH18860115.1.1",
+        context: true },
       { title: "Los Angeles Herald, Nov. 13, 1889 — the same ordinance “was read and adopted” at the Council meeting of Nov. 12",
         url: "https://cdnc.ucr.edu/?a=d&d=LAH18891113.1.2" }
     ],
@@ -4404,8 +4411,6 @@ const NAME_ENTITIES = {
     namedAfterLink: null,
     categories: [],
     sources: [
-      { title: "Los Angeles Herald, Nov. 6, 1889 — the numbering ordinance as read to the Council: “from Laurel and Adele to Fifteenth street”",
-        url: "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2" },
       { title: "Los Angeles Herald, Nov. 13, 1889 — the same ordinance “was read and adopted” at the Council meeting of Nov. 12",
         url: "https://cdnc.ucr.edu/?a=d&d=LAH18891113.1.2" }
     ],
@@ -4592,15 +4597,13 @@ const NAME_ENTITIES = {
     namedAfterLink: null,
     categories: ["number"],
     sources: [
-      { title: "Los Angeles Herald, Nov. 6, 1889 — the numbering ordinance as read to the Council: “from Morris and Montgomery to Seventeenth street”",
-        url: "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2" },
       { title: "Los Angeles Herald, Nov. 13, 1889 — the same ordinance “was read and adopted” at the Council meeting of Nov. 12",
         url: "https://cdnc.ucr.edu/?a=d&d=LAH18891113.1.2" }
     ],
     basis: "intrinsic",
     disputed: false,
     note: "The numbering ordinance read to the Council on Nov. 5, 1889 and adopted a week later turned Morris and Montgomery Streets into Seventeenth Street — so this stretch of the numbered grid arrived by renaming rather than by extension, as most of the grid south of Pico did.",
-    internalNote: "Moved from names-new.js 2026-09-17. Follows the house convention for numbered streets (NAME-RESEARCH.md): one entity per number, `intrinsic`, the ordinal meaning originating on the Ord-grid stretch and every other stretch joining by extension or renaming. ⚠ MORRIS AND MONTGOMERY ARE NOT IN THE CORPUS and nothing was found on either: both are absent from Kines, from Garrigues and from every index searched, so the two predecessor entities the ordinance implies have no evidence behind them yet. ★ Kines has no general essay on the numbered grid — his 10th Street page does not explain the system or cite any ordinance — so documents/lah-1889-11-06 and -11-13 are the best thing this project has on how the south-of-Pico numbering happened, and they still carry no rows.",
+    internalNote: "Moved from names-new.js 2026-09-17. Follows the house convention for numbered streets (NAME-RESEARCH.md): one entity per number, `intrinsic`, the ordinal meaning originating on the Ord-grid stretch and every other stretch joining by extension or renaming. ⚠ MORRIS IS NOT IN THE CORPUS and nothing was found on it or on Montgomery in Kines, Garrigues or any index searched. MONTGOMERY IS, since review of documents/mr009-052 (Collins Subdivision, Jan. 1886), which letters “Montgomery Street.” along what is now 17th Street: the entity is `montgomery-street` in names-new.js, and documents/lah-1889-11-06 carries its change row to this name as an unconfirmed proposal (2026-12-02). ★ Kines has no general essay on the numbered grid — his 10th Street page does not explain the system or cite any ordinance — so documents/lah-1889-11-06 and -11-13 are the best thing this project has on how the south-of-Pico numbering happened; -11-06 carries seven proposal rows, none yet confirmed.",
     possiblySameAs: null, aliases: []
   },
 
@@ -4611,15 +4614,18 @@ const NAME_ENTITIES = {
     categories: ["company"],
     sources: [
       { title: "Recorded map: “Plat of Subdivision of a portion of Lot 1 Block 37 Hancocks Surv. L.A. City, made at request of the Vestry of St. Paul’s P. E. Church”, recorded May 9, 1889 (M.R. 5-566) — the sheet’s own title block",
-        url: "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-566.pdf" },
+        url: "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-566.pdf",
+        context: true },
       { title: "Recorded map: “Map of the Subdivision of the Lands of St. Paul’s School, Situated in Lot 1, Block 37, Hancock Survey, Lying to the North of Orange Street”, Jan. 1893 (M.R. 52-85)",
-        url: "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR052/MR052-085.pdf" }
+        url: "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR052/MR052-085.pdf",
+        context: true }
     ],
     basis: "inferred",
     disputed: false,
     note: "Lettered on the 1900 replat of the lands of St. Paul’s School (documents/mr078-055), west of downtown, and it survives. One owner holds the ground through three sheets: the Vestry of St. Paul’s Protestant Episcopal Church had Lot 1 of Block 37, Hancock’s Survey subdivided in May 1889 (documents/mr005-566); the lands of St. Paul’s School in the same lot were subdivided in January 1893 (documents/mr052-085); and the street is first lettered on the school’s own replat of 1900. The sheets before that draw no street there at all.",
     internalNote: "★★★ REGRADED 2026-09-18 FROM `none` TO `inferred`, on Kenny’s reading and on three sheets this corpus already held. The entry until now said “three live readings and nothing choosing between them” — the apostle, the Minnesota city, a local church. The third wins, and it is not a church in the abstract: it is a specific institution holding this specific ground. THE SEQUENCE, all on Lot 1 of Block 37, Hancock’s Survey: (1) documents/mr003-569, the Nichols Addition of 1878, covers the ground and draws NO street where Saint Paul Avenue now runs (`absent`); (2) documents/mr005-566, May 1889, “Plat of Subdivision of a Portion of Lot 1, Block 37 … MADE AT THE REQUEST OF THE VESTRY OF ST. PAUL’S P.E. CHURCH” — and Saint Paul Avenue and Saint Paul Place are STILL `absent` on it; (3) documents/mr052-085, Jan. 1893, “Map of the Subdivision of the LANDS OF ST. PAUL’S SCHOOL, Situated in Lot 1, Block 37 … Lying to the North of Orange Street”; (4) documents/mr078-055, Feb. 1900, “Map of a Replat of a Portion of the Subdivision of the Lands of St. Paul’s School” — and THIS is the sheet that letters ST. PAUL AVENUE. A street cut across an institution’s land and first named on that institution’s own replat, twenty-two years after the first sheet over the same ground showed nothing there. ★ WHY `inferred` AND NOT `eponymous`, which is the grade this shape usually earns: §3.1’s `eponymous` is PERSON-SHAPED — it requires `landowner` or `family`, both of which sit under `person` in the category tree, and check-model.js errors without one. The landowner here is an institution, so the categories say `company` (“An institution”) and the grade drops to `inferred`, whose anchor — a documented landholding across four sheets and twenty-two years — is amply met. ⚠ IF THE SPEC EVER GROWS AN INSTITUTIONAL `eponymous`, THIS ENTITY IS THE CASE TO TEST IT ON. ⚠ CHURCH OR SCHOOL IS NOT SETTLED. `namedAfter` leads with the school because the school’s sheet coins the name; that the school was the church’s is an inference from the shared name and the shared lot, and no source here states the relationship. ⭐ KENNY REPORTS MORE SHEETS IN THE COUNTY BOOKS than this corpus holds — a TWO-PAGE “St. Paul’s P.E. Church Subdivision”, and a “St. Paul’s School Replat” distinct from M.R. 78-55. Only one page of the church sheet is here, and a second page may letter the street earlier than 1900, which would move the naming back from the school to the church. ⚠ A ST. PAUL PLACE also exists in the city registry, in the adjacent grid square, and is `absent` on documents/mr005-566 — it is not in this corpus and now plainly wants an entity of its own, on the same warrant as this one. NOT COVERED BY KINES (404, and absent from his DTLA index); absent from Garrigues under both “St. Paul” and “Saint Paul”.",
-    possiblySameAs: null, aliases: []
+    possiblySameAs: null,
+    aliases: []
   },
 
   "teed-street": {

@@ -134,6 +134,11 @@ Record a suspicion with `possiblySameAs` rather than acting on it.
                                     // own reasoning is allowed if labelled as such
     { title: "L.A. Street Names: Figueroa Street",
       url: "https://lastreetnames.com/street/figueroa-street/" }
+                                    // + `context: true` on a source that is a
+                                    // document in documents/ cited for something
+                                    // other than this name appearing on it. It
+                                    // quiets the "does NOT letter this name"
+                                    // warning for this entity's citation only.
   ],
   basis: "attested",                // REQUIRED. How strongly the identification
                                     // is grounded — §3.1

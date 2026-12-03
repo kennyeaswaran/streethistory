@@ -323,6 +323,19 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
     ok("it is a warning, not an error — it must not block a save",
        (await page.$$("#problems .wrn")).length > 0 && (await page.$$("#problems .err")).length === 0);
     ok("the row is not marked as broken", !(await page.$(`#rows tr.ent[data-id="${ID}"].bad`)));
+
+    // `context: true` on that citation (2026-12-03): the author says the sheet
+    // is cited for something other than the name appearing on it, and the
+    // warning stops for this citation. Ticked in the editor, as a person would.
+    const box = '#sources .card input[data-a="context"]';
+    ok("each source has a 'cited for context' box, unticked", (await page.$(box)) && !(await page.isChecked(box)));
+    await page.check(box);
+    ok("ticking it clears the warning", !/does NOT letter this name/.test(await page.innerText("#problems")),
+       await page.innerText("#problems"));
+    await page.uncheck(box);
+    ok("unticking it brings the warning back", /does NOT letter this name/.test(await page.innerText("#problems")));
+    answers.push("");                    // the Revert confirm: yes, discard
+    await page.click("#revertBtn");
     await page.click('#stateChips button[data-s="any"]');
     }
   }

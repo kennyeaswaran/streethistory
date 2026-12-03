@@ -11,8 +11,9 @@
 # and then says whether generated/ changed, which means it goes into your
 # commit along with the rest (handbook/PUBLISHING.md).
 #
-# Warnings are counted, not printed, because there are always a hundred or so.
-# Type w at the end to read them.
+# Warnings are counted, not printed, because there are usually dozens. Type w
+# at the end to read them. The "queue:" lines ARE printed: one count per pile
+# of standing work (tools/README.md).
 
 # It lives in utilities/, so everything below runs from the PROJECT FOLDER one
 # level up, which is where the tools expect to be run.

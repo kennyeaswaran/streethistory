@@ -65,12 +65,34 @@ if (review.length) {
 }
 
 // --- per-neighborhood to-do lists ---
+// THREE states, not two. Since the 2026-09-19 switchover every street in the
+// geometry has an entry, because the generator mints a STUB for a name nobody
+// has researched (category `stub`). Until 2026-12-02 this counted any entry as
+// "researched", so it printed "256 researched, 3 to go" while 100-odd streets
+// had nothing behind them but the OSM extract.
+const segsOf = d => d.segments || [d];
+const stubSegs = d => segsOf(d).filter(s => (s.categories || []).includes("stub")).length;
+const undocumented = d => segsOf(d).every(s => !s.attested);
 for (const nb of NEIGHBORHOODS) {
-  const todo = [...streets.entries()]
-    .filter(([name, s]) => s.hoods.has(nb.name) && !STREET_DATA[name])
+  const here = [...streets.entries()].filter(([, s]) => s.hoods.has(nb.name))
     .sort((a, b) => b[1].length - a[1].length);
-  const done = [...streets.keys()].filter(name => streets.get(name).hoods.has(nb.name) && STREET_DATA[name]);
-  console.log(`\n== ${nb.name}: ${done.length} researched, ${todo.length} to go ==`);
-  todo.forEach(([name, s]) => console.log(`  ${km(s.length).padStart(8)}  ${name}`));
+  const missing = here.filter(([name]) => !STREET_DATA[name]);
+  const stubs = here.filter(([name]) => STREET_DATA[name] && stubSegs(STREET_DATA[name]));
+  const researched = here.length - missing.length - stubs.length;
+  console.log(`\n== ${nb.name}: ${here.length} streets — ${researched} with a researched name, ` +
+              `${stubs.length} whose name nobody has researched, ${missing.length} with no entry at all ==`);
+  if (missing.length) {
+    console.log("\n  No entry at all:");
+    missing.forEach(([name, s]) => console.log(`  ${km(s.length).padStart(8)}  ${name}`));
+  }
+  if (stubs.length) {
+    console.log("\n  Name not researched (a stub minted from OSM), longest first.");
+    console.log("  * = no document speaks about any of its ground either:");
+    stubs.forEach(([name, s]) => {
+      const d = STREET_DATA[name], n = stubSegs(d), all = segsOf(d).length;
+      console.log(`  ${km(s.length).padStart(8)}  ${undocumented(d) ? "*" : " "} ${name}` +
+                  (n < all ? `  (${n} of its ${all} stretches)` : ""));
+    });
+  }
 }
 console.log("");

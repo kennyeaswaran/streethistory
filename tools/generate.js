@@ -254,7 +254,7 @@ function displayForm(e) { const sp = e.spellings[e.spellings.length - 1]; return
 const DocGeom = require("../data/doc-geometry.js");
 const report = { stubs: [], ambiguous: [], unmatchedAsWritten: new Map(),
                  derivedDisambig: [], partialDocs: [], notes: [], revived: [],
-                 notStreetRows: new Map() };
+                 sameGround: [], notStreetRows: new Map() };
 const vanished = [];   // §5.3 — drawn pavement with no modern counterpart
 const osmDoc = DOCUMENTS.find(d => d.type === "osm");
 let proposalCount = 0;              // unconfirmed rows held back from the map
@@ -541,6 +541,40 @@ for (const doc of nonOsmDocs) {
       addRow(row.street, { ...base, kind: "absent", note: row.note || null });
     }
   }
+}
+// ---------------------------------------------------------------------------
+// ROWS OF ONE DOCUMENT THAT SAY THE SAME THING ABOUT THE SAME GROUND.
+//
+// tools/check-model.js catches a row repeated field for field. This catches
+// the near miss it cannot: the same kind of row, for the same name, from the
+// same document, with both ends within 10 m of each other (a second AI pass
+// over a sheet that already had rows, or a gap answered twice after the
+// alignment was nudged). Reported, never dropped. It is measured along the
+// street's axis, so two roadways under one name that start and stop together
+// (the carriageways of a freeway, the two sides of a plaza ring) show up here
+// too, and those are right. Any overlap at all was tried first and listed 92
+// pairs, nearly all of them branches and slip roads on the two big sheets.
+for (const [streetName, rows] of perStreet) {
+  const street = streets.get(streetName);
+  const mPer = street && street.axis === "lat" ? 110540 : 92234;
+  const by = new Map();
+  for (const r of rows) {
+    if (!["state", "absent", "unnamed"].includes(r.kind)) continue;
+    const k = `${r.doc.id}|${r.kind}|${r.entity || ""}`;
+    if (!by.has(k)) by.set(k, []);
+    by.get(k).push(r);
+  }
+  for (const list of by.values())
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const p = list[i], q = list[j];
+      const over = Math.min(p.b, q.b) - Math.max(p.a, q.a);
+      const shorter = Math.min(p.b - p.a, q.b - q.a);
+      const endsApartM = Math.max(Math.abs(p.a - q.a), Math.abs(p.b - q.b)) * mPer;
+      if (shorter > 0 && endsApartM <= 10)
+        report.sameGround.push(`${p.doc.id}: two ${p.kind} rows on ${streetName}` +
+          `${p.entity ? ` (${p.entity})` : ""} share ${Math.round(over * mPer)} m ` +
+          `(they are ${Math.round((p.b - p.a) * mPer)} m and ${Math.round((q.b - q.a) * mPer)} m long)`);
+    }
 }
 // ---------------------------------------------------------------------------
 // UNQUALIFIED CHANGES — the second pass (amendment §4).
@@ -1269,7 +1303,12 @@ function originLine(streetName, p, tl) {
     const open = p.ctx.open;
     const mech = open.respell ? "renamed — reviving a spelling the street had carried before —" :
       p.how === "transfer" ? "the name arrived from another roadway, renamed" : "renamed";
-    parts.push(`${mech} per ${docShort(open.doc)} {{(source)}}`);
+    // A renaming known from a newspaper's report of the council's act says so:
+    // "renamed, per a newspaper report: the 1886 High → Walters renaming".
+    // The ordinance itself gets the plain "per". (Kenny, 2026-12-03.)
+    const press = open.doc.type === "news-report";
+    const what = press ? docShort(open.doc).replace(/\s*\(Herald report\)$/, "") : docShort(open.doc);
+    parts.push(`${mech}${press ? ", per a newspaper report:" : " per"} ${what} {{(source)}}`);
     link = open.doc.url; marked = true;
   } else if (dated.length && (p.ctx.spellingIndex || 0) === 0) {
     // A stretch can be lettered more than one way on one sheet, and more than
@@ -1792,6 +1831,25 @@ if (report.notStreetRows.size) {
     [...report.notStreetRows].map(([k, c]) => `${k}${c > 1 ? ` ×${c}` : ""}`).join("; "));
 }
 rep.push("");
+// STANDING QUEUES. tools/check-model.js prints these as one count each (work
+// everybody knows is waiting, as against a warning somebody should look at);
+// this is where the lists themselves are kept. They come from running the
+// checker with --all, so there is one copy of each rule. A report that cannot
+// be had says so and the build carries on: nothing reads this file but people
+// and assistants.
+{
+  let out = null;
+  try {
+    out = require("child_process").spawnSync(process.execPath,
+      [path.join(__dirname, "check-model.js"), "--all"], { encoding: "utf8" }).stdout;
+  } catch (e) { /* reported below */ }
+  const lines = (out || "").split("\n").filter(l => /^queue: |^ +- /.test(l));
+  rep.push("## Standing queues (`node tools/check-model.js --all`)", "");
+  if (!lines.length) rep.push("(none, or tools/check-model.js could not be run)");
+  for (const l of lines)
+    rep.push(l.startsWith("queue: ") ? `- **${l.slice(7)}**` : `  - ${l.replace(/^ +- /, "")}`);
+  rep.push("");
+}
 // SEGMENTATION (ROADMAP §1 and §9): what each boundary between two adjacent
 // stretches of one street marks. Measured by hand once (2026-09-07: 23 of 371
 // boundaries were name changes, the rest mostly coverage edges); printed every
@@ -1849,6 +1907,10 @@ if (problems.length) { rep.push("## Row problems"); problems.forEach(x => rep.pu
 // name bound past a vanished namesake, an unqualified renaming that lands on
 // no ground. Collected since the switchover and, until 2026-09-22, never
 // printed (ROADMAP §11).
+if (report.sameGround.length) {
+  rep.push("## Rows of one document covering the same ground (two roadways under one name are expected; a doubled row is not)");
+  [...new Set(report.sameGround)].sort().forEach(x => rep.push("- " + x)); rep.push("");
+}
 if (report.notes.length) { rep.push("## Notes"); [...new Set(report.notes)].forEach(x => rep.push("- " + x)); rep.push(""); }
 if (report.revived.length) { rep.push("## Revived names (a name recurs around another — check the intervening row is on the right street)"); [...new Set(report.revived)].forEach(x => rep.push("- " + x)); rep.push(""); }
 if (report.partialDocs.length) { rep.push("## Partially swept documents (no negative inference contributed)"); report.partialDocs.forEach(x => rep.push("- " + x)); rep.push(""); }
@@ -1871,8 +1933,8 @@ if (vanished.length) {
 fs.writeFileSync(path.join(OUT_DIR, "report.md"), rep.join("\n") + "\n");
 
 if (proposalCount)
-  console.log(`Held back ${proposalCount} unconfirmed proposal row(s) — confirm them ` +
-              `in the map tool's Review mode to let them reach the map.`);
+  console.log(`Held back ${proposalCount} unconfirmed row(s): they reach the map when a person ` +
+              `has checked them. generated/report.md lists them by document, with what to open.`);
 console.log(`Generated ${Object.keys(STREET_DATA).length} streets, ` +
   `${Object.values(STREET_DATA).flatMap(v => v.segments || [v]).length} entries; ` +
   `${report.stubs.length} stubs; ${problems.length} row problems` +
