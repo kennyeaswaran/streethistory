@@ -14,6 +14,12 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# VERSIONS, last raised 2026-12-03 when the run began warning that Node 20 was
+# deprecated: every action went to its current major (they run on GitHub's
+# Node 24 runtime) and the scripts' own Node went from 20 to 22. Node 22 is
+# what every checker, the generator and the test suites were run on that day;
+# its support ends in spring 2027, and 24 is the next step (untried). See handbook/PUBLISHING.md, "When the
+# Actions run shows warnings".
 jobs:
   # Four gates; any failure blocks deployment. Since the 2026-09-19 switchover
   # streets-data.js is the generator's output, committed alongside the
@@ -21,10 +27,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
       # The contract the map relies on (labels, vocabulary, sources, bands
       # tiling, timelines ending in the current name). --require-generated
       # is the hand-edit tripwire: a streets-data.js without the generator's
@@ -77,10 +83,10 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
       # --no-save: the project has no package.json, and node_modules/ is
       # gitignored. Leaflet stands in for the CDN copy in preview-test.
       - name: Install Playwright and Leaflet
@@ -109,7 +115,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Publish the SITE, not the repository. Until 2026-11-16 this uploaded
       # `.`, which put handbook/, legacy/, tests/, every document folder and
       # data/names.js (with its internalNote fields) on the public site. The
@@ -124,9 +130,9 @@ jobs:
           for f in $(grep -o 'src="[^"]*"' index.html | sed 's/^src="//; s/"$//' | grep -v '^https\?:'); do
             test -f "_site/$f" || { echo "::error::index.html loads $f, which the deploy does not stage (see 'Stage the site' in deploy.yml)"; exit 1; }
           done
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

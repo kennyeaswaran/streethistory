@@ -77,6 +77,16 @@ Don't redirect — point the domain at GitHub so it stays in the address bar:
   clean up after it (that shell can't delete files). With Desktop idle,
   `rm .git/index.lock` in this folder and commit again. Instances are told in
   CLAUDE.md to use `git --no-optional-locks`, which avoids creating it.
+- **When the Actions run shows warnings** (a yellow note on a green run),
+  it is almost always GitHub retiring a version of Node. It warns for months
+  before anything stops working. Two things in `.github/workflows/deploy.yml`
+  can be behind it: the `@v…` on each `uses:` line (the action's own version;
+  raise it to the current major, listed on that action's GitHub releases
+  page) and `node-version:` (the Node our scripts run on). Nothing else in
+  the project depends on either. The `browser` job also pins Playwright and
+  Leaflet; Leaflet should stay at the version `index.html` loads from the
+  CDN. A workflow change cannot be tested before it is pushed: if a run goes
+  red after one, the live site is untouched, and reverting the file fixes it.
 - OSM's tile server is fine for modest public traffic; if the site takes off,
   switch the tile URL in index.html to a free-tier provider (MapTiler,
   Protomaps) and keep the attribution line.
