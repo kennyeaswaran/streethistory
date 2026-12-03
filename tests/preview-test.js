@@ -43,10 +43,19 @@ const STREET_NAME_OF = st => st.display;
     process.exit(1);
   }
   await new Promise(r => server.listen(8124, r));
-  const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+  // Playwright's bundled Chromium by default; CHROMIUM_PATH overrides it, as in
+  // tests/browser-test.js. This had /opt/pw-browsers/chromium written in until
+  // 2026-12-03, a path that exists in one sandbox and nowhere else.
+  const exe = process.env.CHROMIUM_PATH;
+  const browser = await chromium.launch(exe ? { executablePath: exe } : {});
   const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
-  // Basemap tiles come from tile.openstreetmap.org, which the sandbox cannot
-  // reach; a missing tile is not a fault in the page. Everything else counts.
+  // Basemap tiles come from tile.openstreetmap.org. They are REFUSED here, not
+  // fetched: a sandbox cannot reach them anyway, and where the network is open
+  // (GitHub Actions, since 2026-12-03) a test run on every push has no business
+  // drawing on a volunteer tile server. A missing tile is not a fault in the
+  // page. Everything else counts.
+  const noTiles = p => p.route(/tile\.openstreetmap\.org/, r => r.abort());
+  await noTiles(page);
   const noise = t => /ERR_TUNNEL_CONNECTION_FAILED|Failed to load resource/.test(t);
   const errors = [];
   page.on("pageerror", e => errors.push(String(e)));
@@ -458,6 +467,7 @@ const STREET_NAME_OF = st => st.display;
      linkState.hash.includes("at=" + encodeURIComponent(linkState.name)), linkState.hash);
   const page2 = await browser.newPage({ viewport: { width: 1400, height: 900 } });
   page2.on("pageerror", e => errors.push("page2: " + e));
+  await noTiles(page2);
   await page2.route("**/leaflet*.js", r => r.fulfill({ contentType: "text/javascript",
     body: fs.readFileSync(path.join(LEAFLET, "leaflet.js"), "utf8") }));
   await page2.route("**/leaflet*.css", r => r.fulfill({ contentType: "text/css",

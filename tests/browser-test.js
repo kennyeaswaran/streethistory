@@ -171,7 +171,14 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
 
   console.log("connecting the project folder");
   const advice = await page.textContent("#dirState");
-  ok("it names the folder to pick", /Street name history/.test(advice), advice);
+  // The name comes from utilities/project-info.json, which the launchers write
+  // (and the CI job writes for itself). It read /Street name history/ until
+  // 2026-12-03, which passed only in a folder with Kenny's folder's name.
+  let folderName = null;
+  try { folderName = JSON.parse(fs.readFileSync(path.join(PROJECT, "utilities/project-info.json"), "utf8")).folder; }
+  catch (e) { /* reported by the check below */ }
+  ok("it names the folder to pick", !!folderName && advice.includes(folderName),
+     `project-info.json says ${JSON.stringify(folderName)}; the page says: ${advice}`);
 
   console.log("a document whose alignment.image has no path");
   {

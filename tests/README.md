@@ -16,10 +16,16 @@ screenshot (`review-mode.png`, `preview-colours.png`) in the working directory.
 | `preview-test.js` | `index.html` over the generated data: reads the polyline colours back (all three colour schemes), and drives the search box and permalinks | `index.html`, `tools/generate.js` | Playwright + `npm install leaflet@1.9.4 --no-save` (sandbox) |
 
 Kenny's machine has no Playwright, so the last three run in an assistant's
-sandbox. They need `utilities/project-info.json`, which is gitignored (the
-launchers write it). Without it, four failures come from the sandbox, not the code: browser-test's
-"every file the page asks for exists" and "it names the folder to pick", and
-names-browser-test's two 404s.
+sandbox, and since 2026-12-03 on every push in GitHub Actions (the `browser`
+job in `.github/workflows/deploy.yml`, which does not gate the deploy yet).
+They need `utilities/project-info.json`, which is gitignored (the launchers
+write it, and the CI job writes its own). Without it, four failures come from
+the sandbox, not the code: browser-test's "every file the page asks for
+exists" and "it names the folder to pick", and names-browser-test's two 404s.
+To run them anywhere else: `npm install --no-save playwright leaflet@1.9.4`,
+then `npx playwright install chromium`, or set `CHROMIUM_PATH` to a Chrome
+that is already installed. preview-test refuses the basemap tiles, so no run
+draws on the OpenStreetMap tile servers.
 
 **Don't test against the live corpus.** A check that needs a particular
 stretch, label or gap in `documents/` fails as soon as a sheet is added or

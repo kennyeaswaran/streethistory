@@ -148,6 +148,11 @@ inside the file must match; the checker says so if they drift.
    whose committed output differs from a fresh build, so a forgotten
    regeneration means a stale public site. `node tools/check-data.js
    --require-generated` is the gate on the generated file itself.
+   `check-model.js` prints `ERROR:` (fails), `warn:` (look at it) and `queue:`
+   (standing work, one count per pile; `--all` lists it, and so does
+   `generated/report.md`). There were six warnings at 2026-12-03. Keep them
+   few enough to read: a new check that fires on dozens of known things is a
+   queue (tools/README.md).
 8. **Popups state facts, not process.** No methodology narration in the data;
    the one exception is "(identified by map alignment)" in a source title.
 
@@ -260,8 +265,8 @@ in it against its source.
 ## State as of 2026-09
 
 **One data path, and it is live (2026-09-19).** The public site renders the
-generated `generated/streets-data.js`: at 2026-11-16, **448 documents, 4396 rows,
-331 name entities → 272 streets and 953 entries** (783 with a primary-record
+generated `generated/streets-data.js`: at 2026-12-03, **448 documents, 4390 rows,
+331 name entities → 272 streets and 951 entries** (781 with a primary-record
 anchor), one neighbourhood (`dtla`), plus 128 stub entities minted from OSM
 that nobody has researched. Those stubs are the queue; `generated/report.md`
 lists them. These counts go stale: the last lines of `tools/check-model.js`,
@@ -269,6 +274,21 @@ lists them. These counts go stale: the last lines of `tools/check-model.js`,
 140 entries) is `legacy/streets-data-2026-08.js`, and `tools/check-legacy.js`
 keeps every one of its entries subsumed or accepted.
 
+- **What changed on 2026-12-02/03** (one long session; the commits have the
+  detail). *The map tool restored a saved alignment at the wrong scale*: it
+  measured with a rough yardstick, so a reopened scan sat up to 0.4% off
+  (7 m on the largest sheet); fixed in `data/doc-geometry.js`, and the
+  sidecar now follows the document. *Warnings and queues were separated*
+  (rule 7). *A source can carry `context: true`*: cited for something other
+  than the name appearing on it; one entity's one citation, editable in the
+  names tool (MODEL-SPEC §3). *A renaming known from a newspaper says so* in
+  its popup ("renamed, per a newspaper report: …"). *Rows that end in `null`
+  at a sheet's edge* are written by the map tool and clipped by the
+  generator; right on the map, and ROADMAP §9 has the fix. *Unconfirmed
+  rows* are listed by document in `generated/report.md`, with what to open;
+  the textual ones wait for the review tool (ROADMAP §2, decided that day).
+  *The browser suites run in GitHub Actions* (the `browser` job; not a gate
+  yet).
 - **Reading a sheet is routine now.** A human aligns and traces coverage, an AI
   pass reads rows off the render plus `<id>-streets.json`, a human confirms and
   sweeps. MR066-035 is the sheet to test a new assistant on: its "Third St" is
@@ -303,7 +323,8 @@ keeps every one of its entries subsumed or accepted.
   tests/test-doc-geometry.js` (pure geometry), `node tests/test-review.js` (the review
   model, extracted from the page rather than copied so it cannot drift), and
   `node tests/browser-test.js` (the real page in Playwright — which is NOT installed
-  on Kenny's machine, so that one runs in the assistant's sandbox). Two bugs
+  on Kenny's machine, so that one runs in the assistant's sandbox, and on every
+  push in GitHub Actions since 2026-12-03). Two bugs
   that shipped were invisible to anything but the third: a stylesheet rule that
   hid the review panel and every popup, and stale indices that made buttons
   silently do nothing. **If you change the tool, run the browser suite —
@@ -362,8 +383,12 @@ keeps every one of its entries subsumed or accepted.
   document that does *not* letter the name: `tenth-street` and `eleventh-street`
   cite the Ord survey because the numbering was in place by 1849, not because
   they are drawn on it. `tools/check-model.js` warns on all three shapes, the third
-  only so a wrong sheet cannot hide in it — `bull` cites M.R. 53-68 for a name
-  lettered on 53-73 and is worth a look. One url can be several documents (the
+  only so a wrong sheet cannot hide in it (the case it was written for was
+  `bull` citing M.R. 53-68 for a name lettered on 53-73). Since 2026-12-03
+  that third warning fires only where the cited document has rows and none
+  for this name: a document with no rows at all cannot answer, and is counted
+  as a queue; and `context: true` on the source says the citation is
+  deliberate. One url can be several documents (the
   county serves all five Wolfskill sheets as one PDF, and the LAPL scan is a
   copy of all five Ord sheets), so a citation is answered by a row on any of
   them; getting that wrong is three false alarms.
@@ -374,7 +399,7 @@ keeps every one of its entries subsumed or accepted.
   on the site, a year slider, search that folds "eleventh"/"11th", a category
   tree. Read it before starting anything that is not a document or a namesake.
 - **WANTED: a review tool for TEXTUAL documents** (handbook/ROADMAP.md §2,
-  "The tool"; 80 unconfirmed rows were held back at 2026-11-16, most of them waiting for it — `tools/generate.js` prints the count). Review mode confirms rows against a sheet; the five textual documents —
+  "The tool"; 79 unconfirmed rows were held back at 2026-12-03, 60 of them on 17 textual documents waiting for it — `generated/report.md` lists them by document). Review mode confirms rows against a sheet; the five textual documents —
   two Herald reports, the 1874 and 1887 ordinances, Ord 4093 — have excerpts and
   a page clip instead, and nothing can review them. Clearing `confirmed: false`
   on such a row currently means editing the file by hand, which is how a
