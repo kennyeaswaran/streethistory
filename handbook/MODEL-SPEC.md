@@ -1228,8 +1228,13 @@ Moving a row between the second and third states is something the documents
 tool does (2026-12-03): the map in a row card takes a modern street and its
 two ends, writes `scope: "extent"` with `street`, `fromCross` and `toCross`,
 and sets `confirmed: false`, whatever the row was before; clearing the stretch
-makes the row `extent-unresolved` again. It never turns a row into or out of
-`whole-name`: that is a reading of the document's words, made in the file.
+makes the row `extent-unresolved` again. It can also say that a row read the
+document's scope wrong: a `whole-name` row becomes `extent-unresolved`, to
+have its stretch chosen, and a row on a stretch becomes `whole-name`, losing
+the stretch it carried, since such a row has none of its own. Either way the
+row goes back to `confirmed: false`, because what it claims has changed. The
+scope is still what the DOCUMENT says; the button is for a reviewer who has
+just read the clause, not a way to make a row draw.
 
 **An end that is not known yet** (2026-12-03). Often one end of a stretch can
 be matched to a modern street and the other cannot, and the choice used to be
@@ -1404,6 +1409,30 @@ The whole text still has a home, `transcription` (§4). Excerpts are the
 load-bearing quotes and live beside the rows, not in a companion file: the
 confirm step (rule 5) is "check this row against the source", and it should
 not need two files.
+
+**An excerpt no row cites is work not done, or a sentence that will never bear
+a row, or one waiting for the corpus to hold its streets, and the three must
+not look alike** (2026-12-04). 758 of the corpus's
+875 excerpts were cited by no row that day, and nothing said which were
+which. So an excerpt may carry `noRow`, with the reason, from a closed list
+that lives in `data/doc-text.js` (`NO_ROW`), where the documents tool writes
+it and `tools/check-model.js` reads it:
+
+| `noRow` | the excerpt… |
+|---|---|
+| `"context"` | is a heading, a date, a certification: it supports rows without being one |
+| `"not-a-renaming"` | changes no street's name |
+| `"not-in-corpus"` | names streets the corpus does not hold yet: off the map as it is now, or with no name entity. **Not final.** These will bear rows when coverage grows, so they are a list to come back to (`laterExcerpts()`, the tool's "Not in corpus" filter). Off the map is one way of not being in the corpus, so the two are not told apart |
+| `"other"` | another reason |
+
+```js
+{ id: "certification", noRow: "context", text: "I hereby certify that the foregoing ordinance …" }
+```
+
+A row that cites an excerpt marked `noRow` is an error: the excerpt bears that
+row, so the mark is wrong. Nothing in the generator reads the field. An
+excerpt every row of a document cites (the certification above, once rows
+exist) needs no mark: it is cited.
 
 ### 5.8 The grammar of a renaming statement
 

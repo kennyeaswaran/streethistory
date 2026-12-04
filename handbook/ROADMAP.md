@@ -359,11 +359,12 @@ the streets that cross it. Writing it sets `scope`, `street`, `fromCross` and
 confirmation) and puts the row back to `confirmed: false`; clearing it makes
 the row `extent-unresolved` again. `data/street-ground.js` is the geometry,
 and must agree with the generator and the checker (its header says on what).
-Two more filters above the list are about rows and not documents: **No
-stretch** (changes left `extent-unresolved`: 18 rows on 11 documents that
-day) and **An open end** (an `extent` whose stretch runs to the modern
+Three more filters above the list are about rows and not documents: **No
+stretch** (changes left `extent-unresolved` with nothing chosen: 18 rows on
+11 documents that day), **Unknown end** (a stretch begun, with an end marked
+as not known) and **Open end** (an `extent` whose stretch runs to the modern
 street's own end on one side or both: 3 rows, none of them both). Under
-either, the list shows the documents with such a row and the right-hand
+any of them, the list shows the documents with such a row and the right-hand
 column only those rows; `stretchFlag()` in `data/doc-text.js` is the rule.
 An open end is often what the document says, and is also the shape of the
 Boylston mistake (MODEL-SPEC §5.6), which is why it can be listed.
@@ -374,6 +375,44 @@ records the street and the other end and leaves the row drawing nothing
 (MODEL-SPEC §5.4 and §5.6 have both shapes and why the generator is
 untouched). Such a row is flagged "an end not known" and stays under the No
 stretch filter until it is finished.
+Under the form is one more button, for a row that read the document's scope
+wrong: it makes a change of the whole name into a change on a stretch (to be
+chosen next), or a change on a stretch into a change of the whole name
+(`setWholeName()` in `data/doc-text.js`; MODEL-SPEC §5.6).
+**Excerpts (2026-12-04).** The list of a document's excerpts says which
+rows cite each. One that no row cites can have a row made from it: a
+renaming, with the old name and the new name picked from the corpus's name
+entities, the whole name or a stretch to be chosen, and optionally the words
+of the excerpt that say it (`addRow()`); a street with no name entity cannot
+be pointed at, and the form says to add it in the names tool or mark the
+excerpt. Or it can be marked `noRow`, with a reason (MODEL-SPEC §5.7,
+`setExcerptMark()`). The **No row yet** filter finds the documents with an
+excerpt still to be dealt with (758 excerpts that day, 176 of them Ordinance
+48's) and puts those excerpts first. One reason is not final: `not-in-corpus`
+(the streets are off the map, or have no name entity yet), and **Not in
+corpus** lists those, to come back to as coverage grows; it is the WANTED
+list the "lines with no row" idea below was after. A row still waiting to be confirmed can
+be removed (`removeRow()`), which is also how a wrong proposal is rejected;
+a confirmed row has its confirmation taken back first.
+**Find narrows the rows too.** Words in the Find box choose the documents,
+and inside the open one only the rows that have them (in a name, a street, the
+wording, or an excerpt the row cites and its neighbours do not all cite), and
+only the excerpts that have them; if no row has them and an excerpt does, the
+excerpts come first.
+
+**The other streets a row's words name.** "…Logan avenue, extending from Ward
+to Seventh streets…" names the two ends, and the corpus often knows a street
+of each name. `namesIn()` in `data/doc-text.js` finds the names the corpus
+has (every spelling of every name entity) in the words the row is read from,
+counting a name only where it is used as a street's name: with its kind after
+it, in a list that ends in one, or whole if it has no kind. The map draws the
+streets that ever carried each, in green, boldly where the generated map
+knows the name held in the document's year (`heldIn()` in
+`data/street-ground.js`); the excerpt underlines each name in the colour it
+has on the map, and a line under it says where each is today. It is a reading
+aid: nothing is written from it, and a name the corpus does not have is not
+found. What it does not do is read "the west city line" or "the Sisters'
+Hospital", which is what a point end is for.
 Inside the map's box the order is fixed by what a reviewer reads while
 choosing: the map, then the document's own words for this row (the excerpts
 it cites, its wording marked, leaving out an excerpt every row cites), then
@@ -394,8 +433,8 @@ ticked, and `tests/documents-browser-test.js` asserts every one is there.
 | **Stage and effective date** of each document (laid over, recommended, adopted, approved, published) | a header strip above the clip, showing today only the document's date, type and link | the closed stage list above; `lah-1889-11-06` and `lah-1896-06-16` are the cases that need it |
 | **The sheets behind each name** in a row: which sheets letter it, with a way to open them (where it is on the map is built, above) | a line inside each row card, under the map | the corpus scan the names tool already does |
 | **Editing**: a new excerpt, a new or changed row (the stretch of an `extent` row is built, above) | the row cards and excerpt blocks are forms shown read-only; an "add" button at the end of each list, disabled | `setStretch()` is the pattern for writing more than one field of a row |
-| **Lines with no row**: each item of a long list (41 names on the 1889 list, 7 rows) marked as has a row / old name not in the corpus / off the map | under each excerpt, between its text and its rows | splitting an excerpt into items; it is what would have caught Adele and Montgomery, and it turns into a WANTED list |
-| **Reject, and a reviewer's note** on a row, exported for the next AI pass (the same gap as the map tool's, §9) | beside Confirm in each row card; an export button in the bar above the list | a note field on the row |
+| **Lines with no row**: each item of a long list (41 names on the 1889 list, 7 rows) marked as has a row / old name not in the corpus / off the map (built for a whole excerpt, above: `noRow`; not for the items inside one) | under each excerpt, between its text and its rows | splitting an excerpt into items; it is what would have caught Adele and Montgomery, and it turns into a WANTED list |
+| **A reviewer's note** on a row, exported for the next AI pass (the same gap as the map tool's, §9; removing an unconfirmed row is built, above) | beside Confirm in each row card; an export button in the bar above the list | a note field on the row |
 | **A transcription beside the images** (the tabs for several images are built) | another tab above the image | reading the `.md` in the document's folder |
 | **Which names cite each document** (the list of all textual documents is built: All / With rows / Waiting above the list, and a Find box over titles, excerpts and the names in rows) | "cited by" in the header strip | the reverse of a name's `sources` |
 | **What confirming would change on the map**: the timeline before and after | a panel along the bottom of the right-hand column | the generator's timeline run in the page on one street; the heaviest item here |

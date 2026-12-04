@@ -33,9 +33,20 @@
   given that part here (a street and its two ends), or have it changed or
   cleared. An end is a cross street, the street's own end, a point clicked on
   the map (put onto the street, never typed), or "not known yet", which keeps
-  what has been worked out and leaves the row drawing nothing: data/doc-text.js setStretch() writes it, under the same proof as a
-  confirmation, and the row is a proposal again afterwards. The geometry is
+  what has been worked out and leaves the row drawing nothing. The same
+  place has one more button, for the row that got the document's scope wrong:
+  it turns a change of the whole name into a change on a stretch, or back.
+  The stretch is written by setStretch() and the scope by setWholeName(),
+  both in data/doc-text.js and both under the same proof as a confirmation;
+  a row that is on the map before or after the edit is a proposal again. The geometry is
   data/street-ground.js, held to the generator's rules by the same test file.
+
+  EXCERPTS (2026-12-04). Every excerpt says which rows cite it. One that no
+  row cites can have a row made from it (a renaming: old name, new name,
+  whole name or a stretch), or be marked as a sentence that will never bear
+  a row, with the reason; the "No row yet" filter finds the documents that
+  still have one to deal with. A row still waiting to be confirmed can be
+  removed. addRow(), removeRow() and setExcerptMark() in data/doc-text.js.
 
   WHAT IT LEAVES ROOM FOR. ROADMAP §2 lists the features wanted later
   (proceedings, stage and date, the sheets behind each name, editing, lines
@@ -103,7 +114,25 @@
   #listBar { padding:6px 8px 8px; border-bottom:1px solid #d9cda8; position:sticky; top:-6px; background:#fdfbf2; z-index:2; }
   #find { width:100%; box-sizing:border-box; font:inherit; font-size:12px; padding:3px 6px; border:1px solid #b8a97c; border-radius:4px; background:#fff; }
   #chips, #rowChips { display:flex; margin-top:6px; align-items:center; }
-  #rowChips span { font-size:11px; color:#6b5f4a; margin-right:6px; white-space:nowrap; }
+  #rowChipsLabel, #exChipsLabel { font-size:11px; color:#6b5f4a; margin-top:6px; }
+  #rowChips, #exChips { margin-top:2px; display:flex; }
+  #exChips button { flex:0 0 auto; border-radius:0; margin-right:-1px; padding:3px 8px; font-size:11.5px; }
+  blockquote.ex.pending { border-left-color:#7a8fb0; }   /* (not "later": that class hides what is planned) */
+  #exChips button.on { background:#3c5f8a; color:#fff; border-color:#2e4a6d; }
+  /* Under the excerpt filter the excerpts come before the rows. */
+  #rowPane.exFirst { display:flex; flex-direction:column; }
+  #rowPane.exFirst > * { flex:0 0 auto; }
+  #rowPane.exFirst #allExcerpts { order:-1; margin:0 0 12px; }
+  blockquote.ex.unused { border-left-color:#c08a3c; }
+  blockquote.ex.marked { color:#6b5f4a; }
+  .xacts { display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; align-items:center; }
+  .xacts select { font:inherit; font-size:12px; padding:2px 4px; max-width:100%; }
+  .addrow { margin-top:8px; padding-top:6px; border-top:1px solid #d9cda8; font-size:12px; line-height:1.45; }
+  .addrow .gf { display:grid; grid-template-columns:auto 1fr; gap:4px 8px; align-items:center; margin:6px 0; }
+  .addrow input, .addrow select { font:inherit; font-size:12px; padding:2px 4px; min-width:0; }
+  .xsay { min-height:1.2em; }
+  #exNote { font-size:12px; color:#4a4034; margin:6px 0; }
+  .ask { font-size:12px; color:#8a3c1e; display:inline-flex; gap:6px; align-items:center; }
   #chips button, #rowChips button { flex:1 1 auto; border-radius:0; margin-right:-1px; padding:3px 4px; font-size:11.5px; white-space:nowrap; }
   #chips button.on, #rowChips button.on { background:#3c5f8a; color:#fff; border-color:#2e4a6d; }
   .flag { text-transform:none; letter-spacing:0; margin-left:8px; padding:0 6px; border-radius:8px; font-size:10.5px;
@@ -161,6 +190,11 @@
   #gText:not(:empty) { margin-top:6px; }
   #gText blockquote { margin:0 0 4px; }
   #gText mark { background:#ffe7a3; color:inherit; }
+  .nx { border-bottom:2px solid #2f8f4e; }
+  .nx.old { border-bottom-color:#7b3fa0; }
+  .nx.new { border-bottom-color:#2e6fb0; }
+  #gText .gnamed { font-size:12px; line-height:1.5; margin:2px 0 4px; }
+  #gText .gnamed b { font-weight:600; }
   #gText .warn { font-size:12px; margin-bottom:4px; }
   #gLegend { font-size:11px; line-height:1.45; margin-top:8px; color:#6b5f4a; border-top:1px solid #efe8d4; padding-top:5px; }
   #gLegend b { font-weight:normal; color:#4a4034; }
@@ -174,6 +208,9 @@
   #gChoose .gpt input { flex:1 1 auto; }
   #gChoose .gpt button { white-space:nowrap; }
   #gSay { min-height:1.2em; margin:2px 0 4px; }
+  #gChoose .gscope { margin-top:8px; padding-top:6px; border-top:1px solid #efe8d4; color:#4a4034; line-height:1.6; }
+  #gChoose .gscope:first-child { margin-top:0; padding-top:0; border-top:0; }
+  #gChoose .gscope button { margin-top:3px; display:block; }
   details#allExcerpts { margin-top:16px; font-size:12.5px; }
   details#allExcerpts summary { cursor:pointer; color:#4a4034; }
   .cited { font-size:10.5px; color:#8a7a52; }
@@ -200,9 +237,15 @@
       <div id="listBar">
         <input id="find" type="search" placeholder="Find: a title, a street name, words in an excerpt" autocomplete="off">
         <div id="chips"><button data-f="all">All</button><button data-f="rows">With rows</button><button data-f="waiting">Waiting</button></div>
-        <div id="rowChips"><span>Rows with</span><button data-f="missing"
-          title="Changes on part of a street whose part has not been chosen, or has an end still not known">No stretch</button><button data-f="open"
-          title="Changes whose stretch runs to the modern street's own end, on one side or both">An open end</button></div>
+        <div id="rowChipsLabel">Rows with</div>
+        <div id="rowChips"><button data-f="missing"
+          title="Changes on part of a street with nothing chosen yet">No stretch</button><button data-f="partial"
+          title="Changes on part of a street with an end marked as not known">Unknown end</button><button data-f="open"
+          title="Changes whose stretch runs to the modern street's own end, on one side or both">Open end</button></div>
+        <div id="exChipsLabel">Excerpts with</div>
+        <div id="exChips"><button data-f="unused"
+          title="Excerpts that no row cites and that are not marked">No row yet</button><button data-f="later"
+          title="Excerpts marked as waiting on the corpus: their streets are off the map, or have no name entity yet">Not in corpus</button></div>
       </div>
       <div id="list"></div>
     </div>
@@ -230,13 +273,14 @@
       <details id="allExcerpts" hidden><summary></summary><div id="excerptList"></div></details>
       <div class="later" id="laterLines"><b>Lines with no row.</b> Each item of a long list marked as having a
         row, naming a street not in the corpus, or lying off the map.</div>
-      <div class="later" id="laterAdd"><b>Add an excerpt, add a row.</b> Editing lives here and in each card.</div>
+      <div class="later" id="laterAdd"><b>Add an excerpt, edit a row.</b> Adding a row from an excerpt is built; the rest of editing lives here and in each card.</div>
       <div class="later" id="laterEffect"><b>Effect on the map.</b> The street's timeline before and after
         confirming.</div>
     </div>
   </div>
 </div>
 
+<datalist id="entityList"></datalist>
 <script src="data/doc-text.js"></script>
 <script src="data/site-config.js"></script>   <!-- normalizeName and isStreetWay, for the map section -->
 <script src="data/street-ground.js"></script>
@@ -263,6 +307,11 @@ function nameOf(id) {
   const last = e.spellings[e.spellings.length - 1];
   return (last.forms && last.forms[0]) || null;
 }
+
+// The names a new row can point at, for the two boxes of its form.
+$("entityList").innerHTML = Object.keys(ENTITIES).map(id => [nameOf(id) || id, id])
+  .sort((a, b) => a[0].toLowerCase() < b[0].toLowerCase() ? -1 : a[0].toLowerCase() > b[0].toLowerCase() ? 1 : 0)
+  .map(([name, id]) => `<option value="${esc(name)} [${esc(id)}]">`).join("");
 
 // ===========================================================================
 // State
@@ -293,12 +342,14 @@ function haystack(e) {
   }
   return e.hay;
 }
-// Two of the filters are about ROWS: changes with no stretch chosen, and
-// changes whose stretch runs to the street's own end (T.stretchFlag says
-// which is which). Under one of them the list shows the documents that have
+// Three of the filters are about ROWS: changes with no stretch chosen,
+// changes with a stretch begun and an end marked as not known, and changes
+// whose stretch runs to the street's own end (T.stretchFlag says which is
+// which). Under one of them the list shows the documents that have
 // such a row and the right-hand column shows only those rows.
 const ROWFLAG = {
-  missing: { is: r => ["missing", "partial"].includes(T.stretchFlag(r)), words: "no stretch", none: "No change is waiting for its stretch." },
+  missing: { is: r => T.stretchFlag(r) === "missing", words: "no stretch", none: "No change is waiting for its stretch." },
+  partial: { is: r => T.stretchFlag(r) === "partial", words: "an end not known", none: "No stretch has an end marked as not known." },
   open: { is: r => ["open", "whole"].includes(T.stretchFlag(r)), words: "an open end", none: "No stretch runs to a street’s own end." }
 };
 const flagged = (e, f) => (e.doc.rows || []).filter(ROWFLAG[f].is).length;
@@ -312,7 +363,18 @@ const passes = {
   rows: e => (e.doc.rows || []).length > 0,
   waiting: e => T.unconfirmedCount(e.doc) > 0 || LISTED.has(e.id),
   missing: e => flagged(e, "missing") > 0 || held.has(e.id),
-  open: e => flagged(e, "open") > 0 || held.has(e.id)
+  partial: e => flagged(e, "partial") > 0 || held.has(e.id),
+  open: e => flagged(e, "open") > 0 || held.has(e.id),
+  // …and two are about EXCERPTS: those no row cites and nobody has marked,
+  // and those marked as waiting on the corpus (EXFLAG, below).
+  unused: e => T.unusedExcerpts(e.doc).length > 0 || held.has(e.id),
+  later: e => T.laterExcerpts(e.doc).length > 0 || held.has(e.id)
+};
+const EXFLAG = {
+  unused: { of: T.unusedExcerpts, words: "no row yet", meta: n => `${n} excerpt${n === 1 ? "" : "s"} with no row`,
+            done: "every excerpt dealt with now", none: "No textual document has an excerpt still to be dealt with." },
+  later: { of: T.laterExcerpts, words: "streets not in the corpus yet", meta: n => `${n} excerpt${n === 1 ? "" : "s"} waiting on the corpus`,
+           done: "none waiting on the corpus now", none: "No excerpt is marked as waiting on the corpus." }
 };
 let selected = null;            // id
 let images = [];                // project-relative paths, the document's own scan first
@@ -401,35 +463,49 @@ function renderList() {
       g.docs.map(e => {
         const n = T.unconfirmedCount(e.doc), rows = (e.doc.rows || []).length;
         const rf = ROWFLAG[listFilter], k = rf ? flagged(e, listFilter) : 0;
-        if (rf && k) held.add(e.id);
+        const ef = EXFLAG[listFilter], u = ef ? ef.of(e.doc).length : 0;
+        if ((rf && k) || u) held.add(e.id);
         return `<div class="doc${e.id === selected ? " on" : ""}" data-id="${esc(e.id)}">` +
           `<div>${esc(e.doc.shortTitle || e.doc.title || e.id)}</div>` +
           `<div class="meta"><code>${esc(e.id)}</code> · ` +
-          (rf ? (k ? `<span class="wait">${k} with ${rf.words}</span>` : `<span class="done">none with ${rf.words} now</span>`)
+          (ef ? (u ? `<span class="wait">${ef.meta(u)}</span>` : `<span class="done">${ef.done}</span>`)
+             : rf ? (k ? `<span class="wait">${k} with ${rf.words}</span>` : `<span class="done">none with ${rf.words} now</span>`)
              : n ? `<span class="wait">${n} waiting</span>`
              : rows ? `<span class="done">${rows} row${rows === 1 ? "" : "s"}, none waiting</span>`
              : `<span class="none">no rows</span>`) + `</div></div>`;
       }).join("") + `</div>`).join("") ||
     `<div id="listEmpty">${listQuery.trim() ? "No textual document matches that" + (listFilter === "all" ? "." : " under this filter.")
        : listFilter === "waiting" ? "No textual document has a row waiting to be confirmed."
+       : EXFLAG[listFilter] ? EXFLAG[listFilter].none
        : ROWFLAG[listFilter] ? "No textual document has such a row. " + ROWFLAG[listFilter].none
        : "No textual document here."}</div>`;
-  // The three document filters count documents; the two row filters count rows.
+  // The three document filters count documents; the three row filters count rows.
   const all = [...ALL.values()];
-  for (const b of document.querySelectorAll("#chips button, #rowChips button")) {
+  for (const b of document.querySelectorAll("#chips button, #rowChips button, #exChips button")) {
     const f = b.dataset.f;
     b.classList.toggle("on", f === listFilter);
-    b.textContent = { all: "All", rows: "With rows", waiting: "Waiting", missing: "No stretch", open: "An open end" }[f] + " " +
-      (ROWFLAG[f] ? all.reduce((sum, e) => sum + flagged(e, f), 0) : all.filter(passes[f]).length);
+    b.textContent = { all: "All", rows: "With rows", waiting: "Waiting", missing: "No stretch", partial: "Unknown end", open: "Open end",
+                      unused: "No row yet", later: "Not in corpus" }[f] + " " +
+      (EXFLAG[f] ? all.reduce((sum, e) => sum + EXFLAG[f].of(e.doc).length, 0)
+       : ROWFLAG[f] ? all.reduce((sum, e) => sum + flagged(e, f), 0) : all.filter(passes[f]).length);
   }
 }
 $("listBar").onclick = ev => {
   const b = ev.target.closest("button[data-f]"); if (!b) return;
-  listFilter = b.dataset.f; held.clear(); allRows = false;
+  listFilter = b.dataset.f; held.clear(); allRows = false; allEx = false;
   renderList();
   if (selected) renderRows();
 };
-$("find").oninput = ev => { listQuery = ev.target.value; renderList(); };
+$("find").oninput = ev => { listQuery = ev.target.value; renderList(); if (selected) renderRows(); };
+// What Find looks at in ONE row: its names (as ids and as street names), its
+// street and ends, its wording and note, and the excerpts it cites, leaving
+// out an excerpt every row of the document cites, which says nothing of one.
+function rowHay(row, doc, ex, shared) {
+  return [row.from, row.to, row.name, row.asWritten, row.wording, row.street, row.fromCross, row.toCross, row.note]
+    .filter(x => typeof x === "string").flatMap(x => [x, nameOf(x) || ""])
+    .concat((row.says || []).filter(id => !shared.includes(id)).flatMap(id => [id, (ex.get(id) || {}).text || ""]))
+    .join("\n").toLowerCase();
+}
 $("list").onclick = ev => { const d = ev.target.closest(".doc"); if (d) select(d.dataset.id); };
 
 // ===========================================================================
@@ -437,7 +513,7 @@ $("list").onclick = ev => { const d = ev.target.closest(".doc"); if (d) select(d
 // ===========================================================================
 async function select(id) {
   const e = ALL.get(id); if (!e) return;
-  if (selected !== id) { mapOpen = null; allRows = false; }
+  if (selected !== id) { mapOpen = null; allRows = false; allEx = false; addFor = null; removeAsk = null; }
   selected = id;
   // The page's own path, spelled out: with <base href="../"> a bare "#doc=…"
   // resolves against the PROJECT ROOT, and a reload would open the folder
@@ -525,13 +601,22 @@ function renderRows() {
   groundBox.remove();           // the cards are rebuilt below; mountGround() puts the map back
   // Under a row filter, only the rows it is about (and those it was showing a
   // moment ago: see `held`), unless the reviewer asked for all of them.
-  const rf = ROWFLAG[listFilter];
+  // With words in the Find box, only the rows that have them too. If no row
+  // has them and an excerpt does, no row is shown and the excerpts come first.
+  const rf = ROWFLAG[listFilter], q = listQuery.trim().toLowerCase(), every = rows.map((r, i) => i);
   if (rf) rows.forEach((r, i) => { if (rf.is(r)) held.add(selected + "#" + i); });
-  const some = rf ? rows.map((r, i) => i).filter(i => held.has(selected + "#" + i)) : [];
-  const only = some.length && !allRows ? new Set(some) : null;
-  const rowsNote = !some.length || some.length === rows.length ? ""
-    : only ? `<p id="rowsNote">Showing ${some.length} of ${rows.length} rows: those with ${rf.words}. <button data-act="allrows">Show all ${rows.length} rows</button></p>`
-    : `<p id="rowsNote">Showing all ${rows.length} rows. <button data-act="somerows">Only the ${some.length} with ${rf.words}</button></p>`;
+  const some = rf ? every.filter(i => held.has(selected + "#" + i)) : [];
+  const shared = q ? sharedExcerpts(doc) : [];
+  const found = q ? every.filter(i => rowHay(rows[i], doc, ex, shared).includes(q)) : [];
+  const inExcerpts = q && (doc.excerpts || []).some(x => excerptHay(x).includes(q));
+  let pick = null; const why = [];
+  if (some.length) { pick = some; why.push(`with ${rf.words}`); }
+  if (found.length || inExcerpts) { pick = (pick || every).filter(i => found.includes(i)); why.push(`that have “${esc(listQuery.trim())}”`); }
+  const only = pick && !allRows && pick.length < rows.length ? new Set(pick) : null;
+  const rowsNote = !pick || pick.length === rows.length ? ""
+    : only && !pick.length ? `<p id="rowsNote">No row has “${esc(listQuery.trim())}”${some.length ? ` and ${rf.words}` : ""}; excerpts that do are listed above. <button data-act="allrows">Show all ${rows.length} rows</button></p>`
+    : only ? `<p id="rowsNote">Showing ${pick.length} of ${rows.length} rows: those ${why.join(" and ")}. <button data-act="allrows">Show all ${rows.length} rows</button></p>`
+    : `<p id="rowsNote">Showing all ${rows.length} rows. <button data-act="somerows">Only the ${pick.length} ${why.join(" and ")}</button></p>`;
   $("rows").innerHTML = (rows.length ? rowsNote : `<p class="hint">This document has no rows.</p>`) + rows.map((row, i) => {
     if (only && !only.has(i)) return "";
     const d = T.describeRow(row, doc, nameOf);
@@ -567,19 +652,16 @@ function renderRows() {
         ${state === "confirmed" && row.confirmedOn ? `<button data-act="unconfirm">Take the confirmation back</button>` : ""}
         <button data-act="map">${mapOpen && mapOpen.id === selected && mapOpen.i === i ? "Hide the map"
           : row.kind === "change" && row.scope === "extent-unresolved" ? "Choose its stretch on the map" : "Show on the map"}</button>
-        <button class="later" disabled>Reject</button><button class="later" disabled>Edit</button>
+        ${state !== "waiting" ? "" : removeAsk === i
+          ? `<span class="ask">Remove row ${i + 1} from the file? <button data-act="remove-yes">Remove it</button><button data-act="remove-no">Keep it</button></span>`
+          : `<button data-act="remove" title="Takes this row out of the document's file. Only a row still waiting to be confirmed can be removed.">Remove this row</button>`}
+        <button class="later" disabled>Edit</button>
         <span class="said"></span>
       </div>
     </div>`;
   }).join("");
 
-  const all = doc.excerpts || [];
-  $("allExcerpts").hidden = !all.length;
-  $("allExcerpts").querySelector("summary").textContent = `All ${all.length} excerpt${all.length === 1 ? "" : "s"} in this document`;
-  $("excerptList").innerHTML = all.map(x =>
-    `<blockquote><span class="exid">excerpt ${esc(x.id)} <span class="cited">${
-       citedBy.has(x.id) ? "· cited by row " + citedBy.get(x.id).join(", ") : "· cited by no row"}</span></span>${esc(x.text)}` +
-    (x.note ? `<span class="exnote">${esc(x.note)}</span>` : "") + `</blockquote>`).join("");
+  renderExcerpts(doc, citedBy, found.length > 0);
   mountGround();
 }
 
@@ -588,10 +670,176 @@ $("rows").onclick = async ev => {
   if (b.dataset.act === "allrows" || b.dataset.act === "somerows") { allRows = b.dataset.act === "allrows"; return renderRows(); }
   const card = b.closest(".rowcard");
   if (b.dataset.act === "map") return toggleGround(+card.dataset.i);
+  if (b.dataset.act === "remove" || b.dataset.act === "remove-no") {
+    removeAsk = b.dataset.act === "remove" ? +card.dataset.i : null;
+    return renderRows();
+  }
+  if (b.dataset.act === "remove-yes") {
+    // The rows after it move up one: nothing that remembers a row by its
+    // number (the open map, what a filter was holding in view) survives.
+    const i = +card.dataset.i, id = selected;
+    removeAsk = null; mapOpen = null;
+    for (const k of [...held]) if (k.startsWith(id + "#")) held.delete(k);
+    b.disabled = true;
+    const done = await editRow(id, i, text => T.removeRow(text, i), `Removed row ${i + 1}`, " The excerpts it cited are still there.");
+    if (!done) b.disabled = false;
+    return;
+  }
   b.disabled = true;
   const done = await setRow(selected, +card.dataset.i, b.dataset.act === "confirm");
   if (!done) b.disabled = false;      // the card was not redrawn, so the button is still this one
 };
+
+// ===========================================================================
+// Excerpts: which rows cite each, the ones no row cites yet, a row made from
+// one, and one marked as a sentence that will never bear a row.
+// ===========================================================================
+let allEx = false;              // under the excerpt filter: show the cited and marked ones too
+let addFor = null;              // id of the excerpt whose new-row form is open
+let addDraft = { from: "", to: "", scope: "whole-name", wording: "" };
+let removeAsk = null;           // index of the row being asked about, before it is removed
+const CAN_RENAME = ["ordinance", "news-report"];     // check-model.js TRANSITION_TYPES: who may carry a change row
+// Excerpts every row of the document cites (a certification, a lede): a new
+// row cites them too, as its neighbours do.
+const sharedExcerpts = doc => (doc.rows || []).length < 2 ? []
+  : (doc.excerpts || []).map(x => x.id).filter(id => doc.rows.every(r => (r.says || []).includes(id)));
+// What was typed in a name box, as an entity id: "Adele Street [adele-st]"
+// from the list, a bare id, or a name only one entity has.
+function entityFrom(typed) {
+  const t = String(typed || "").trim();
+  if (!t) return { problem: "is missing" };
+  const m = /\[([^\]]+)\]\s*$/.exec(t);
+  if (m && (ENTITIES[m[1]] || ALIAS[m[1]])) return { id: real(m[1]) };
+  if (ENTITIES[t] || ALIAS[t]) return { id: real(t) };
+  const hits = Object.keys(ENTITIES).filter(id => (nameOf(id) || "").toLowerCase() === t.toLowerCase());
+  return hits.length === 1 ? { id: hits[0] }
+    : hits.length ? { problem: `“${t}” is the name of ${hits.length} different streets in the corpus: pick the one meant from the list` }
+    : { problem: `“${t}” is not a name in the corpus. A street with no name entity cannot be pointed at yet: add it in the names tool, ` +
+                 `or mark this excerpt “not yet: its streets are not in the corpus”, which keeps it on a list to come back to` };
+}
+function addForm(x, doc) {
+  const also = sharedExcerpts(doc).filter(id => id !== x.id);
+  return `<div class="addrow">
+    <b>A new row citing this excerpt</b> <span class="hint">A renaming: the old name becomes the new one. Anything else is written in the file.</span>
+    <div class="gf">
+      <label>Old name</label><input data-n="from" list="entityList" value="${esc(addDraft.from)}" placeholder="type a street name and pick it" autocomplete="off">
+      <label>New name</label><input data-n="to" list="entityList" value="${esc(addDraft.to)}" placeholder="type a street name and pick it" autocomplete="off">
+      <label>It renames</label><select data-n="scope">
+        <option value="whole-name"${addDraft.scope === "whole-name" ? " selected" : ""}>the whole name, wherever it was at the time</option>
+        <option value="extent-unresolved"${addDraft.scope === "extent-unresolved" ? " selected" : ""}>a stretch of the street, chosen afterwards on the map</option></select>
+      <label>Its words</label><input data-n="wording" value="${esc(addDraft.wording)}" placeholder="optional: the words of this excerpt that say it" autocomplete="off">
+    </div>
+    <div class="xsay"></div>
+    <div class="acts"><button class="primary" data-x="create">Add the row</button><button data-x="cancel">Cancel</button></div>
+    <div class="hint">The row goes at the end of this document’s rows, waiting to be confirmed.${also.length
+      ? ` It will also cite ${also.map(id => `<code>${esc(id)}</code>`).join(", ")}, as every row of this document does.` : ""}</div>
+  </div>`;
+}
+const excerptHay = x => [x.id, x.text, x.note || ""].join("\n").toLowerCase();
+function renderExcerpts(doc, citedBy, rowsFound) {
+  const all = doc.excerpts || [], unused = T.unusedExcerpts(doc);
+  // Under an excerpt filter, only the excerpts it is about (and those it was
+  // showing a moment ago); with words in the Find box, only those that have
+  // them; unless the reviewer asked for all.
+  const ef = EXFLAG[listFilter], q = listQuery.trim().toLowerCase();
+  if (ef) ef.of(doc).forEach(x => held.add(selected + "@" + x.id));
+  const some = ef ? all.filter(x => held.has(selected + "@" + x.id)) : [];
+  const found = q ? all.filter(x => excerptHay(x).includes(q)) : [];
+  let pick = null; const why = [];
+  if (some.length) { pick = some; why.push(`with ${ef.words}`); }
+  if (found.length) { pick = (pick || all).filter(x => found.includes(x)); why.push(`that have “${esc(listQuery.trim())}”`); }
+  const only = pick && !allEx && pick.length < all.length ? new Set(pick.map(x => x.id)) : null;
+  if (addFor && !all.some(x => x.id === addFor)) addFor = null;
+  const box = $("allExcerpts");
+  box.hidden = !all.length;
+  if (some.length || found.length || addFor) box.open = true;
+  // The excerpts come before the rows when they are what was asked for: under
+  // an excerpt filter, or when the words in the Find box are in no row.
+  $("rowPane").classList.toggle("exFirst", some.length > 0 || (found.length > 0 && !rowsFound));
+  box.querySelector("summary").textContent = `The ${all.length} excerpt${all.length === 1 ? "" : "s"} of this document` +
+    (unused.length ? `: ${unused.length} with no row yet` : "");
+  const cannot = CAN_RENAME.includes(doc.type) ? ""
+    : ` disabled title="A ${esc((doc.type || "document").replace("-", " "))} cannot carry a renaming row: only an ordinance or a newspaper report can"`;
+  $("excerptList").innerHTML =
+    (!pick || pick.length === all.length ? ""
+      : only ? `<p id="exNote">Showing ${pick.length} of ${all.length} excerpts: those ${why.join(" and ")}. <button data-x="allex">Show all ${all.length}</button></p>`
+      : `<p id="exNote">Showing all ${all.length} excerpts. <button data-x="someex">Only the ${pick.length} ${why.join(" and ")}</button></p>`) +
+    all.filter(x => !only || only.has(x.id)).map(x => {
+      const cited = citedBy.get(x.id), state = cited ? "cited" : x.noRow === "not-in-corpus" ? "pending" : x.noRow ? "marked" : "unused";
+      return `<blockquote class="ex ${state}" data-x="${esc(x.id)}"><span class="exid">excerpt ${esc(x.id)} <span class="cited">· ${
+          cited ? "cited by row " + cited.join(", ")
+          : state === "pending" ? esc(T.NO_ROW[x.noRow])
+          : x.noRow ? "no row will come of this: " + esc(T.NO_ROW[x.noRow] || x.noRow) : "cited by no row"}</span></span>${esc(x.text)}` +
+        (x.note ? `<span class="exnote">${esc(x.note)}</span>` : "") +
+        `<span class="xacts">` +
+          (x.noRow ? "" : `<button data-x="add"${cannot}>${cited ? "Add another row citing this" : "Add a row citing this"}</button>`) +
+          (state === "unused" ? `<select data-x="mark"><option value="">It has no row because…</option>${
+             Object.entries(T.NO_ROW).map(([k, w]) => `<option value="${k}">${esc(w)}</option>`).join("")}</select>` : "") +
+          (state === "marked" ? `<button data-x="unmark">It may have a row after all</button>` : "") +
+          (state === "pending" ? `<button data-x="unmark">Its streets are in the corpus now: take the mark off</button>` : "") +
+        `</span>` + (addFor === x.id ? addForm(x, doc) : "") + `</blockquote>`;
+    }).join("");
+}
+const excerptOf = el => { const q = el.closest("blockquote[data-x]"); return q ? q.dataset.x : null; };
+$("allExcerpts").addEventListener("input", ev => {
+  const n = ev.target.dataset && ev.target.dataset.n;
+  if (n) addDraft[n] = ev.target.value;
+});
+$("allExcerpts").addEventListener("change", async ev => {
+  if (!ev.target.matches || !ev.target.matches('select[data-x="mark"]') || !ev.target.value) return;
+  const x = excerptOf(ev.target), reason = ev.target.value;
+  ev.target.disabled = true;
+  const done = await editRow(selected, { excerpt: x }, text => T.setExcerptMark(text, x, reason),
+    reason === "not-in-corpus" ? `Marked excerpt <code>${esc(x)}</code> as waiting on the corpus`
+                               : `Marked excerpt <code>${esc(x)}</code> as one that will have no row (${esc(T.NO_ROW[reason])})`,
+    reason === "not-in-corpus" ? " The “Not in corpus” filter lists it." : "");
+  if (!done) { ev.target.disabled = false; ev.target.value = ""; }
+});
+$("allExcerpts").addEventListener("click", async ev => {
+  const b = ev.target.closest("button[data-x]"); if (!b) return;
+  const act = b.dataset.x, e = ALL.get(selected); if (!e) return;
+  if (act === "allex" || act === "someex") { allEx = act === "allex"; return renderRows(); }
+  const x = excerptOf(b); if (!x) return;
+  if (act === "cancel") { addFor = null; return renderRows(); }
+  if (act === "add") {
+    // Words selected in the excerpt, when the button was pressed, are the row's words.
+    const sel = window.getSelection(), picked = sel && sel.anchorNode && b.closest("blockquote").contains(sel.anchorNode) ? String(sel).trim() : "";
+    addFor = x; addDraft = { from: "", to: "", scope: "whole-name", wording: picked };
+    renderRows();
+    const first = document.querySelector('#excerptList input[data-n="from"]'); if (first) first.focus();
+    return;
+  }
+  if (act === "unmark") {
+    b.disabled = true;
+    const done = await editRow(selected, { excerpt: x }, text => T.setExcerptMark(text, x, null),
+      `Took the mark off excerpt <code>${esc(x)}</code>`, " It is waiting for a row again.");
+    if (!done) b.disabled = false;
+    return;
+  }
+  if (act === "create") {
+    const say1 = t => { const s = b.closest(".addrow").querySelector(".xsay"); s.innerHTML = `<span class="warn">${esc(t)}.</span>`; };
+    const from = entityFrom(addDraft.from), to = entityFrom(addDraft.to);
+    if (from.problem) return say1("The old name " + (from.problem === "is missing" ? from.problem : ": " + from.problem).replace(/^: /, "— "));
+    if (to.problem) return say1("The new name " + (to.problem === "is missing" ? to.problem : ": " + to.problem).replace(/^: /, "— "));
+    if (from.id === to.id) return say1("The old name and the new name are the same. A respelling is written in the file, with toForm");
+    const squash = t => String(t).replace(/\s+/g, " ").trim();
+    const ex = (e.doc.excerpts || []).find(q => q.id === x), wording = squash(addDraft.wording);
+    if (wording && !squash(ex.text).includes(wording)) return say1("Those words are not in the excerpt. Its words are a quotation: copy them from it, or leave the box empty");
+    const row = { from: from.id, to: to.id, scope: addDraft.scope, says: [x].concat(sharedExcerpts(e.doc).filter(id => id !== x)), wording };
+    const n = (e.doc.rows || []).length;
+    b.disabled = true;
+    const done = await editRow(selected, { excerpt: x }, text => T.addRow(text, row), `Added row ${n + 1}`,
+      ` It cites excerpt <code>${esc(x)}</code> and is waiting to be confirmed.` +
+      (row.scope === "extent-unresolved" ? " Its stretch is still to be chosen, on the map." : ""));
+    if (!done) { b.disabled = false; return; }
+    if ((ALL.get(selected).doc.rows || []).length === n + 1) {       // written (and not a reload of a changed file)
+      addFor = null; addDraft = { from: "", to: "", scope: "whole-name", wording: "" };
+      renderRows();
+      const card = document.querySelector(`#rows .rowcard[data-i="${n}"]`);
+      if (card) card.scrollIntoView({ block: "nearest" });
+    }
+  }
+});
 
 // ===========================================================================
 // On the map: where a row lands on the modern streets, and choosing the
@@ -613,7 +861,7 @@ $("rows").onclick = async ev => {
 // ===========================================================================
 const G = typeof StreetGround === "undefined" ? null : StreetGround;
 const LEAFLET = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min";
-const COL = { own: "#d9480f", old: "#7b3fa0", new: "#2e6fb0", name: "#2e6fb0", context: "#8f8774" };
+const COL = { own: "#d9480f", old: "#7b3fa0", new: "#2e6fb0", name: "#2e6fb0", cross: "#2f8f4e", context: "#8f8774" };
 const WIDE = { old: 12, new: 7, name: 9 };
 let STREETS = null, groundReady = null;
 let mapOpen = null;            // { id, i }: the row whose map is showing
@@ -661,9 +909,46 @@ function stretchWords(street, a, b) {
 const real = id => ENTITIES[id] ? id : ALIAS[id] || id;
 
 // Everything the map and the words under it show for one row.
-function groundOf(row) {
+// THE STREETS A ROW'S OWN WORDS NAME. "…Logan avenue, extending from Ward to
+// Seventh streets…" names its two ends, and the corpus may know where a
+// street of either name is. T.namesIn() finds the names in the words the row
+// is read from (its wording if it has one, otherwise the excerpts shown under
+// the map); the map draws the streets that ever carried them, boldly where
+// it knows the name held in the document's year. A reading aid: nothing is
+// written from it.
+let NAME_INDEX = null;
+const NAMED = new WeakMap();    // row -> what was found (a row object lasts until its file is read again)
+const yearOf = doc => { const d = (doc && doc.date) || {}, m = /\d{4}/.exec(d.on || d.before || d.after || ""); return m ? +m[0] : null; };
+// The excerpts a row's ground is read from: those it cites, less any that
+// every row of the document cites, unless that is all it cites.
+function ownExcerpts(row, doc) {
+  const rows = doc.rows || [], ex = new Map((doc.excerpts || []).map(x => [x.id, x]));
+  const shared = id => rows.length > 1 && rows.every(r => (r.says || []).includes(id));
+  let ids = (row.says || []).filter(id => ex.has(id));
+  if (ids.some(id => !shared(id))) ids = ids.filter(id => !shared(id));
+  return ids.map(id => ex.get(id));
+}
+// -> { byText: Map excerpt id (or "") -> [{ start, end, ids }], ids: Set of entity ids }
+function namedBy(row, doc) {
+  if (NAMED.has(row)) return NAMED.get(row);
+  NAME_INDEX = NAME_INDEX || T.nameIndex(ENTITIES);
+  const out = { byText: new Map(), ids: new Set() };
+  const w = typeof row.wording === "string" ? row.wording : "", own = ownExcerpts(row, doc);
+  const take = (key, names, shift) => {
+    out.byText.set(key, names.map(n => ({ start: n.start + shift, end: n.end + shift, ids: n.ids.map(real) })));
+    for (const n of names) for (const id of n.ids) out.ids.add(real(id));
+  };
+  if (w) {
+    // Its own words, wherever they sit: inside an excerpt, or beside them.
+    const names = T.namesIn(w, NAME_INDEX), home = own.find(x => x.text.includes(w));
+    take(home ? home.id : "", names, home ? home.text.indexOf(w) : 0);
+  } else for (const x of own) take(x.id, T.namesIn(x.text, NAME_INDEX), 0);
+  NAMED.set(row, out);
+  return out;
+}
+function groundOf(row, doc) {
   const change = row.kind === "change";
-  const g = { scope: change ? row.scope : null, own: null, carried: [] };
+  const g = { scope: change ? row.scope : null, own: null, carried: [], cross: [], year: yearOf(doc), named: null };
   // A change on a stretch writes its ends as fromCross / toCross (and may
   // record them before both are known); a state row in a textual document
   // writes them as from / to.
@@ -682,6 +967,16 @@ function groundOf(row) {
       parts: G.carrying(STREETS, STREET_DATA, real(id), real),
       vanished: vanished.filter(v => real(v.entity) === real(id)) });
   }
+  if (doc) {
+    g.named = namedBy(row, doc);
+    const mine = new Set(g.carried.map(c => c.id));
+    for (const id of g.named.ids) {
+      if (mine.has(id)) continue;
+      const parts = G.carrying(STREETS, STREET_DATA, id, real);
+      g.cross.push({ id, name: nameOf(id) || id, parts, then: parts.filter(p => G.heldIn(p, g.year)),
+                     vanished: vanished.filter(v => real(v.entity) === id) });
+    }
+  }
   return g;
 }
 
@@ -692,18 +987,37 @@ function groundOf(row) {
 // about one row's ground and stays in the card above, unless it is all the
 // row cites. A stretch that does not resolve is said here too.
 function groundText(row, doc, g) {
-  const rows = doc.rows || [], ex = new Map((doc.excerpts || []).map(x => [x.id, x]));
-  const shared = id => rows.length > 1 && rows.every(r => (r.says || []).includes(id));
-  let ids = (row.says || []).filter(id => ex.has(id));
-  if (ids.some(id => !shared(id))) ids = ids.filter(id => !shared(id));
+  const own = ownExcerpts(row, doc);
   const w = typeof row.wording === "string" ? row.wording : "";
+  const named = (g.named && g.named.byText) || new Map();
+  const old = row.kind === "change" ? real(row.from) : null, nu = row.kind === "change" ? real(row.to) : real(row.name || "");
+  // The words, with the row's own wording marked and each street name the
+  // corpus knows underlined in the colour it has on the map.
   // (An excerpt that IS the wording is not marked: all of it would be.)
-  const marked = t => { const i = w && w.length < t.trim().length ? t.indexOf(w) : -1;
-    return i < 0 ? esc(t) : esc(t.slice(0, i)) + "<mark>" + esc(w) + "</mark>" + esc(t.slice(i + w.length)); };
-  const quoted = w && ids.some(id => ex.get(id).text.includes(w));
+  const dressed = (t, key) => {
+    const i = w && w.length < t.trim().length ? t.indexOf(w) : -1, names = named.get(key) || [];
+    const cuts = [...new Set([0, t.length].concat(i >= 0 ? [i, i + w.length] : [], names.flatMap(n => [n.start, n.end])))].sort((x, y) => x - y);
+    let html = "";
+    for (let k = 0; k < cuts.length - 1; k++) {
+      const from = cuts[k], to = cuts[k + 1], n = names.find(n => n.start <= from && to <= n.end);
+      if (i >= 0 && from === i) html += "<mark>";
+      html += n ? `<span class="nx ${n.ids.includes(old) ? "old" : n.ids.includes(nu) ? "new" : "cx"}">${esc(t.slice(from, to))}</span>` : esc(t.slice(from, to));
+      if (i >= 0 && to === i + w.length) html += "</mark>";
+    }
+    return html;
+  };
+  const quoted = w && own.some(x => x.text.includes(w));
+  // Where each street named there is today, as far as the map knows.
+  const places = (g.cross || []).map(c => {
+    const streets = [...new Set(c.parts.map(p => p.street))], then = [...new Set(c.then.map(p => p.street))];
+    return `<span class="nx cx">${esc(c.name)}</span> ` + (streets.length
+      ? `is on today’s ${streets.map(esc).join(", ")}` + (then.length ? ` <b>(under that name in ${g.year})</b>` : "")
+      : c.vanished.length ? "is a vanished street (dotted)" : "is on no stretch of the map");
+  });
   return (g.own && g.own.problems.length ? `<div class="warn">${esc(g.own.problems.join("; "))}.</div>` : "") +
-    (w && !quoted ? `<blockquote><span class="exid">the document says</span>“${esc(w)}”</blockquote>` : "") +
-    ids.map(id => `<blockquote><span class="exid">excerpt ${esc(id)}</span>${marked(ex.get(id).text)}</blockquote>`).join("");
+    (w && !quoted ? `<blockquote><span class="exid">the document says</span>“${dressed(w, "")}”</blockquote>` : "") +
+    own.map(x => `<blockquote><span class="exid">excerpt ${esc(x.id)}</span>${dressed(x.text, x.id)}</blockquote>`).join("") +
+    (places.length ? `<div class="gnamed">Also named there: ${places.join("; ")}.</div>` : "");
 }
 
 // Under the form, small: the key to the colours, which is the same on every
@@ -712,7 +1026,7 @@ function legendHtml(g) {
   const sw = (c, dotted) => `<span class="sw" style="${dotted ? `height:0;border-top:2px dotted ${c};background:none` : `background:${c}`}"></span>`;
   const out = [`<div class="gkey">${sw(COL.own)}this row’s stretch ` +
     (g.scope ? `${sw(COL.old)}the old name on the map ${sw(COL.new)}the new name on the map ` : `${sw(COL.name)}the name on the map `) +
-    `${sw(COL.context, true)}a vanished street</div>`];
+`${sw(COL.cross)}another street its words name (bold: under that name that year) ${sw(COL.context, true)}a vanished street</div>`];
   if (g.scope === "extent-unresolved" && g.own)
     out.push(`<div><b>Partly known.</b> The row records ${esc(g.own.words)}, and draws nothing until both ends are known.</div>`);
   else if (g.scope === "extent-unresolved")
@@ -776,7 +1090,7 @@ async function drawGround() {
   catch (e) { g$("#gLegend").innerHTML = `<span class="warn">The map could not be prepared: ${esc(e.message)}.</span>`; return; }
   if (mapOpen !== at || !groundBox.isConnected) return;
   const row = rowOpen(); if (!row) return;
-  const g = groundOf(row);
+  const g = groundOf(row, ALL.get(at.id).doc);
   // The form starts from the row, and starts again when the row's stretch
   // changes under it; confirming a row leaves what was being chosen alone.
   const key = at.id + "#" + at.i + "#" + JSON.stringify([row.scope, row.street, row.fromCross, row.toCross]);
@@ -795,20 +1109,28 @@ async function drawGround() {
   gmap.invalidateSize();
   gLayers.clearLayers(); gPreview.clearLayers();
   const pts = [];
-  const line = (lines, style) => {
+  const far = [];                // a street only named in passing may cross the whole city: it is not what the map is fitted to
+  const line = (lines, style, aside) => {
     if (!lines || !lines.length) return;
     L.polyline(lines, Object.assign({ interactive: false }, style)).addTo(gLayers);   // clicks go through to the street under it
-    for (const l of lines) for (const p of l) pts.push(p);
+    for (const l of lines) for (const p of l) (aside ? far : pts).push(p);
   };
   for (const c of g.carried) {
     for (const p of c.parts) line(p.lines, { color: COL[c.role], weight: WIDE[c.role], opacity: 0.45, role: c.role });
     for (const v of c.vanished) line([v.path], { color: COL[c.role], weight: 4, opacity: 0.9, dashArray: "2 7", role: c.role + "-vanished" });
   }
+  // The streets the row's words name besides its own two: thin where the map
+  // only knows the street once had the name, bold where it had it that year.
+  for (const c of g.cross) {
+    for (const p of c.parts) line(p.lines, G.heldIn(p, g.year) ? { color: COL.cross, weight: 6, opacity: 0.9, role: "cross-then" }
+                                                             : { color: COL.cross, weight: 3, opacity: 0.55, role: "cross" }, true);
+    for (const v of c.vanished) line([v.path], { color: COL.cross, weight: 3, opacity: 0.9, dashArray: "2 7", role: "cross-vanished" }, true);
+  }
   if (g.own) {
     line(g.own.lines, { color: COL.own, weight: 4, opacity: 1, role: "own" });
     for (const e of g.own.ends) if (e) { endMarker(e).addTo(gLayers); pts.push([e.lat, e.lon]); }
   }
-  gmap.fitBounds(pts.length ? L.latLngBounds(pts).pad(0.3) : gAll, { maxZoom: 17 });
+  gmap.fitBounds(pts.length ? L.latLngBounds(pts).pad(0.3) : far.length ? L.latLngBounds(far).pad(0.2) : gAll, { maxZoom: 17, animate: false });
   renderChooser(row);
 }
 
@@ -843,9 +1165,17 @@ function currentPick() {
   const s = G.stretch(STREETS, pick.street, a, b);
   return { stretch: { street: pick.street, fromCross: a, toCross: b }, lines: s.lines, ends: s.ends, problems: s.problems, partial: s.partial };
 }
+// Which of the two a renaming is about is a reading of the document's words,
+// and the AI pass can get it wrong either way. One button says the other.
+const scopeSwitch = row => row.scope === "whole-name"
+  ? `<div class="gscope">The row says the document renames <b>the whole name</b>, wherever it was at the time.
+       <button data-g="part">It names a stretch: make this a change on part of a street</button></div>`
+  : `<div class="gscope">The row says the document renames <b>a stretch</b> of the street.
+       <button data-g="whole">It names no stretch: make this a change of the whole name</button></div>`;
 function renderChooser(row) {
   const box = g$("#gChoose");
-  if (!canChoose(row)) { box.innerHTML = ""; return; }
+  if (row.kind !== "change") { box.innerHTML = ""; return; }
+  if (!canChoose(row)) { box.innerHTML = scopeSwitch(row); return; }
   const st = STREETS.get(pick.street);
   const xs = st ? G.crossings(STREETS, pick.street) : [];
   for (const k of ["from", "to"])
@@ -881,7 +1211,8 @@ function renderChooser(row) {
       <code>toCross</code> in this row and nothing else in the file. ${row.confirmed === true
         ? "The row is confirmed now. Recording an end as not known keeps that, since the row still draws nothing; " +
           "a stretch with both ends puts it on the map, so the row is a proposal again and will need confirming."
-        : "The row stays a proposal until it is confirmed."}</div>`;
+        : "The row stays a proposal until it is confirmed."}</div>
+    ${scopeSwitch(row)}`;
   previewPick(row);
 }
 function previewPick(row) {
@@ -918,7 +1249,7 @@ function previewPick(row) {
     endMarker(e, "preview-").addTo(gPreview);
     pts.push([e.lat, e.lon]);
   }
-  if (pts.length && !placing) gmap.fitBounds(L.latLngBounds(pts).pad(0.3), { maxZoom: 17 });
+  if (pts.length && !placing) gmap.fitBounds(L.latLngBounds(pts).pad(0.3), { maxZoom: 17, animate: false });
 }
 // An end with a place of its own: a ring at a cross street, a solid dot at a point.
 const endMarker = (e, prefix) => L.circleMarker([e.lat, e.lon], { radius: e.point ? 6 : 5, color: COL.own, weight: 2,
@@ -971,6 +1302,17 @@ groundBox.addEventListener("click", async ev => {
   const b = ev.target.closest("button[data-g]"), at = mapOpen;
   if (!b || !at || !rowOpen()) return;
   if (b.dataset.g.startsWith("place-")) { placing = b.dataset.g.slice(6); return renderChooser(rowOpen()); }
+  if (b.dataset.g === "whole" || b.dataset.g === "part") {
+    const whole = b.dataset.g === "whole", had = rowOpen().street;
+    b.disabled = true; placing = null;
+    const ok = await editRow(at.id, at.i, text => T.setWholeName(text, at.i, whole),
+      whole ? `Made row ${at.i + 1} a change of the whole name` : `Made row ${at.i + 1} a change on part of a street`,
+      whole ? `${had ? " The stretch it had is gone." : ""} The map works out where it applies from the sheets that letter the old name. ` +
+              `The row is a proposal: read it against the document and confirm it.`
+            : " It draws nothing until its stretch is chosen. The row is a proposal: read it against the document and confirm it.");
+    if (!ok) b.disabled = false;
+    return;
+  }
   let stretch = null, partial = false;
   if (b.dataset.g === "write") {
     const p = currentPick();
@@ -1020,12 +1362,13 @@ async function editRow(id, index, edit, what, after) {
     let fresh;
     try { fresh = T.evalDocument(current); }
     catch (err) { say(`documents/${esc(id)}/${esc(id)}.js no longer evaluates (${esc(err.message)}). Nothing was written.`, "bad"); return false; }
-    const same = T.stable(JSON.parse(JSON.stringify((fresh.rows || [])[index] || null))) ===
-                 T.stable(JSON.parse(JSON.stringify(e.doc.rows[index])));
+    // (`index`: a row's number, or { excerpt: id } when the edit starts from an excerpt.)
+    const part = typeof index === "number" ? d => (d.rows || [])[index] : d => (d.excerpts || []).find(x => x.id === index.excerpt);
+    const same = T.stable(JSON.parse(JSON.stringify(part(fresh) || null))) === T.stable(JSON.parse(JSON.stringify(part(e.doc) || null)));
     e.text = current; e.doc = fresh;
     if (!same) {
       renderList(); if (selected === id) renderRows(); renderCounts();
-      say(`The file changed on disk since it was loaded, and this row is different now. It has been reloaded; nothing was written. Read it again.`, "bad");
+      say(`The file changed on disk since it was loaded, and this ${typeof index === "number" ? "row" : "excerpt"} is different now. It has been reloaded; nothing was written. Read it again.`, "bad");
       return true;
     }
   }

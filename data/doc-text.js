@@ -81,17 +81,20 @@
 
   // --- where the rows are ---------------------------------------------------
   // -> { from, arrayOpen, arrayClose, rows: [{ start, end }] }, `end` exclusive.
-  function rowSpans(text) {
+  // The same for any top-level array of objects (`rows`, `excerpts`); the
+  // items come back under the name `rows` whichever it is.
+  function rowSpans(text) { return arraySpans(text, "rows"); }
+  function arraySpans(text, key) {
     const from = text.indexOf("module.exports");
     if (from < 0) throw new Error("no module.exports in this file");
     const a = analyse(text, from);
-    const re = /(["']?)rows\1\s*:\s*\[/g;
+    const re = new RegExp(`(["']?)${key}\\1\\s*:\\s*\\[`, "g");
     re.lastIndex = from;
-    let m, open = -1;
+    let m, open = -1, quoted = false;
     while ((m = re.exec(text))) {
-      if (a.depth[m.index] === 1 && keyStartsHere(a, m.index, text)) { open = m.index + m[0].length - 1; break; }
+      if (a.depth[m.index] === 1 && keyStartsHere(a, m.index, text)) { open = m.index + m[0].length - 1; quoted = !!m[1]; break; }
     }
-    if (open < 0) throw new Error("no `rows: [` at the top level of the exported object");
+    if (open < 0) throw new Error(`no \`${key}: [\` at the top level of the exported object`);
     const D = a.depth[open] + 1;          // depth of things directly inside the array
     const rows = [];
     let start = -1, close = -1;
@@ -102,8 +105,8 @@
       else if (ch === "}" && a.depth[i] === D && start >= 0) { rows.push({ start, end: i + 1 }); start = -1; }
       else if (ch === "]" && a.depth[i] === D - 1) { close = i; break; }
     }
-    if (close < 0) throw new Error("the rows array never closes");
-    return { from, arrayOpen: open, arrayClose: close, rows, _a: a };
+    if (close < 0) throw new Error(`the ${key} array never closes`);
+    return { from, arrayOpen: open, arrayClose: close, rows, quoted, _a: a };
   }
 
   // One direct property of one row: `key: value` where value is true, false,
@@ -226,7 +229,8 @@
   // Small moves on one row's own properties. Each takes the text and returns
   // it changed, finding the row afresh, so they can be chained without keeping
   // positions in step by hand.
-  const propOf = (text, index, key) => { const spans = rowSpans(text); return findProp(text, spans, spans.rows[index], key); };
+  // (`arr`: the array the item is in, "rows" unless said.)
+  const propOf = (text, index, key, arr) => { const spans = arraySpans(text, arr || "rows"); return findProp(text, spans, spans.rows[index], key); };
   function setValue(text, index, key, raw) {
     const p = propOf(text, index, key);
     return text.slice(0, p.valueStart) + raw + text.slice(p.valueEnd);
@@ -238,8 +242,8 @@
   // Take a property out with the comma that goes with it: the one after it,
   // and the whole line if it stood alone there; or the one before it, if it
   // was the row's last.
-  function removeProp(text, index, key) {
-    const p = propOf(text, index, key);
+  function removeProp(text, index, key, arr) {
+    const p = propOf(text, index, key, arr);
     let s = p.keyStart, e = p.valueEnd, f = e;
     const blank = ch => ch === " " || ch === "\t";
     while (blank(text[f])) f++;
@@ -361,6 +365,277 @@
     return out;
   }
 
+  // Say which of the two things a renaming can be about (MODEL-SPEC §5.6):
+  // the whole name, wherever it was on that date (`whole` = true: scope
+  // "whole-name", and any stretch the row carried is removed, because such a
+  // row has none of its own), or a stretch of a street (`whole` = false:
+  // scope "extent-unresolved", with nothing recorded, to be chosen next).
+  //
+  // This changes what the row claims and where it will be drawn, so the row
+  // is a proposal again, whatever it was. Same proof as the other edits.
+  function setWholeName(text, index, whole) {
+    const before = evalDocument(text);
+    const spans = rowSpans(text);
+    if (spans.rows.length !== (before.rows || []).length)
+      throw new Error(`this file's rows could not be told apart in its source — edit it by hand`);
+    const span = spans.rows[index], row = (before.rows || [])[index];
+    if (!span || !row) throw new Error(`no row ${index} in this document`);
+    if (row.kind !== "change") throw new Error("only a change row is about a whole name or a stretch");
+    if (whole && row.scope !== "extent" && row.scope !== "extent-unresolved") throw new Error("this row is already about the whole name");
+    if (!whole && row.scope !== "whole-name") throw new Error("this row is already about a stretch");
+    const scope = findProp(text, spans, span, "scope");
+    const q = scope.quotedKey ? '"' : "";
+    const has = (t, k) => !!propOf(t, index, k);
+    const newScope = whole ? "whole-name" : "extent-unresolved", fields = ["street", "fromCross", "toCross"];
+    let out = setValue(text, index, "scope", JSON.stringify(newScope));
+    for (const k of fields) if (has(out, k)) out = removeProp(out, index, k);
+    const c = propOf(out, index, "confirmed");
+    if (c) {
+      if (c.raw !== "false") out = setValue(out, index, "confirmed", "false");
+      if (has(out, "confirmedOn")) out = removeProp(out, index, "confirmedOn");
+    } else {
+      out = insertAfter(out, index, "scope", `, ${q}confirmed${q}: false`);
+    }
+    const tail = text.length - span.end;
+    if (out.slice(0, span.start) !== text.slice(0, span.start) || out.slice(out.length - tail) !== text.slice(span.end))
+      throw new Error("the edit reached outside the row — nothing written");
+    let after;
+    try { after = evalDocument(out); }
+    catch (e) { throw new Error("the edited file no longer evaluates — nothing written (" + e.message + ")"); }
+    const want = JSON.parse(JSON.stringify(before)), w = want.rows[index];
+    w.scope = newScope;
+    for (const k of fields) delete w[k];
+    w.confirmed = false; delete w.confirmedOn;
+    if (stable(JSON.parse(JSON.stringify(after))) !== stable(want))
+      throw new Error("the edited file says something other than the change asked for — nothing written");
+    return out;
+  }
+
+  // --- adding a row, removing one, and excerpts that will have none ----------
+  // The same proof each time: the bytes before and after the edit are the ones
+  // that were there, the file still evaluates, and the document is the old one
+  // with exactly this change.
+  function proved(text, out, s, e, want, what) {
+    const tail = text.length - e;
+    if (out.slice(0, s) !== text.slice(0, s) || out.slice(out.length - tail) !== text.slice(e))
+      throw new Error("the edit reached outside its place — nothing written");
+    let after;
+    try { after = evalDocument(out); }
+    catch (err) { throw new Error("the edited file no longer evaluates — nothing written (" + err.message + ")"); }
+    if (stable(JSON.parse(JSON.stringify(after))) !== stable(want))
+      throw new Error(`the edited file says something other than ${what} — nothing written`);
+    return out;
+  }
+
+  // A new change row at the end of `rows`, waiting to be confirmed.
+  //   row = { from, to, scope: "whole-name" | "extent-unresolved", says: [excerpt id, …], wording? }
+  // It is written the way the files are written by hand, in the file's own
+  // style of key. A stretch is chosen afterwards (setStretch): a new row on
+  // part of a street starts with none.
+  function addRow(text, row) {
+    const before = evalDocument(text), spans = rowSpans(text);
+    if (spans.rows.length !== (before.rows || []).length)
+      throw new Error("this file's rows could not be told apart in its source — edit it by hand");
+    const ids = new Set((before.excerpts || []).map(x => x.id));
+    if (!row || typeof row.from !== "string" || !row.from || typeof row.to !== "string" || !row.to)
+      throw new Error("a new row needs the old name and the new name");
+    if (row.from === row.to) throw new Error("the old name and the new name are the same: a respelling is written by hand, with toForm");
+    if (row.scope !== "whole-name" && row.scope !== "extent-unresolved")
+      throw new Error("a new row is about the whole name, or about a stretch still to be chosen");
+    if (!Array.isArray(row.says) || !row.says.length || !row.says.every(id => ids.has(id)))
+      throw new Error("a new row cites at least one excerpt of this document");
+    const made = { kind: "change", from: row.from, to: row.to, scope: row.scope };
+    if (typeof row.wording === "string" && row.wording.trim()) made.wording = row.wording.trim();
+    made.says = row.says.slice(); made.mechanism = "renaming"; made.confirmed = false;
+
+    const q = spans.quoted ? '"' : "", K = k => `${q}${k}${q}`, S = JSON.stringify;
+    const last = spans.rows[spans.rows.length - 1];
+    let at, indent, pre, post = "";
+    if (last) {
+      const ls = text.lastIndexOf("\n", last.start - 1) + 1;
+      indent = text.slice(ls).match(/^[ \t]*/)[0];
+      at = last.end; pre = ",\n" + indent;
+    } else {                               // `rows: []`
+      const ls = text.lastIndexOf("\n", spans.arrayOpen) + 1, lead = text.slice(ls).match(/^[ \t]*/)[0];
+      indent = lead + "  "; at = spans.arrayOpen + 1; pre = "\n" + indent;
+      post = /^\s*\]/.test(text.slice(at)) && !/^[ \t]*\n/.test(text.slice(at)) ? "\n" + lead : "";
+    }
+    const lines = [`{ ${K("kind")}: "change", ${K("from")}: ${S(made.from)}, ${K("to")}: ${S(made.to)},`, `${K("scope")}: ${S(made.scope)},`];
+    if (made.wording) lines.push(`${K("wording")}: ${S(made.wording)},`);
+    lines.push(`${K("says")}: [${made.says.map(S).join(", ")}],`, `${K("mechanism")}: "renaming",`, `${K("confirmed")}: false }`);
+    const out = text.slice(0, at) + pre + lines.join("\n" + indent + "  ") + post + text.slice(at);
+    const want = JSON.parse(JSON.stringify(before));
+    (want.rows = want.rows || []).push(made);
+    return proved(text, out, at, at, want, "the old document with this row added");
+  }
+
+  // Take a row out of the file. Only a row still waiting to be confirmed: a
+  // confirmed row is research somebody vouched for, and has its confirmation
+  // taken back first. A comment written above the row is left where it is.
+  function removeRow(text, index) {
+    const before = evalDocument(text), spans = rowSpans(text);
+    if (spans.rows.length !== (before.rows || []).length)
+      throw new Error("this file's rows could not be told apart in its source — edit it by hand");
+    const span = spans.rows[index], row = (before.rows || [])[index];
+    if (!span || !row) throw new Error(`no row ${index} in this document`);
+    if (row.confirmed !== false)
+      throw new Error("only a row still waiting to be confirmed can be removed" +
+                      (row.confirmed === true ? " — take its confirmation back first" : " — this one was written directly"));
+    const blank = ch => ch === " " || ch === "\t", a = spans._a;
+    let s = span.start, e = span.end, f = e;
+    while (blank(text[f])) f++;
+    let ls = s; while (ls > 0 && blank(text[ls - 1])) ls--;
+    const ownLine = ls === 0 || text[ls - 1] === "\n";
+    if (text[f] === ",") {
+      // The comma after it goes with it, and its lines, if it has them to itself.
+      e = f + 1;
+      let le = e; while (blank(text[le])) le++;
+      if (ownLine && (text[le] === "\n" || le >= text.length)) { s = ls; e = Math.min(text.length, le + 1); }
+    } else {
+      // The last row: the comma BEFORE it goes, if nothing but white space is
+      // between; a lone row leaves the brackets as they would be written empty.
+      let b = s; while (b > 0 && /\s/.test(text[b - 1])) b--;
+      if (text[b - 1] === "," && a.kind[b - 1] === 0) s = b - 1;
+      else if (b - 1 === spans.arrayOpen) { s = b; while (/\s/.test(text[e] || "")) e++; }
+      else if (ownLine) s = ls > 0 ? ls - 1 : ls;
+    }
+    const out = text.slice(0, s) + text.slice(e);
+    const want = JSON.parse(JSON.stringify(before));
+    want.rows.splice(index, 1);
+    return proved(text, out, s, e, want, "the old document without this row");
+  }
+
+  // WHY AN EXCERPT HAS NO ROW. An excerpt no row cites is work not done yet,
+  // or a sentence that will never bear a row, or one that will bear a row
+  // when the corpus has grown to hold its streets; the three must not look
+  // alike. `noRow` on the excerpt says which, from this short list
+  // (tools/check-model.js reads the list from here).
+  //
+  // "not-in-corpus" is the one that is NOT final: the streets are off the
+  // map as it is now, or have no name entity yet (off the map is just one way
+  // of not being in the corpus, so the two are not told apart). Those
+  // excerpts are a list to come back to, and laterExcerpts() finds them.
+  const NO_ROW = {
+    "context": "it is context: a heading, a date, a certification",
+    "not-a-renaming": "it changes no street's name",
+    "not-in-corpus": "not yet: its streets are not in the corpus (off the map, or with no name entity)",
+    "other": "another reason"
+  };
+  const laterExcerpts = doc => (doc.excerpts || []).filter(x => x && x.noRow === "not-in-corpus");
+  // The excerpts still to be dealt with: cited by no row and not marked.
+  const unusedExcerpts = doc => {
+    const cited = new Set((doc.rows || []).flatMap(r => Array.isArray(r.says) ? r.says : r.says ? [r.says] : []));
+    return (doc.excerpts || []).filter(x => x && !cited.has(x.id) && !x.noRow);
+  };
+  // Mark an excerpt (`reason`: a key of NO_ROW) or take the mark off (null).
+  function setExcerptMark(text, id, reason) {
+    const before = evalDocument(text), spans = arraySpans(text, "excerpts");
+    if (spans.rows.length !== (before.excerpts || []).length)
+      throw new Error("this file's excerpts could not be told apart in its source — edit it by hand");
+    const i = (before.excerpts || []).findIndex(x => x && x.id === id);
+    if (i < 0) throw new Error(`no excerpt "${id}" in this document`);
+    if (reason !== null && !Object.prototype.hasOwnProperty.call(NO_ROW, reason)) throw new Error("that is not one of the reasons an excerpt has no row");
+    const citing = (before.rows || []).map((r, n) => (Array.isArray(r.says) ? r.says : [r.says]).includes(id) ? n + 1 : 0).filter(Boolean);
+    if (reason !== null && citing.length) throw new Error(`row ${citing.join(", ")} cites this excerpt, so it does bear a row`);
+    const cur = propOf(text, i, "noRow", "excerpts"), idp = propOf(text, i, "id", "excerpts");
+    if (!idp) throw new Error("this excerpt's id could not be found in the source — edit it by hand");
+    let out;
+    if (reason === null) {
+      if (!cur) throw new Error("this excerpt is not marked");
+      // Where the mark was put by this function (straight after the id), take
+      // out exactly what was put in, so unmarking restores the file.
+      out = /^,[ \t]*$/.test(text.slice(idp.valueEnd, cur.keyStart))
+        ? text.slice(0, idp.valueEnd) + text.slice(cur.valueEnd)
+        : removeProp(text, i, "noRow", "excerpts");
+    } else if (cur) out = text.slice(0, cur.valueStart) + JSON.stringify(reason) + text.slice(cur.valueEnd);
+    else out = text.slice(0, idp.valueEnd) + `, ${idp.quotedKey ? '"noRow"' : "noRow"}: ${JSON.stringify(reason)}` + text.slice(idp.valueEnd);
+    const want = JSON.parse(JSON.stringify(before));
+    if (reason === null) delete want.excerpts[i].noRow; else want.excerpts[i].noRow = reason;
+    const span = spans.rows[i];
+    return proved(text, out, span.start, span.end, want, "the old document with this one mark changed");
+  }
+
+  // --- street names in a sentence ---------------------------------------------
+  // "…known as Logan avenue, extending from Ward to Seventh streets…" names
+  // three streets, and a reviewer matching the stretch to modern streets wants
+  // to know which names the corpus already has. This finds them. It is a
+  // reading aid and nothing is written from it: a name found here is a place
+  // to look on the map, not a claim.
+  //
+  // A name counts only where the sentence uses it AS a street's name:
+  //   - with its kind after it:       "Diamond street", "Lake Shore avenue"
+  //   - in a list that ends in one:   "from Ward to Seventh streets", "From Laurel and Adele to Fifteenth street"
+  //   - or whole, if it has no kind:  "Broadway", "Calle de los Negros"
+  // so "the city of Los Angeles" does not light up Los Angeles Street. The
+  // kind must agree: "Diamond avenue" is not Diamond Street.
+  const KINDS = { street: "street", streets: "street", st: "street", avenue: "avenue", avenues: "avenue", ave: "avenue", av: "avenue",
+    boulevard: "boulevard", boulevards: "boulevard", blvd: "boulevard", road: "road", roads: "road", place: "place", places: "place",
+    lane: "lane", alley: "alley", court: "court", drive: "drive", way: "way", terrace: "terrace", plaza: "plaza", mall: "mall", walk: "walk" };
+  const ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth", "Eleventh", "Twelfth",
+    "Thirteenth", "Fourteenth", "Fifteenth", "Sixteenth", "Seventeenth", "Eighteenth", "Nineteenth", "Twentieth", "Twenty-first",
+    "Twenty-second", "Twenty-third", "Twenty-fourth", "Twenty-fifth", "Twenty-sixth", "Twenty-seventh", "Twenty-eighth", "Twenty-ninth", "Thirtieth"];
+  const numeral = n => n + (n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2 && n !== 12 ? "nd" : n % 10 === 3 && n !== 13 ? "rd" : "th");
+  // entities: { id: { spellings: [{ forms: [..] }] } } -> Map stem -> [{ id, kind }]
+  // (every form of every spelling: a street that EVER had the name).
+  function nameIndex(entities) {
+    const index = new Map();
+    const add = (stem, id, kind) => {
+      if (stem.length < 2) return;
+      if (!index.has(stem)) index.set(stem, []);
+      if (!index.get(stem).some(e => e.id === id && e.kind === kind)) index.get(stem).push({ id, kind });
+    };
+    for (const [id, e] of Object.entries(entities || {}))
+      for (const sp of (e && e.spellings) || []) for (const form of sp.forms || []) {
+        const words = String(form).trim().split(/\s+/), last = (words[words.length - 1] || "").toLowerCase().replace(/\.$/, "");
+        const kind = words.length > 1 && KINDS[last] ? KINDS[last] : null;
+        const stem = kind ? words.slice(0, -1).join(" ") : words.join(" ");
+        add(stem, id, kind);
+        // "7th Street" is written "Seventh street" in an ordinance, and the other way round.
+        const n = /^(\d+)(?:st|nd|rd|th)$/i.exec(stem), o = ORDINALS.findIndex(w => w.toLowerCase() === stem.toLowerCase());
+        if (n && ORDINALS[+n[1] - 1]) add(ORDINALS[+n[1] - 1], id, kind);
+        if (o >= 0) add(numeral(o + 1), id, kind);
+      }
+    return index;
+  }
+  // -> [{ start, end, text, ids: [entity id, …] }], in order, none overlapping.
+  function namesIn(text, index) {
+    const found = [], rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+    const KIND = Object.keys(KINDS).join("|");
+    const NAME = "[A-Z0-9][\\w.'’-]*(?:\\s+[A-Z][\\w.'’-]*)*", JOIN = "(?:\\s*,\\s*(?:and\\s+)?|\\s+(?:and|to|or)\\s+)";
+    for (const [stem, entries] of index) {
+      const S = rx(stem), hit = (m, kind) => {
+        const ids = entries.filter(e => e.kind === kind).map(e => e.id);
+        if (ids.length) found.push({ start: m.index, end: m.index + m[1].length, text: m[1], ids });
+      };
+      let m;
+      // with its kind after it (any capitals: a heading may be in upper case)
+      const direct = new RegExp(`(?<![\\w-])(${S})(?:['’]s)?\\s+(${KIND})\\b\\.?`, "gi");
+      while ((m = direct.exec(text))) hit(m, KINDS[m[2].toLowerCase()]);
+      // in a list that ends in a plural kind: "from Ward to Seventh streets"
+      const listed = new RegExp(`(?<![\\w-])(${S})(?=${JOIN}(?:${NAME}${JOIN})*${NAME}\\s+(streets|avenues|roads|places|boulevards)\\b)`, "g");
+      while ((m = listed.exec(text))) hit(m, KINDS[m[2]]);
+      // …or in a singular one, but only in a list that opens with "from":
+      // "From Laurel and Adele to Fifteenth street". Without the "from",
+      // "the city of Los Angeles, and Main street" would name two streets.
+      const fromList = new RegExp(`(?<=\\b[Ff]rom\\s+(?:${NAME}${JOIN})*)(${S})(?=${JOIN}(?:${NAME}${JOIN})*${NAME}\\s+(street|avenue|road|place|boulevard)\\b)`, "g");
+      while ((m = fromList.exec(text))) hit(m, KINDS[m[2]]);
+      // whole, where the name has no kind of its own
+      if (entries.some(e => e.kind === null)) {
+        const bare = new RegExp(`(?<![\\w-])(${S})(?![\\w-])`, "g");
+        while ((m = bare.exec(text))) hit(m, null);
+      }
+    }
+    // The longest reading wins where two overlap ("Lake Shore" over "Lake").
+    found.sort((a, b) => (b.end - b.start) - (a.end - a.start) || a.start - b.start);
+    const kept = [];
+    for (const f of found) {
+      const same = kept.find(k => k.start === f.start && k.end === f.end);
+      if (same) { for (const id of f.ids) if (!same.ids.includes(id)) same.ids.push(id); continue; }
+      if (!kept.some(k => f.start < k.end && k.start < f.end)) kept.push(f);
+    }
+    return kept.sort((a, b) => a.start - b.start);
+  }
+
   // --- what a document is, for the tool's list ------------------------------
   const isTextual = doc => !!doc && doc.type !== "osm" && !doc.alignment;
   const unconfirmedCount = doc => (doc.rows || []).filter(r => r && r.confirmed === false).length;
@@ -444,5 +719,6 @@
     return open === 2 ? "whole" : open === 1 ? "open" : null;
   }
 
-  return { evalDocument, rowSpans, setConfirmed, setStretch, stretchFlag, isPointEnd, isUnknownEnd, isTextual, unconfirmedCount, dateText, describeRow, stable };
+  return { evalDocument, rowSpans, arraySpans, setConfirmed, setStretch, setWholeName, addRow, removeRow,
+           setExcerptMark, unusedExcerpts, laterExcerpts, NO_ROW, nameIndex, namesIn, stretchFlag, isPointEnd, isUnknownEnd, isTextual, unconfirmedCount, dateText, describeRow, stable };
 });

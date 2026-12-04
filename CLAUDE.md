@@ -437,11 +437,28 @@ keeps every one of its entries subsumed or accepted.
   `{ unknown: true }`: a stretch with an end not known stays
   `extent-unresolved`, draws nothing and keeps what was worked out (§5.6);
   the generator never reads it, the checker holds its shape, and recording it
-  does not un-confirm a row. Two
-  filters above the list find the rows this is for: "No stretch" (changes
-  left `extent-unresolved`) and "An open end" (a stretch that runs to the
-  street's own end, which is sometimes the document and sometimes an
-  over-claim).
+  does not un-confirm a row. One more button there turns a `whole-name`
+  change into a change on a stretch, or back, for a row that read the
+  document's scope wrong (`setWholeName()`; the row is a proposal again).
+  Three filters above the list find the rows all this is for: "No stretch"
+  (changes left `extent-unresolved` with nothing chosen), "Unknown end" (a
+  stretch begun, an end marked not known) and "Open end" (a stretch that
+  runs to the street's own end, which is sometimes the document and
+  sometimes an over-claim). **Excerpts** (2026-12-04): each says which rows
+  cite it; from one that no row cites, the tool can add a renaming row
+  (`addRow()`: existing name entities only, `confirmed: false`), or mark it
+  `noRow` with a reason from the closed list `NO_ROW` in `data/doc-text.js`
+  (MODEL-SPEC §5.7; the checker reads the same list, and a row citing a
+  marked excerpt is an error). "No row yet" filters for documents with an
+  excerpt still to deal with; `not-in-corpus` is the one reason that is not
+  final, and "Not in corpus" lists those to come back to. Words in the Find
+  box narrow the open document's rows and excerpts as well as the list.
+  **The map also draws the other streets a row's words name** (the cross
+  streets of a clause), found by `namesIn()` against every spelling in the
+  name files and drawn boldly where the generated map knows the name held
+  that year: a reading aid, never written from, and only as good as the
+  names the corpus has. A row still waiting to be confirmed can be
+  removed (`removeRow()`); a confirmed or hand-written one cannot.
   `data/street-ground.js` finds the crossings and the pavement; it copies
   the generator's axis rule and meeting point and the checker's 60 m limit,
   and the test file holds it to them on every extent row in the corpus, so

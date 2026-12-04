@@ -263,7 +263,7 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
   const rowsShown = () => page.$$eval("#rows .rowcard", cs => cs.map(c => c.dataset.i).join());
   const rowChips = async () => (await text("#rowChips")).replace(/\s+/g, " ");
   {
-    ok("the two row filters count rows, across every document", await rowChips() === "Rows with No stretch 1 An open end 0", await rowChips());
+    ok("the three row filters count rows, across every document", await rowChips() === "No stretch 1 Unknown end 0 Open end 0", await rowChips());
     const flags = await page.$$eval("#rows .rowcard", cs => cs.map(c => (c.querySelector(".rh .flag") || {}).textContent || "").join("|"));
     ok("a change with no stretch says so in its heading, and no other row does", flags === "||no stretch chosen|", flags);
     await page.click('#rowChips button[data-f="missing"]');
@@ -317,7 +317,7 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
       return /ALPHA/.test(t(0)) && !/CERTIFIED|BETA/.test(t(0)) && /the document says.*not in any excerpt/.test(t(0)) &&
              /BETA/.test(t(1)) && !/CERTIFIED/.test(t(1)) && /CERTIFIED/.test(t(2)); }));
     ok("the key to the colours is under the form, the same for every row",
-       /this row’s stretch\s+the old name on the map\s+the new name on the map\s+a vanished street/.test(leg), leg);
+       /this row’s stretch\s+the old name on the map\s+the new name on the map\s+another street its words name.*a vanished street/.test(leg), leg);
     ok("…where the old name is, and the sheet its vanished trace came from",
        /Elm Street \(the old name\) is on the map along Oak Street\. Drawn as a vanished street \(dotted\) from fx-sheet\./.test(leg), leg);
     ok("…and where the new name is", /Oak Street \(the new name\) is on the map along Oak Street \(2 stretches\)\./.test(leg), leg);
@@ -387,6 +387,59 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
        /Nothing was written.*not connected/.test(await text("#status")) && !(await form()).writeOff, await text("#status"));
     await page.click('#rows .rowcard[data-i="2"] button[data-act="map"]');
     await page.evaluate(() => { document.getElementById("status").innerHTML = ""; });
+  }
+
+  console.log("on the map: the other streets a row's words name");
+  {
+    // An 1885 ordinance: "Old street, from First to Second streets, is hereby changed to New street."
+    await page.click('#list .doc[data-id="fx-done"]');
+    await page.waitForFunction(() => document.querySelectorAll("#rows .rowcard").length === 1, null, { timeout: 5000 }).catch(() => {});
+    await openMap(0);
+    const d = await drawn(), words = await text("#gText");
+    const then = d.row.filter(l => l.role === "cross-then"), once = d.row.filter(l => l.role === "cross");
+    ok("a street the words name, known under that name in the document's year, is drawn boldly",
+       then.length === 1 && lons(then) === "-118.295,-118.295", JSON.stringify(d.row.map(l => l.role)));
+    ok("…and one only known under it later is drawn faintly", once.length === 1 && lons(once) === "-118.285,-118.285");
+    const under = cls => page.$$eval("#gText .nx." + cls, ss => ss.map(x => x.textContent).join());
+    ok("each street name in the words is underlined: the old name, the new one, and the two others",
+       await under("old") === "Old" && await under("new") === "New" && await under("cx") === "First,Second,1st Street,2nd Street",
+       [await under("old"), await under("new"), await under("cx")].join(" | "));
+    ok("the words say where each other street is today, and which was under its name then",
+       /Also named there: 1st Street is on today’s 1st Street \(under that name in 1885\); 2nd Street is on today’s 2nd Street\./.test(words), words);
+    ok("a street only named in passing is not what the map is fitted to",
+       await page.evaluate(() => Math.abs(gmap.getCenter().lat - 34.06) < 0.001), String(await page.evaluate(() => gmap.getCenter().lat)));
+    await page.click('#list .doc[data-id="fx-report"]');
+    await page.waitForFunction(() => { const i = document.getElementById("clip"); return document.querySelectorAll("#rows .rowcard").length === 4 && i && i.complete && i.naturalWidth > 0; },
+                               null, { timeout: 10000 }).catch(() => {});
+  }
+
+  console.log("words in the Find box narrow the rows too");
+  {
+    const exNow = () => page.$$eval("#excerptList blockquote.ex", bs => bs.map(b => b.dataset.x).join());
+    await page.fill("#find", "fx-nowhere");
+    ok("only the rows that have the words are shown, and it says so",
+       await rowsShown() === "2" && /Showing 1 of 4 rows: those that have “fx-nowhere”/.test(await text("#rowsNote")), await rowsShown());
+    await page.fill("#find", "ORDINANCE CHANGING");
+    ok("the words may be in an excerpt the row cites", await rowsShown() === "0,3", await rowsShown());
+    await page.click('#rowChips button[data-f="missing"]');
+    await page.fill("#find", "Elm street, from");
+    ok("with a row filter on as well, a row must pass both",
+       await rowsShown() === "2" && /those with no stretch and that have “Elm street, from”/.test(await text("#rowsNote")), await text("#rowsNote"));
+    await page.click('#chips button[data-f="all"]');
+    ok("…and without it, every row citing that excerpt", await rowsShown() === "0,1,2");
+    await page.fill("#find", "no row cites");
+    ok("words that are in an excerpt and in no row show no row, and say where to look",
+       await rowsShown() === "" && /No row has “no row cites”/.test(await text("#rowsNote")), await text("#rowsNote"));
+    ok("…and that excerpt comes first, alone",
+       await exNow() === "unused" && await page.$eval("#allExcerpts", d => d.open) &&
+       await page.evaluate(() => document.getElementById("allExcerpts").getBoundingClientRect().top < document.getElementById("rows").getBoundingClientRect().top), await exNow());
+    await page.click('#rows button[data-act="allrows"]');
+    ok("Show all rows still brings them back", await rowsShown() === "0,1,2,3");
+    await page.fill("#find", "fixture herald");
+    ok("words that are only in the document's title leave its rows alone", await rowsShown() === "0,1,2,3" && !(await page.$("#rowsNote")));
+    await page.fill("#find", "");
+    ok("an empty box shows everything", await rowsShown() === "0,1,2,3" && await exNow() === "lede,the-list,unused" && !(await page.$("#rowsNote")));
+    await page.$eval("#allExcerpts", d => { d.open = false; });
   }
 
   console.log("confirming with no folder connected");
@@ -502,7 +555,12 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
     ok("the card says what is known and that nothing is drawn, and is flagged",
        /Nothing is drawn until both ends are known\. So far: today's Oak Street, from 1st Street to an end not yet known/.test((await cards())[2].text) &&
        await flagOf(2) === "an end not known", await flagOf(2));
-    ok("…and it still counts as a row with no stretch", /No stretch 1/.test(await rowChips()), await rowChips());
+    ok("…and it is counted as a row with an unknown end, no longer as one with no stretch",
+       await rowChips() === "No stretch 0 Unknown end 1 Open end 0", await rowChips());
+    await page.click('#rowChips button[data-f="partial"]');
+    ok("Unknown end picks it out", await listedNow() === "fx-report" && await rowsShown() === "2" &&
+       /1 with an end not known/.test(await text("#list")) && /those with an end not known/.test(await text("#rowsNote")), await text("#list"));
+    await page.click('#chips button[data-f="all"]');
     d2 = await drawn(); f2 = await form();
     ok("the map marks the end that is known, draws no stretch, and says why",
        d2.row.filter(l => l.role === "end").length === 1 && !d2.row.some(l => l.role === "own") &&
@@ -577,7 +635,7 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
        r2.fromCross === null && r2.toCross === "2nd Street" && r2.confirmed === false && r2.confirmedOn === undefined, JSON.stringify(r2));
     ok("…and the card is waiting again", (await cards())[1].confirm && /3 waiting/.test(await text("#list")), await text("#list"));
     ok("a stretch that runs to the street's own end is counted, and flagged on its card",
-       /An open end 1/.test(await rowChips()) &&
+       /Open end 1/.test(await rowChips()) &&
        await page.$eval('#rows .rowcard[data-i="1"] .rh .flag', f => f.textContent) === "runs to the street’s own end", await rowChips());
     await page.click('#rowChips button[data-f="open"]');
     ok("…and An open end picks it out", await listedNow() === "fx-report" && await rowsShown() === "1" &&
@@ -590,6 +648,143 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
     await page.click('#rows .rowcard[data-i="1"] button[data-act="confirm"]');
     await page.waitForFunction(() => /Confirmed row 2/.test(document.getElementById("status").innerText), null, { timeout: 5000 }).catch(() => {});
     ok("put back and confirmed again, the file is what it was", await written() === before);
+
+    // THE WHOLE NAME, OR A STRETCH: the row may have read the document's scope wrong.
+    const status = re => page.waitForFunction(s => new RegExp(s).test(document.getElementById("status").innerText), re, { timeout: 5000 }).catch(() => {});
+    await openMap(0);                                     // Old -> New, a whole-name change, waiting
+    ok("a whole-name row says what it is, and offers to become a change on a stretch",
+       /renames the whole name/.test(await text("#gChoose")) && !!(await page.$('#groundBox button[data-g="part"]')) && await form() === null, await text("#gChoose"));
+    await page.click('#groundBox button[data-g="part"]');
+    await status("Made row 1 a change on part of a street");
+    ok("it becomes a change on a stretch, with nothing chosen, exactly as the surgery says",
+       await written() === T.setWholeName(before, 0, false) && T.evalDocument(await written()).rows[0].scope === "extent-unresolved");
+    await page.waitForFunction(() => !!document.querySelector("#groundBox #gStreet"), null, { timeout: 5000 }).catch(() => {});
+    ok("…and the form to choose its stretch is there, with the way back under it",
+       (await form()).title === "Choose the stretch" && !!(await page.$('#groundBox button[data-g="whole"]')) &&
+       await flagOf(0) === "no stretch chosen" && /No stretch 2/.test(await rowChips()), await rowChips());
+    await page.click('#groundBox button[data-g="whole"]');
+    await status("Made row 1 a change of the whole name");
+    ok("made a whole-name change again, the file is byte for byte what it was", await written() === before);
+
+    await openMap(1);                                     // Elm -> Oak on a stretch, confirmed
+    await page.click('#groundBox button[data-g="whole"]');
+    await status("Made row 2 a change of the whole name");
+    const w2 = T.evalDocument(await written()).rows[1];
+    ok("a confirmed change on a stretch can be made a whole-name change: the stretch goes, and it is a proposal again",
+       w2.scope === "whole-name" && !("street" in w2) && !("fromCross" in w2) && w2.confirmed === false && w2.confirmedOn === undefined &&
+       /The stretch it had is gone/.test(await text("#status")), JSON.stringify(w2));
+    ok("…and the card reads as a whole-name change", /Elm Street becomes Oak Street, on every stretch/.test((await cards())[1].text));
+    // back to what it was: a stretch again, the same one, confirmed
+    await page.click('#groundBox button[data-g="part"]');
+    await status("Made row 2 a change on part of a street");
+    await typeStreet("Oak Street");
+    await page.selectOption("#gFrom", "1st Street");
+    await page.selectOption("#gTo", "2nd Street");
+    await page.click('#groundBox button[data-g="write"]');
+    await status("Wrote the stretch of row 2");
+    await page.click('#rows .rowcard[data-i="1"] button[data-act="map"]');
+    await page.click('#rows .rowcard[data-i="1"] button[data-act="confirm"]');
+    await status("Confirmed row 2");
+    ok("put back by hand in the tool, the document says what it said before",
+       T.stable(T.evalDocument(await written())) === T.stable(T.evalDocument(before)));
+
+    // EXCERPTS: the ones no row cites, a row made from one, a row removed, and one marked as bearing none.
+    const exChip = async () => (await text("#exChips")).replace(/\s+/g, " ");
+    const exShown = () => page.$$eval("#excerptList blockquote.ex", bs => bs.map(b => b.dataset.x + ":" + b.className.replace("ex ", "")).join());
+    const xsay = () => text("#excerptList .xsay");
+    const here = await written();
+    ok("the excerpt filter counts the excerpts no row cites, across every document", /^No row yet 2 /.test(await exChip()), await exChip());
+    await page.click('#exChips button[data-f="unused"]');
+    ok("…lists the documents that have one, and says how many",
+       await listedNow() === "fx-report,fx-history" && /1 excerpt with no row/.test(await text('#list .doc[data-id="fx-report"]')), await text("#list"));
+    ok("…and puts the open document's unused excerpts first, open, and only those",
+       await exShown() === "unused:unused" && await page.$eval("#allExcerpts", d => d.open) &&
+       /The 3 excerpts of this document: 1 with no row yet/.test(await text("#allExcerpts summary")) &&
+       await page.evaluate(() => document.getElementById("allExcerpts").getBoundingClientRect().top < document.getElementById("rows").getBoundingClientRect().top),
+       await exShown());
+    await page.click('#excerptList button[data-x="allex"]');
+    ok("Show all brings the cited ones back, each saying which rows cite it",
+       await exShown() === "lede:cited,the-list:cited,unused:unused" && /cited by row 1, 4/i.test(await text('#excerptList blockquote[data-x="lede"]')), await exShown());
+
+    await page.click('#excerptList blockquote[data-x="unused"] button[data-x="add"]');
+    await page.fill('#excerptList input[data-n="from"]', "Nowhere Street");
+    await page.fill('#excerptList input[data-n="to"]', "oak street");
+    await page.click('#excerptList button[data-x="create"]');
+    ok("a street that has no name in the corpus is refused, with what to do about it",
+       /“Nowhere Street” is not a name in the corpus.*names tool/.test(await xsay()) && await written() === here, await xsay());
+    await page.fill('#excerptList input[data-n="from"]', "Elm Street [fx-elm]");
+    await page.fill('#excerptList input[data-n="wording"]', "words that are not there");
+    await page.click('#excerptList button[data-x="create"]');
+    ok("words that are not in the excerpt are refused as its wording", /not in the excerpt/.test(await xsay()) && await written() === here, await xsay());
+    await page.fill('#excerptList input[data-n="wording"]', "no row cites");
+    await page.selectOption('#excerptList select[data-n="scope"]', "extent-unresolved");
+    await page.click('#excerptList button[data-x="create"]');
+    await status("Added row 5");
+    const added = await written();
+    ok("the row is added at the end of the file, exactly as the surgery says: a name typed, a name picked, a stretch to come",
+       added === T.addRow(here, { from: "fx-elm", to: "fx-oak", scope: "extent-unresolved", says: ["unused"], wording: "no row cites" }));
+    ok("it says what it added", /Added row 5 of fx-report.*cites excerpt unused.*waiting to be confirmed.*stretch is still to be chosen/.test(await text("#status")), await text("#status"));
+    let cs5 = await cards();
+    ok("the new row has a card like any other, waiting, flagged as having no stretch",
+       cs5.length === 5 && /waiting/.test(cs5[4].cls) && cs5[4].confirm && /Elm Street becomes Oak Street/.test(cs5[4].text) &&
+       /An excerpt no row cites/.test(cs5[4].text) && await flagOf(4) === "no stretch chosen", cs5[4] && cs5[4].text.slice(0, 200));
+    ok("the excerpt now says a row cites it, the form is gone, and the count drops",
+       /cited by row 5/i.test(await text('#excerptList blockquote[data-x="unused"]')) && !(await page.$("#excerptList .addrow")) &&
+       /^No row yet 1 /.test(await exChip()), await exChip());
+
+    const removable = () => page.$$eval("#rows .rowcard", cs => cs.map(c => !!c.querySelector('button[data-act="remove"]')).join());
+    ok("only a row still waiting can be removed: not a confirmed one, nor one written directly", await removable() === "true,false,true,false,true", await removable());
+    await page.click('#rows .rowcard[data-i="4"] button[data-act="remove"]');
+    ok("Remove asks first, and has written nothing yet",
+       /Remove row 5 from the file\?/.test((await cards())[4].text) && await written() === added);
+    await page.click('#rows .rowcard[data-i="4"] button[data-act="remove-no"]');
+    ok("Keep it leaves the row alone", await removable() === "true,false,true,false,true" && await written() === added);
+    await page.click('#rows .rowcard[data-i="4"] button[data-act="remove"]');
+    await page.click('#rows .rowcard[data-i="4"] button[data-act="remove-yes"]');
+    await status("Removed row 5");
+    ok("Remove it takes the row out, and the file is byte for byte what it was", await written() === here && (await cards()).length === 4);
+    ok("…and its excerpt is waiting for a row again", /cited by no row/i.test(await text('#excerptList blockquote[data-x="unused"]')) && /^No row yet 2 /.test(await exChip()));
+
+    await page.selectOption('#excerptList blockquote[data-x="unused"] select[data-x="mark"]', "context");
+    await status("Marked excerpt");
+    ok("an excerpt can be marked as one that will have no row, with the reason",
+       await written() === T.setExcerptMark(here, "unused", "context") && (await written()).includes('{ id: "unused", noRow: "context",'));
+    ok("it says so, offers the way back, and no longer counts",
+       /no row will come of this: it is context/i.test(await text('#excerptList blockquote[data-x="unused"]')) &&
+       !!(await page.$('#excerptList blockquote[data-x="unused"] button[data-x="unmark"]')) &&
+       !(await page.$('#excerptList blockquote[data-x="unused"] button[data-x="add"]')) && /^No row yet 1 /.test(await exChip()), await exChip());
+    await page.click('#excerptList button[data-x="someex"]');
+    ok("…and stays in view under the filter until a filter button is pressed", await exShown() === "unused:marked", await exShown());
+    await page.click('#excerptList blockquote[data-x="unused"] button[data-x="unmark"]');
+    await status("Took the mark off");
+    ok("taking the mark off puts the file back byte for byte", await written() === here && /^No row yet 2 /.test(await exChip()));
+
+    // A document that is not an ordinance or a newspaper report cannot carry a renaming.
+    const HIST = "documents/fx-history/fx-history.js", histOriginal = fs.readFileSync(path.join(FX, HIST), "utf8");
+    await page.click('#list .doc[data-id="fx-history"]');
+    await page.waitForFunction(() => !!document.querySelector('#excerptList blockquote[data-x="p-12"]'), null, { timeout: 5000 }).catch(() => {});
+    ok("a document with no rows shows its excerpt, and says why a renaming cannot be added to a history",
+       await page.$eval('#excerptList blockquote[data-x="p-12"] button[data-x="add"]', b => b.disabled && /history cannot carry a renaming row/.test(b.title)));
+    await page.selectOption('#excerptList blockquote[data-x="p-12"] select[data-x="mark"]', "not-in-corpus");
+    await status("Marked excerpt");
+    ok("its excerpt can still be marked, in its own file: here, as waiting on the corpus",
+       await page.evaluate(f => window.__written[f], HIST) === T.setExcerptMark(histOriginal, "p-12", "not-in-corpus") && await written() === here);
+    ok("…and a document with nothing left to deal with says so in the list",
+       /every excerpt dealt with now/.test(await text('#list .doc[data-id="fx-history"]')), await text("#list"));
+    ok("an excerpt waiting on the corpus is counted apart, and says it is not final",
+       await exChip() === "No row yet 1 Not in corpus 1" &&
+       /not yet: its streets are not in the corpus/i.test(await text('#excerptList blockquote[data-x="p-12"]')) &&
+       await page.$eval('#excerptList blockquote[data-x="p-12"]', b => b.classList.contains("pending") && b.offsetParent !== null), await exChip());
+    await page.click('#exChips button[data-f="later"]');
+    ok("Not in corpus lists the documents with one to come back to, and shows it",
+       await listedNow() === "fx-history" && /1 excerpt waiting on the corpus/.test(await text("#list")) && await exShown() === "p-12:pending", await text("#list"));
+    await page.click('#exChips button[data-f="unused"]');
+    await page.click('#excerptList blockquote[data-x="p-12"] button[data-x="unmark"]');
+    await status("Took the mark off");
+    ok("(unmarked again)", await page.evaluate(f => window.__written[f], HIST) === histOriginal);
+    await page.click('#chips button[data-f="all"]');
+    await page.click('#list .doc[data-id="fx-report"]');
+    await page.waitForFunction(() => document.querySelectorAll("#rows .rowcard").length === 4, null, { timeout: 5000 }).catch(() => {});
   }
 
   console.log("confirming the last rows");
@@ -620,7 +815,7 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
     const all = await page.$$eval(".later", els => els.map(e => e.innerText).join(" | "));
     for (const [what, re] of [["proceedings", /proceeding/i], ["stage and effective date", /Stage and effective date/],
                               ["the sheets behind each name", /The sheets\./], ["lines with no row", /Lines with no row/],
-                              ["a reviewer's note", /Reviewer's note/], ["reject and edit", /Reject[\s\S]*Edit/],
+                              ["a reviewer's note", /Reviewer's note/], ["editing a row", /Edit/],
                               ["the effect on the map", /Effect on the map/],
                               ["adding an excerpt or a row", /Add an excerpt/],
                               ["a transcription beside the images", /The transcription/]])

@@ -255,6 +255,106 @@ console.log("giving a change row its stretch");
   ok("a row written directly becomes a proposal when its stretch is chosen", AUTH !== U && ar.confirmed === false && ar.street === "4th Street");
 }
 
+console.log("adding a row, and removing one");
+{
+  const NEW = { from: "sixth", to: "seventh", scope: "extent-unresolved", says: ["a"], wording: "First street" };
+  const out = T.addRow(HAND, NEW), rows = T.evalDocument(out).rows;
+  ok("a new row is added at the end, waiting to be confirmed",
+     rows.length === 4 && T.stable(rows[3]) === T.stable({ kind: "change", from: "sixth", to: "seventh", scope: "extent-unresolved",
+       wording: "First street", says: ["a"], mechanism: "renaming", confirmed: false }), JSON.stringify(rows[3]));
+  ok("…written as the rows above it are written",
+     out.includes(`says: ["a"] },\n    { kind: "change", from: "sixth", to: "seventh",\n      scope: "extent-unresolved",\n      wording: "First street",\n` +
+                  `      says: ["a"],\n      mechanism: "renaming",\n      confirmed: false }\n  ]`), out.split("\n").slice(-10).join("|"));
+  ok("…and removing it again restores the file byte for byte", T.removeRow(out, 3) === HAND);
+  const first = T.removeRow(HAND, 0), fr = T.evalDocument(first).rows;
+  ok("a row in the middle of the file is removed with its comma and its lines",
+     fr.length === 2 && fr[0].from === "third" && first.split("\n").length === HAND.split("\n").length - 5);
+  ok("…and the comment above it is left where it was", first.includes("// The first row, explained by its comment { like this }.\n    { kind: \"change\", from: \"third\""));
+  ok("a row written directly cannot be removed here", throwsWith(() => T.removeRow(HAND, 2), /written directly/) === true);
+  ok("…nor a confirmed one, until its confirmation is taken back",
+     throwsWith(() => T.removeRow(T.setConfirmed(HAND, 0, true, "2026-12-04"), 0), /take its confirmation back/) === true);
+  const EMPTY = HAND.slice(0, HAND.indexOf("  rows: [")) + "  rows: []\n};\n";
+  const one = T.addRow(EMPTY, NEW);
+  ok("a document with no rows gets its first", T.evalDocument(EMPTY).rows.length === 0 && T.evalDocument(one).rows.length === 1 &&
+     one.includes(`  rows: [\n    { kind: "change"`) && one.includes(`confirmed: false }\n  ]\n};`), one.slice(-200));
+  ok("…and loses it again, byte for byte", T.removeRow(one, 0) === EMPTY);
+  ok("a row that cites no excerpt of the document is refused",
+     throwsWith(() => T.addRow(HAND, Object.assign({}, NEW, { says: ["nope"] })), /cites at least one excerpt/) === true);
+  ok("…and one whose two names are the same", throwsWith(() => T.addRow(HAND, Object.assign({}, NEW, { to: "sixth" })), /respelling/) === true);
+  ok("…and one that brings a stretch with it", throwsWith(() => T.addRow(HAND, Object.assign({}, NEW, { scope: "extent" })), /still to be chosen/) === true);
+}
+
+console.log("excerpts that will have no row");
+{
+  const X = HAND.replace(`    { id: "a", text: "First street, changed to Second street; confirmed: false" }\n`,
+    `    { id: "a", text: "First street, changed to Second street; confirmed: false" },\n` +
+    `    { id: "b", text: "A heading, with a } in it " +\n            "over two lines." }\n`);
+  ok("the fixture has a second excerpt, cited by no row", X !== HAND && T.unusedExcerpts(T.evalDocument(X)).map(x => x.id).join() === "b");
+  const m = T.setExcerptMark(X, "b", "context");
+  ok("an excerpt can be marked as one that will have no row, with the reason",
+     T.evalDocument(m).excerpts[1].noRow === "context" && m.includes(`{ id: "b", noRow: "context", text: "A heading`));
+  ok("…and is then no longer among those still to be dealt with", T.unusedExcerpts(T.evalDocument(m)).length === 0);
+  const m2 = T.setExcerptMark(m, "b", "not-in-corpus");
+  ok("the reason can be changed", T.evalDocument(m2).excerpts[1].noRow === "not-in-corpus");
+  ok("an excerpt whose streets are not in the corpus yet is one to come back to, and is found as such",
+     T.laterExcerpts(T.evalDocument(m2)).map(x => x.id).join() === "b" && T.laterExcerpts(T.evalDocument(m)).length === 0 &&
+     T.unusedExcerpts(T.evalDocument(m2)).length === 0 && !("off-map" in T.NO_ROW));
+  ok("taking the mark off restores the file byte for byte", T.setExcerptMark(m2, "b", null) === X);
+  ok("an excerpt a row cites cannot be marked", throwsWith(() => T.setExcerptMark(X, "a", "context"), /row 1, 2, 3 cites this excerpt/) === true);
+  ok("a reason that is not on the list is refused", throwsWith(() => T.setExcerptMark(X, "b", "because"), /not one of the reasons/) === true);
+  ok("an excerpt that is not there is refused", throwsWith(() => T.setExcerptMark(X, "zz", "context"), /no excerpt "zz"/) === true);
+}
+
+console.log("street names in a sentence");
+{
+  const E = {
+    "logan-ave": { spellings: [{ forms: ["Logan Avenue"] }] }, "ward-st": { spellings: [{ forms: ["Ward Street"] }] },
+    "seventh-street": { spellings: [{ forms: ["7th Street"] }] }, "second-street": { spellings: [{ forms: ["2nd Street"] }] },
+    "witmer-street": { spellings: [{ forms: ["Witmer Street"] }] }, "diamond-street": { spellings: [{ forms: ["Diamond Street"] }] },
+    "diamond-ave": { spellings: [{ forms: ["Diamond Avenue"] }] }, "lake-st": { spellings: [{ forms: ["Lake Street"] }] },
+    "lake-shore-ave": { spellings: [{ forms: ["Lake Shore Avenue"] }, { forms: ["Lakeshore Avenue"] }] },
+    "los-angeles-street": { spellings: [{ forms: ["Los Angeles Street"] }] }, "main": { spellings: [{ forms: ["Calle Principal"] }, { forms: ["Main Street"] }] },
+    "broadway": { spellings: [{ forms: ["Broadway"] }] }, "hancock": { spellings: [{ forms: ["Hancock Street"] }] }
+  };
+  const I = T.nameIndex(E), names = t => T.namesIn(t, I).map(n => n.text + "=" + n.ids.join("+")).join("; ");
+  const c016 = "That the name of the street heretofore known as Logan avenue, extending from Ward to Seventh streets, through lot 2, block 37, of Hancock's survey, be changed to Witmer street.";
+  ok("a name with its kind after it is found, and so is each name of a list that ends in one",
+     names(c016) === "Logan=logan-ave; Ward=ward-st; Seventh=seventh-street; Witmer=witmer-street", names(c016));
+  ok("…an ordinal word being the numbered street", T.namesIn(c016, I)[2].ids.join() === "seventh-street");
+  ok("…and a surveyor is not his street", !/hancock/.test(names(c016)));
+  const c020 = "the street heretofore known as Diamond street, extending from the west city line to Lake Shore avenue, and Lake Shore avenue, extending from Diamond to Second streets, in the city of Los Angeles";
+  ok("the kind must agree, the longer name wins, and a city is not its street",
+     names(c020) === "Diamond=diamond-street; Lake Shore=lake-shore-ave; Lake Shore=lake-shore-ave; Diamond=diamond-street; Second=second-street", names(c020));
+  ok("a name with no kind of its own is found whole, in any of its spellings",
+     names("from Broadway to the Calle Principal, now Main street") === "Broadway=broadway; Calle Principal=main; Main=main");
+  ok("a list that opens with 'from' may end in one street, and a list that does not may not",
+     names("From Ward and Logan to Seventh street; in the city of Los Angeles, and Main street") === "Ward=ward-st; Seventh=seventh-street; Main=main",
+     names("From Ward and Logan to Seventh street; in the city of Los Angeles, and Main street"));
+  ok("each find says where it is in the sentence", (n => c016.slice(n.start, n.end) === "Ward")(T.namesIn(c016, I)[1]));
+  ok("a sentence that names no street of the corpus finds nothing", T.namesIn("The Council met at the usual hour.", I).length === 0);
+}
+
+console.log("a whole name, or a stretch");
+{
+  // row 1 of HAND is a whole-name change waiting to be confirmed; row 2 an extent
+  const part = T.setWholeName(HAND, 0, false), pr = T.evalDocument(part).rows[0];
+  ok("a whole-name row can be made a change on a stretch, with nothing chosen yet",
+     pr.scope === "extent-unresolved" && !("street" in pr) && pr.confirmed === false, JSON.stringify(pr));
+  ok("…changing one line", part.split("\n").filter((l, i) => l !== HAND.split("\n")[i]).length === 1);
+  ok("…and back again, byte for byte", T.setWholeName(part, 0, true) === HAND);
+  const whole = T.setWholeName(HAND, 1, true), wr = T.evalDocument(whole).rows[1];
+  ok("a change on a stretch can be made a whole-name change, and its stretch goes",
+     wr.scope === "whole-name" && !("street" in wr) && !("fromCross" in wr) && !("toCross" in wr), JSON.stringify(wr));
+  ok("…and the rest of the row stays", wr.says.join() === "a" && wr.extra.nested.confirmed === false);
+  const conf = T.setConfirmed(HAND, 0, true, "2026-12-03");
+  const cr = T.evalDocument(T.setWholeName(conf, 0, false)).rows[0];
+  ok("a confirmed row whose scope changes is a proposal again", cr.confirmed === false && cr.confirmedOn === undefined);
+  ok("a row that is already what was asked for is refused",
+     throwsWith(() => T.setWholeName(HAND, 0, true), /already about the whole name/) === true &&
+     throwsWith(() => T.setWholeName(HAND, 1, false), /already about a stretch/) === true);
+  ok("a row that is not a change is refused", throwsWith(() => T.setWholeName(HAND, 2, true), /only a change row/) === true);
+}
+
 console.log("rows worth looking for");
 {
   const f = r => T.stretchFlag(r);
@@ -348,6 +448,15 @@ const streets = G.buildStreets(GRID, normalize, w => w.tags.name !== "Not A Stre
       { label: "west part", maxLng: -118.285, entityId: "oak", nameHistory: [{ entityId: "elm" }, { entityId: "oak" }] },
       { label: "east part", minLng: -118.285, entityId: "oak", nameHistory: [{ entityId: "oak" }] }] },
     "Gone Street": { entityId: "elm-alias" } };
+  const SDY = { "Oak Street": { segments: [
+      { label: "a", maxLng: -118.285, entityId: "oak", nameHistory: [{ entityId: "elm", from: "by 1875", until: "1889" }, { entityId: "oak", from: "1889", until: null }] },
+      { label: "b", minLng: -118.285, entityId: "elm", earliest: { year: 1893, kind: "by" } },
+      { label: "c", entityId: "oak", nameHistory: [{ entityId: "elm", from: "by 1875", until: "?" }, { entityId: "oak", from: "?", until: null }] }] } };
+  const [ya, yb, yc] = G.carrying(streets, SDY, "elm");
+  ok("the map knows a name held on a stretch in a year only between a start and an end it has",
+     G.heldIn(ya, 1880) && G.heldIn(ya, 1889) && !G.heldIn(ya, 1870) && !G.heldIn(ya, 1895));
+  ok("…a name known only from a later year is not known earlier, and holds from then on", !G.heldIn(yb, 1889) && G.heldIn(yb, 1900));
+  ok("…and an end that is not known shows nothing", !G.heldIn(yc, 1880));
   const car = G.carrying(streets, SD, "elm", id => id === "elm-alias" ? "elm" : id);
   ok("the map's stretches that carry a name are found, an alias folded in",
      car.map(c => c.street + "/" + c.label + "/" + c.current).join() === "Oak Street/west part/false,Gone Street/the whole street/true", JSON.stringify(car.map(c => [c.street, c.label, c.current])));
@@ -363,7 +472,8 @@ console.log("every textual document in documents/");
     .filter(e => e.isDirectory() && !e.name.startsWith("_") && !e.name.startsWith("."))
     .map(e => e.name).filter(id => fs.existsSync(path.join(DOCS, id, id + ".js"))).sort();
   let textual = 0, rows = 0, waiting = 0;
-  const unreadable = [], miscounted = [], unaddressable = [], notExact = [];
+  const unreadable = [], miscounted = [], unaddressable = [], notExact = [], notAddable = [], notMarkable = [];
+  let unusedTotal = 0;
   for (const id of ids) {
     const text = fs.readFileSync(path.join(DOCS, id, id + ".js"), "utf8");
     let doc;
@@ -374,6 +484,22 @@ console.log("every textual document in documents/");
     try { spans = T.rowSpans(text); } catch (e) { miscounted.push(`${id}: ${e.message}`); continue; }
     if (spans.rows.length !== (doc.rows || []).length) { miscounted.push(`${id}: ${spans.rows.length} found, ${doc.rows.length} rows`); continue; }
     rows += doc.rows.length;
+    // A row can be added citing the document's first excerpt and taken out
+    // again, and its first unused excerpt marked and unmarked, each leaving
+    // the file byte for byte as it was.
+    if ((doc.excerpts || []).length) {
+      try {
+        const added = T.addRow(text, { from: "a-made-up-id", to: "another-made-up-id", scope: "whole-name", says: [doc.excerpts[0].id] });
+        if (T.removeRow(added, doc.rows.length) !== text) notAddable.push(`${id}: not restored`);
+      } catch (e) { notAddable.push(`${id}: ${e.message}`); }
+      const unused = T.unusedExcerpts(doc);
+      unusedTotal += unused.length;
+      if (unused.length) {
+        try {
+          if (T.setExcerptMark(T.setExcerptMark(text, unused[0].id, "context"), unused[0].id, null) !== text) notMarkable.push(`${id}: not restored`);
+        } catch (e) { notMarkable.push(`${id}: ${e.message}`); }
+      }
+    }
     doc.rows.forEach((r, i) => {
       if (r.confirmed !== false) return;
       waiting++;
@@ -394,7 +520,7 @@ console.log("every textual document in documents/");
   const geo = new Function(fs.readFileSync(path.join(PROJECT, "data/streets-geometry.js"), "utf8") + "; return STREET_GEOMETRY;")();
   const real = G.buildStreets((geo.data || geo).elements, normalizeName, isStreetWay);
   let stretches = 0, settable = 0;
-  const unresolved = [], notOffered = [], notSettable = [];
+  const unresolved = [], notOffered = [], notSettable = [], notSwitchable = [];
   for (const id of ids) {
     const text = fs.readFileSync(path.join(DOCS, id, id + ".js"), "utf8");
     let doc; try { doc = T.evalDocument(text); } catch (e) { continue; }
@@ -406,8 +532,14 @@ console.log("every textual document in documents/");
         const st = G.stretch(real, r.street, r.fromCross == null ? null : r.fromCross, r.toCross == null ? null : r.toCross);
         if (st.problems.length || !st.lines.length) unresolved.push(`${id}.rows[${i}]: ${st.problems.join("; ") || "no pavement"}`);
         const offered = new Set(G.crossings(real, r.street).map(c => c.name));
-        for (const c of [r.fromCross, r.toCross]) if (c != null && !offered.has(c)) notOffered.push(`${id}.rows[${i}]: ${c} on ${r.street}`);
+        // (an end given as a point is not a cross street, and is not looked for among them)
+        for (const c of [r.fromCross, r.toCross]) if (typeof c === "string" && !offered.has(c)) notOffered.push(`${id}.rows[${i}]: ${c} on ${r.street}`);
       }
+      // Whichever the row is about, it can be made the other, and the edit proves itself.
+      try {
+        const sw = T.evalDocument(T.setWholeName(text, i, r.scope !== "whole-name")).rows[i];
+        if (sw.scope !== (r.scope === "whole-name" ? "extent-unresolved" : "whole-name") || "street" in sw) notSwitchable.push(`${id}.rows[${i}]: wrong result`);
+      } catch (e) { notSwitchable.push(`${id}.rows[${i}]: ${e.message}`); }
       if (r.scope === "extent" || r.scope === "extent-unresolved") {
         settable++;
         try {
@@ -422,6 +554,10 @@ console.log("every textual document in documents/");
   ok("every stretch in the corpus resolves to pavement on the real streets", unresolved.length === 0, unresolved.slice(0, 5).join(" | "));
   ok("…and each of its cross streets is one the tool would have offered", notOffered.length === 0, notOffered.slice(0, 5).join(" | "));
   ok("every such row's stretch can be written and cleared, the edit proving itself", notSettable.length === 0, notSettable.slice(0, 5).join(" | "));
+  ok("every change row can be switched between the whole name and a stretch", notSwitchable.length === 0, notSwitchable.slice(0, 5).join(" | "));
+  console.log(`  --  ${unusedTotal} excerpts cited by no row and not marked`);
+  ok("every textual document with an excerpt can take a new row and lose it again, byte for byte", notAddable.length === 0, notAddable.slice(0, 5).join(" | "));
+  ok("…and have an unused excerpt marked and unmarked, byte for byte", notMarkable.length === 0, notMarkable.slice(0, 5).join(" | "));
   ok("every document file can be read by the tool", unreadable.length === 0, unreadable.slice(0, 5).join(" | "));
   ok("every textual document's rows can be told apart in its source", miscounted.length === 0, miscounted.slice(0, 5).join(" | "));
   ok("every unconfirmed row can be confirmed, and the edit proves itself", unaddressable.length === 0, unaddressable.slice(0, 5).join(" | "));

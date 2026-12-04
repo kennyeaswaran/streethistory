@@ -22,6 +22,9 @@ for (const [id, e] of Object.entries(NEW_NAME_ENTITIES)) {
 }
 
 const DocGeom = require("../data/doc-geometry.js");
+// The reasons an excerpt will have no row: one list, kept where the documents
+// tool writes them.
+const { NO_ROW } = require("../data/doc-text.js");
 const { DOCUMENTS, SKIPPED_FOLDERS } = require("../documents/index.js");
 // The category vocabulary is authored in data/site-config.js (moved there
 // 2026-09-15, MODEL-IMPLEMENTATION checklist A), so a tag the map cannot label
@@ -367,7 +370,11 @@ for (const doc of DOCUMENTS) {
       else if (exIds.has(ex.id)) err(e, "duplicate excerpt id:", ex.id);
       else exIds.add(ex.id);
       if (!ex || typeof ex.text !== "string" || !ex.text.trim()) err(e, "excerpt needs text");
+      // `noRow`: this sentence will never bear a row, and why (MODEL-SPEC §5.7).
+      if (ex && ex.noRow !== undefined && !Object.prototype.hasOwnProperty.call(NO_ROW, ex.noRow))
+        err(e, `noRow must be one of ${Object.keys(NO_ROW).map(k => `"${k}"`).join(", ")} — got`, JSON.stringify(ex.noRow));
     }
+    const noRowIds = new Set((doc.excerpts || []).filter(ex => ex && ex.noRow !== undefined).map(ex => ex.id));
     if ((doc.rows || []).length && !exIds.size)
       err(d, "textual document has rows but no `excerpts` — every row must quote the " +
              "sentence it was read from (MODEL-SPEC §5.7)");
@@ -378,6 +385,7 @@ for (const doc of DOCUMENTS) {
                                "it was read from (MODEL-SPEC §5.7)");
       for (const id of says)
         if (!exIds.has(id)) err(`${d}.rows[${i}]`, "says names an unknown excerpt:", id);
+        else if (noRowIds.has(id)) err(`${d}.rows[${i}]`, `cites excerpt "${id}", which is marked \`noRow\` — it bears this row, so the mark is wrong`);
       // A placeholder is honest, but it should not go unnoticed.
       for (const id of says)
         if (/^PLACEHOLDER/i.test(id))

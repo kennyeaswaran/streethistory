@@ -215,11 +215,25 @@
           const lo = st.axis === "lat" ? seg.minLat : seg.minLng, hi = st.axis === "lat" ? seg.maxLat : seg.maxLng;
           lines = clip(st, lo === undefined ? -Infinity : lo, hi === undefined ? Infinity : hi);
         }
-        out.push({ street: key, label: seg.label || "the whole street", current: !!now, lines });
+        // When the name held there, as far as the map knows: the years of
+        // each period, `until` Infinity where it holds still and null where
+        // the end is not known.
+        const year = v => { const m = /\d{4}/.exec(v == null ? "" : String(v)); return m ? +m[0] : null; };
+        const mine = (seg.nameHistory || []).filter(h => h.entityId && R(h.entityId) === want);
+        const periods = mine.length
+          ? mine.map(h => ({ since: year(h.from), until: h.until === null ? Infinity : year(h.until) }))
+          : [{ since: seg.earliest && Number.isFinite(seg.earliest.year) ? seg.earliest.year : null, until: Infinity }];
+        out.push({ street: key, label: seg.label || "the whole street", current: !!now, lines, periods });
       }
     }
     return out;
   }
 
-  return { MEET_M, buildStreets, scalar, endNames, meeting, crossings, clip, snap, stretch, ordered, carrying, isPoint, isUnknown };
+  // Whether the map KNOWS the name held on that stretch in that year: a
+  // period that had begun by then and had not ended. "Known by 1893" does not
+  // show the name in 1889, and an end of "?" shows nothing after its start.
+  const heldIn = (part, year) => Number.isFinite(year) && (part.periods || []).some(p =>
+    p.since !== null && p.since <= year && p.until !== null && p.until >= year);
+
+  return { MEET_M, buildStreets, scalar, endNames, meeting, crossings, clip, snap, stretch, ordered, carrying, heldIn, isPoint, isUnknown };
 });

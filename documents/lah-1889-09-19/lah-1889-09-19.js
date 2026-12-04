@@ -82,8 +82,8 @@ module.exports = {
     // west city line") gets no row: which entity that "Second street" is — the
     // downtown lineage extended west in 1889, or something else — is open (bin C).
     { kind: "change", from: "diamond-street", to: "first-street",
-      scope: "extent-unresolved",
-      street: "1st Street", fromCross: "Beverly Boulevard", toCross: { unknown: true },
+      scope: "extent",
+      street: "1st Street", fromCross: "Beverly Boulevard", toCross: "Beaudry Avenue",
       wording: "that portion of Diamond street from Canal street to Lakeshore avenue",
       says: ["sec-1-diamond-first", "certification"],
       mechanism: "renaming",
