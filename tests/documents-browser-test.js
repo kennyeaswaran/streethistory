@@ -763,8 +763,55 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
     const HIST = "documents/fx-history/fx-history.js", histOriginal = fs.readFileSync(path.join(FX, HIST), "utf8");
     await page.click('#list .doc[data-id="fx-history"]');
     await page.waitForFunction(() => !!document.querySelector('#excerptList blockquote[data-x="p-12"]'), null, { timeout: 5000 }).catch(() => {});
-    ok("a document with no rows shows its excerpt, and says why a renaming cannot be added to a history",
-       await page.$eval('#excerptList blockquote[data-x="p-12"] button[data-x="add"]', b => b.disabled && /history cannot carry a renaming row/.test(b.title)));
+    // A NAME ON A STREET. A history cannot carry a renaming, and it can say a street had a name.
+    const hist = () => page.evaluate(f => window.__written[f], HIST);
+    await page.click('#excerptList blockquote[data-x="p-12"] button[data-x="add"]');
+    ok("on a document that cannot carry a renaming, the form offers only a name on a street",
+       await page.$eval('#excerptList select[data-n="kind"]', k => k.value === "state" && k.options[0].disabled) &&
+       !(await page.$('#excerptList input[data-n="from"]')) && !!(await page.$('#excerptList input[data-n="asWritten"]')));
+    await page.fill('#excerptList input[data-n="name"]', "New Street [fx-new]");
+    await page.click('#excerptList button[data-x="create"]');
+    ok("the name as the excerpt writes it is asked for", /as the excerpt writes it is missing/.test(await xsay()), await xsay());
+    await page.fill('#excerptList input[data-n="asWritten"]', "Quince avenue");
+    await page.click('#excerptList button[data-x="create"]');
+    ok("…and must be in the excerpt, as a quotation", /“Quince avenue” is not in the excerpt/.test(await xsay()) && (await hist()) === undefined, await xsay());
+    await page.fill('#excerptList input[data-n="asWritten"]', "Quince street");
+    await page.selectOption('#excerptList select[data-n="attests"]', "planned-by");
+    await page.click('#excerptList button[data-x="create"]');
+    await status("Added row 1");
+    const h1 = await hist();
+    ok("the row is added as the surgery says: the name, as written, what it shows, and no street",
+       h1 === T.addRow(histOriginal, { kind: "state", name: "fx-new", asWritten: "Quince street", attests: "planned-by", says: ["p-12"] }) &&
+       h1.includes('{ kind: "state", name: "fx-new", asWritten: "Quince street",'));
+    ok("its card says it has no street yet, and it cannot be confirmed",
+       /New Street is the name of a street, and the row does not yet say which/.test((await cards())[0].text) && await flagOf(0) === "no stretch chosen" &&
+       await page.$eval('#rows .rowcard[data-i="0"] button[data-act="confirm"]', b => b.disabled && /Choose its stretch/.test(b.title)) &&
+       await page.$eval('#rows .rowcard[data-i="0"] button[data-act="map"]', b => b.textContent) === "Choose its stretch on the map", (await cards())[0].text.slice(0, 160));
+    await openMap(0);
+    let fs2 = await form();
+    ok("its map has the form to choose the stretch, with no way to leave an end unknown, and says there is no street yet",
+       fs2 && fs2.title === "Choose the stretch" && !/not known yet/.test(fs2.options) && /No street yet\./.test(await text("#gLegend")) &&
+       !(await page.$('#groundBox button[data-g="whole"]')), JSON.stringify(fs2));
+    ok("…starting, as a suggestion only, on the one street that has the name today",
+       fs2.street === "New Street" && fs2.writeOff && /Check that against the document/.test(fs2.say), fs2.say);
+    await typeStreet("Oak Street");
+    await page.selectOption("#gFrom", "1st Street");
+    await page.selectOption("#gTo", "2nd Street");
+    await page.click('#groundBox button[data-g="write"]');
+    await status("Wrote the stretch of row 1");
+    const h2 = await hist();
+    ok("the stretch is written with the ends a name on a street has, from and to",
+       h2 === T.setStretch(h1, 0, { street: "Oak Street", fromCross: "1st Street", toCross: "2nd Street" }) &&
+       h2.includes('street: "Oak Street", from: "1st Street", to: "2nd Street",'));
+    await page.waitForFunction(() => /Change the stretch/.test((document.querySelector("#groundBox") || {}).innerText || ""), null, { timeout: 5000 }).catch(() => {});
+    ok("the card says where the row puts it, the map draws it, and now it can be confirmed",
+       /The row puts it on\s+today's Oak Street, from 1st Street to 2nd Street/.test((await cards())[0].text) && await flagOf(0) === "" &&
+       lons((await drawn()).row.filter(l => l.role === "own")) === "-118.295,-118.285" &&
+       !(await page.$eval('#rows .rowcard[data-i="0"] button[data-act="confirm"]', b => b.disabled)), (await cards())[0].text.slice(0, 200));
+    await page.click('#rows .rowcard[data-i="0"] button[data-act="remove"]');
+    await page.click('#rows .rowcard[data-i="0"] button[data-act="remove-yes"]');
+    await status("Removed row 1");
+    ok("removed again, the history's file is byte for byte what it was", (await hist()) === histOriginal && (await cards()).length === 0);
     await page.selectOption('#excerptList blockquote[data-x="p-12"] select[data-x="mark"]', "not-in-corpus");
     await status("Marked excerpt");
     ok("its excerpt can still be marked, in its own file: here, as waiting on the corpus",

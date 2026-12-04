@@ -2,7 +2,7 @@
 
 **Overwritten every build** (`node tools/generate.js`).
 
-- Streets: 272; entries: 951
+- Streets: 272; entries: 920
 - Stub entities minted from OSM (unresearched): 128
 - Curated entities: 331
 - Named ways treated as not streets (NOT_STREETS in data/site-config.js): East West Bank Plaza at The Broad; Metro Red/Purple Lines Entrance; Marketplace
@@ -128,25 +128,11 @@
   - tr0013-048.rows[4]: state row on Crocker Street
   - tr0030-086.rows[5]: state row on Georgia Street
   - tr0030-086.rows[6]: state row on Delong Street
-- **78 unconfirmed row(s), held back from the map until a person checks each against its sheet or clip (§5.5)**
-  - lae-1924-04-12 — Orange street becomes Wilshire boulevard: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
-  - lah-1886-01-15 — Ord. 207, the 1886 William Street renamings: 2 of 2 row(s); documents tool (utilities/start-documents-tool.command)
-  - lah-1886-07-23 — Ord. 242, Guadalupe → Davies and Cemetery → Castelar: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
-  - lah-1889-05-10 — Ord. 48, the 1889 omnibus (212 changes): 37 of 37 row(s); documents tool (utilities/start-documents-tool.command)
-  - lah-1889-09-19 — Ord. 364, Diamond and Second → First Street: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
-  - lah-1889-11-06 — the Nov. 1889 numbering list: 4 of 7 row(s); documents tool (utilities/start-documents-tool.command)
-  - lah-1889-12-14 — Ord. 482, Regent → Maple: 2 of 2 row(s); documents tool (utilities/start-documents-tool.command)
-  - lah-1893-09-17 — Ord. 1834, Balboa → Norwood and five others: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
-  - lah-1893-10-29 — Ord. 1888, the making of Sunset Boulevard: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
-  - lah-1894-07-24 — the 1894 Castelar → Hill renaming: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
-  - lah-1895-07-02 — the 1895 Hoover Street rule and Grand Avenue: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
-  - lah-1896-06-16 — the June 1896 Lemon Street recommendations: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
-  - lah-1896-09-03 — the Aug. 1896 renamings (Herald list): 3 of 3 row(s); documents tool (utilities/start-documents-tool.command)
-  - lah-1897-02-24 — the adoption of Ordinance No. 4093: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
+- **23 unconfirmed row(s), held back from the map until a person checks each against its sheet or clip (§5.5)**
+  - lah-1889-05-10 — Ord. 48, the 1889 omnibus (212 changes): 3 of 37 row(s); documents tool (utilities/start-documents-tool.command)
   - mr005-035 — W. G. Spencer Subdivision: 3 of 3 row(s); map tool, Review mode
   - mr055-071 — F. T. Bicknell's Subdivision: 2 of 2 row(s); map tool, Review mode
-  - ord-105 — Ord. 105, High street dedicated through Block 35½: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
-  - ord-92 — Ord. 92, Commercial street named Ducommun: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
+  - ord-81 — Ord. 81, Turner street west of Alameda becomes Jackson: 1 of 1 row(s); documents tool (utilities/start-documents-tool.command)
   - tr0013-008 — Tract No. 54: 6 of 6 row(s); map tool, Review mode
   - tr0015-161b — Tract No. 680: 2 of 2 row(s); map tool, Review mode
   - tr0016-089 — Tract No. 841: 6 of 6 row(s); map tool, Review mode
@@ -234,18 +220,18 @@
 
 ## Segmentation (ROADMAP §1)
 
-951 segments on 272 streets (147 with anything but stubs); 679 boundaries between adjacent segments of one street.
+920 segments on 272 streets (147 with anything but stubs); 648 boundaries between adjacent segments of one street.
 
 | what differs across the boundary | boundaries |
 |---|---|
 | a document speaks on one side and nothing but OSM on the other | 223 |
-| a different name lineage on each side (a name change) | 112 |
-| same names; the names carry different dates | 271 |
-| same names and dates; only planned / built / absentAsOf differ | 58 |
-| other (how, namesake text, note, categories or sources differ) | 8 |
+| a different name lineage on each side (a name change) | 108 |
+| same names; the names carry different dates | 244 |
+| same names and dates; only planned / built / absentAsOf differ | 59 |
+| other (how, namesake text, note, categories or sources differ) | 7 |
 | nothing differs but geometry (a pavement gap) | 7 |
 
-Most segments: 2nd Street 29, 3rd Street 25, Los Angeles Street 22, 4th Street 20, 6th Street 19, 7th Street 18, 8th Street 18, 1st Street 16, 5th Street 16, Main Street 15.
+Most segments: 2nd Street 29, 3rd Street 25, Los Angeles Street 22, 4th Street 19, 6th Street 19, 7th Street 18, 8th Street 17, 5th Street 16, Main Street 15, San Pedro Street 15.
 
 ## Rows of one document covering the same ground (two roadways under one name are expected; a doubled row is not)
 - 12685: two state rows on Olive Court (olive) share 29 m (they are 29 m and 29 m long)
@@ -271,14 +257,35 @@ Most segments: 2nd Street 29, 3rd Street 25, Los Angeles Street 22, 4th Street 2
 - lah-1889-11-06: adele-st → fifteenth-street is unqualified and adele-st is attested nowhere at or before 1889-11-06 — the renaming is recorded but cannot be drawn
 - ord-1613: wyoming-avenue → scott-avenue is unqualified and wyoming-avenue is attested nowhere at or before 1893-04-03 — the renaming is recorded but cannot be drawn
 - ord-1613: cooper-street → scott-avenue is unqualified and cooper-street is attested nowhere at or before 1893-04-03 — the renaming is recorded but cannot be drawn
-- ord-4093: georgia-bell → georgia-bell is unqualified and georgia-bell is attested nowhere at or before 1897-02-23 (1 later sighting(s) deliberately not counted) — the renaming is recorded but cannot be drawn
+- 14th Street [-118.2612–-118.2580]: lah-1889-11-06 renames consuelo → fourteenth-street, but fourteenth-street already holds this ground by lah-1889-11-06 — the later row is not drawn
+- 2nd Street [-118.2662–-118.2657]: lah-1889-05-10 renames northern-ave → arnold, but arnold already holds this ground by lah-1889-05-10 — the later row is not drawn
+- 2nd Street [-118.2657–-118.2651]: lah-1889-05-10 renames northern-ave → arnold, but arnold already holds this ground by lah-1889-05-10 — the later row is not drawn
+- Grand Avenue [34.0579–34.0584]: lah-1895-07-02 renames philadelphia-st → grand-ave, but grand-ave already holds this ground by ord-286 — the later row is not drawn
+- Venice Boulevard [-118.2705–-118.2698]: lah-1889-11-06 renames rouland-street → sixteenth-street, but sixteenth-street already holds this ground by lah-1889-11-06 — the later row is not drawn
+- Witmer Street [34.0551–34.0555]: lah-1889-05-10 renames nichols-ave → witmer-street, but witmer-street already holds this ground by lah-1889-05-10 — the later row is not drawn
 
 ## Revived names (a name recurs around another — check the intervening row is on the right street)
-- 2nd Street [-118.2591–-118.2586]: 2nd Street (1886) → Lake Shore Avenue → 2nd Street (undated) — a revived name, or a row on the wrong street
+- 2nd Street [-118.2662–-118.2657]: North Avenue (1885) → Northern Avenue → North Avenue (undated) — a revived name, or a row on the wrong street
+- 2nd Street [-118.2657–-118.2651]: North Avenue (1885) → Northern Avenue → North Avenue (undated) — a revived name, or a row on the wrong street
+- 2nd Street [-118.2596–-118.2591]: Lake Shore Avenue (1886) → 2nd Street → Lake Shore Avenue (1889) — a revived name, or a row on the wrong street
+- 2nd Street [-118.2596–-118.2591]: 2nd Street (1889) → Lake Shore Avenue → 2nd Street (undated) — a revived name, or a row on the wrong street
+- 2nd Street [-118.2591–-118.2586]: 2nd Street (1886) → Lake Shore Avenue → 2nd Street (1889) — a revived name, or a row on the wrong street
+- 2nd Street [-118.2591–-118.2586]: Lake Shore Avenue (1886) → 2nd Street → Lake Shore Avenue (1889) — a revived name, or a row on the wrong street
+- 2nd Street [-118.2591–-118.2586]: 2nd Street (1889) → Lake Shore Avenue → 2nd Street (undated) — a revived name, or a row on the wrong street
+- 2nd Street [-118.2586–-118.2578]: Lake Shore Avenue (1886) → 2nd Street → Lake Shore Avenue (1889) — a revived name, or a row on the wrong street
+- 2nd Street [-118.2586–-118.2578]: 2nd Street (1889) → Lake Shore Avenue → 2nd Street (undated) — a revived name, or a row on the wrong street
+- 2nd Street [-118.2578–-118.2573]: Lake Shore Avenue (1886) → 2nd Street → Lake Shore Avenue (1889) — a revived name, or a row on the wrong street
+- 2nd Street [-118.2578–-118.2573]: 2nd Street (1889) → Lake Shore Avenue → 2nd Street (1951) — a revived name, or a row on the wrong street
+- 2nd Street [-118.2573–-118.2567]: 2nd Street (????) → Lake Shore Avenue → 2nd Street (1903) — a revived name, or a row on the wrong street
+- 2nd Street [-118.2567–-118.2562]: 2nd Street (????) → Lake Shore Avenue → 2nd Street (1901) — a revived name, or a row on the wrong street
+- 2nd Street [-118.2562–-118.2553]: 2nd Street (????) → Lake Shore Avenue → 2nd Street (1901) — a revived name, or a row on the wrong street
+- 3rd Street [-118.2350–-118.2345]: Georgia Street (1871) → Atchison Street → Georgia Street (1889) — a revived name, or a row on the wrong street
 - 9th Street [-118.2550–-118.2537]: 9th Street (1849) → Moran's Lane → 9th Street (1893) — a revived name, or a row on the wrong street
+- Crown Hill Avenue [34.0612–34.0619]: Arch Street (1885) → Western Avenue → Arch Street (undated) — a revived name, or a row on the wrong street
 - Grand Avenue [34.0579–34.0584]: Charity Street (1869) → Philadelphia Street → Charity Street (undated) — a revived name, or a row on the wrong street
 - Main Street [34.0558–34.0582]: Main Street (1849) → Bath Street → Main Street (1883) — a revived name, or a row on the wrong street
 - Miramar Street [-118.2576–-118.2571]: 3rd Street (1875) → Seminary Street → 3rd Street (1886) — a revived name, or a row on the wrong street
+- Toluca Street [34.0610–34.0618]: Virginia Street (1883) → Brook Street → Virginia Street (undated) — a revived name, or a row on the wrong street
 - Wall Street [34.0415–34.0421]: Wall Street (1884) → Myrtle Avenue → Wall Street (1893) — a revived name, or a row on the wrong street
 
 ## Partially swept documents (no negative inference contributed)

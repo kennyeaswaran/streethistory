@@ -75,7 +75,7 @@ module.exports = {
             "New High Street; and Sunset Boulevard between Alameda Street and Los Angeles " +
             "Street and between North Main Street and Figueroa Street and establishing the " +
             "same as Cesar E. Chavez Avenue." },
-    { id: "sec-1",
+    { id: "sec-1", noRow: "not-in-corpus",
       text: "Section 1. The City Council of the City of Los Angeles finds that the public " +
             "interest, convenience and necessity require that the name of that certain " +
             "public street, of variable width, lying between Indiana Street and Bridge Street " +

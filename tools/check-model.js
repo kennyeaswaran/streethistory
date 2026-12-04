@@ -590,7 +590,18 @@ for (const doc of DOCUMENTS) {
     // (amendment §§3-4): its ground is derived, or not established at all.
     const noExtent = row.kind === "change" &&
                      (row.scope === "whole-name" || row.scope === "extent-unresolved");
-    if (doc.type !== "osm" && !noExtent && !streets.has(row.street))
+    // A NAME ON A STREET, ITS GROUND NOT CHOSEN YET (2026-12-04). The documents
+    // tool adds a state row to a textual document from an excerpt, and the
+    // street is chosen next, on its map. Until then the row is a proposal with
+    // no street, the way a sheet's proposal may have no name id (§5.5): the
+    // generator skips every proposal, so nothing reaches the map, and once the
+    // row is confirmed a street is required again.
+    const noGround = row.kind === "state" && row.street == null && doc.type !== "osm" && !doc.alignment;
+    if (noGround) {
+      proposalOrErr(row, r, "state row has no street — its ground is chosen in review, in the documents tool (§5.5)");
+      if (row.from != null || row.to != null) err(r, "state row has an end and no street to put it on");
+    }
+    if (doc.type !== "osm" && !noExtent && !noGround && !streets.has(row.street))
       err(r, "street not in geometry:", row.street);
     // §5.2 silence is stated, not inferred, so it can be reviewed and ticked off.
     if (row.kind === "absent") {
@@ -694,7 +705,7 @@ for (const doc of DOCUMENTS) {
     // its own has nothing here to check — its ground is derived, or not
     // established at all — but the kind-specific checks above still apply to
     // it, which is why this is guarded rather than skipped with a `continue`.
-    if (doc.type !== "osm" && !noExtent) {
+    if (doc.type !== "osm" && !noExtent && !noGround) {
       const crosses = row.kind === "change" ? [row.fromCross, row.toCross] : [row.from, row.to];
       for (const c of crosses) {
         if (c === null || c === undefined) continue;

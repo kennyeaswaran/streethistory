@@ -4099,7 +4099,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1875",
-            "until": "?",
+            "until": "Nov. 1889",
             "name": "California Street",
             "entityId": "california-street-14th",
             "formInForce": "California Street",
@@ -4108,19 +4108,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
           },
           {
-            "from": "?",
+            "from": "Nov. 1889",
             "until": null,
             "name": "14th Street",
             "entityId": "fourteenth-street",
             "formInForce": "14th Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed, per a newspaper report: the Nov. 1889 numbering list {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           }
         ],
         "note": null,
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.86,
         "earliest": {
           "year": 1875,
           "kind": "by"
@@ -4181,7 +4181,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (California St)",
+        "label": "beyond Main (California St)",
         "name": "14th Street",
         "entityId": "fourteenth-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 14th Street",
@@ -4194,7 +4194,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1875",
-            "until": "?",
+            "until": "Nov. 1889",
             "name": "California Street",
             "entityId": "california-street-14th",
             "formInForce": "California Street",
@@ -4203,19 +4203,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
           },
           {
-            "from": "?",
+            "from": "Nov. 1889",
             "until": null,
             "name": "14th Street",
             "entityId": "fourteenth-street",
             "formInForce": "14th Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed, per a newspaper report: the Nov. 1889 numbering list {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           }
         ],
         "note": null,
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.86,
         "earliest": {
           "year": 1875,
           "kind": "by"
@@ -4271,22 +4271,17 @@ const STREET_DATA = {
           }
         ],
         "minLng": -118.2637,
-        "maxLng": -118.2615,
+        "maxLng": -118.2612,
         "from": {
           "px": [
             122,
             898
           ]
         },
-        "to": {
-          "px": [
-            911,
-            898
-          ]
-        }
+        "to": "Main Street"
       },
       {
-        "label": "part of (Consuelo St)",
+        "label": "Main to Maple (California St)",
         "name": "14th Street",
         "entityId": "fourteenth-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 14th Street",
@@ -4299,7 +4294,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Consuelo Street",
             "entityId": "consuelo",
             "formInForce": "Consuelo Street",
@@ -4308,19 +4303,29 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-094.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
+            "until": "Nov. 1889",
+            "name": "California Street",
+            "entityId": "california-street-14th",
+            "formInForce": "California Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — The state of California — no source says so; the state is simply what the word names",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "from": "Nov. 1889",
             "until": null,
             "name": "14th Street",
             "entityId": "fourteenth-street",
             "formInForce": "14th Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed, per a newspaper report: the Nov. 1889 numbering list {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           }
         ],
         "note": null,
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -4333,6 +4338,12 @@ const STREET_DATA = {
         "ancestors": [
           "abstract",
           "basis"
+        ],
+        "formerCategories": [
+          "state"
+        ],
+        "formerAncestors": [
+          "place"
         ],
         "disputed": false,
         "sources": [
@@ -4349,8 +4360,16 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-094.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
+          },
+          {
+            "title": "Vineyard Subdivision, Los Angeles Cal., for Sale by Wiley & Berry (M.R. 3-38, May 4, 1875)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
           },
           {
             "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Consuelo St. changed to California St.”",
@@ -4363,15 +4382,14 @@ const STREET_DATA = {
           {
             "title": "L.A. Street Names: De Celis Place — “His widow Josefa and sons Eulogio Fidencio, Pastor, and José Miguel then returned to Los Angeles to oversee the family's holdings.”",
             "url": "https://lastreetnames.com/street/de-celis-place/"
+          },
+          {
+            "title": "Ordinance No. 207, adopted Jan. 6, 1886 — bounds the Elm Street renaming “from Pico street to California street”, which places this street where the sheets draw it",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18860115.1.1"
           }
         ],
-        "minLng": -118.2615,
-        "from": {
-          "px": [
-            911,
-            898
-          ]
-        },
+        "minLng": -118.2612,
+        "from": "Main Street",
         "to": null
       }
     ]
@@ -4991,7 +5009,7 @@ const STREET_DATA = {
     "orientation": "EW",
     "segments": [
       {
-        "label": "part of (Diamond St)",
+        "label": "beyond Beverly (Diamond St)",
         "name": "1st Street",
         "entityId": "first-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 1st Street",
@@ -5004,207 +5022,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1883",
-            "until": "?",
+            "until": "Sept. 1889",
             "name": "Diamond Street",
             "entityId": "diamond-street",
             "formInForce": "Diamond Street",
             "how": "origin",
-            "origin": "labeled “DIAMOND STREET”, “Diamond St.” and “Diamond St” on the 1883 Lot 8, Block 35, Hancock Survey, the 1884 35 Acre Lot 1, Block 38 and the 1886 Los Angeles Improvement Co.'s Subdivision {{(source)}} — no namesake documented",
+            "origin": "labeled “DIAMOND STREET”, “Diamond St.”, “Diamond” and “Diamond St” on the 1883 Lot 8, Block 35, Hancock Survey, the 1884 35 Acre Lot 1, Block 38, the 1885 Park Tract and the 1886 Los Angeles Improvement Co.'s Subdivision {{(source)}} — no namesake documented",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
           },
           {
-            "from": "?",
+            "from": "Sept. 1889",
             "until": null,
             "name": "1st Street",
             "entityId": "first-street",
             "formInForce": "1st Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
-          }
-        ],
-        "note": "Since 1883 1st Street has divided north from south in Los Angeles addresses, as Main Street divides east from west. Claims dating the numbering to 1846 are doubtful.",
-        "attested": true,
-        "knownFraction": 0.02,
-        "earliest": {
-          "year": 1883,
-          "kind": "by"
-        },
-        "categories": [
-          "number",
-          "renamed",
-          "basis-intrinsic"
-        ],
-        "ancestors": [
-          "abstract",
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: 1st Street (on the numbering system)",
-            "url": "https://lastreetnames.com/street/0001st-street/"
-          },
-          {
-            "title": "Subdivision Map of Lot 8, Block 35, Hancock Survey (M.R. 5-69, Jan. 25, 1883; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
-          },
-          {
-            "title": "Subdivision Map of 35 Acre Lot 1, Block 38, Hancock's Survey, and Part of Woolen Mill Tract (M.R. 6-115, Nov. 24, 1884; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
-          },
-          {
-            "title": "Map of the Los Angeles Improvement Co.'s Subdivision of Part of Lot 2, Block 38, Hancock's Survey (M.R. 7-56, Jan. 26, 1886; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-056.pdf"
-          },
-          {
-            "title": "Map of the Los Angeles Improvement Co's Subdivision of Part of Lot 1, Block 38, Hancock's Survey (M.R. 10-81, after June 30, 1886)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
-          },
-          {
-            "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
-          },
-          {
-            "title": "Electric Railway Historical Association of Southern California, quoting the Second Street Cable Railroad franchise — “Commencing at the intersection of Second Street with the westerly line of Spring Street, and running thence westerly along said Second Street… to Lake Shore Avenue; thence westerly along said Lake Shore Avenue… to Diamond Street; thence westerly along said Diamond Street… to the west boundary of said city”, with the note that “Diamond Street and what is now (1921) known as West First Street are the same street.”",
-            "url": "https://www.facebook.com/groups/echoparkhistory/posts/1741372899282840/"
-          }
-        ],
-        "maxLng": -118.2571,
-        "from": null,
-        "to": {
-          "px": [
-            111,
-            657
-          ]
-        }
-      },
-      {
-        "label": "part of (Diamond St)",
-        "name": "1st Street",
-        "entityId": "first-street",
-        "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 1st Street",
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1883",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1883",
-            "until": "?",
-            "name": "Diamond Street",
-            "entityId": "diamond-street",
-            "formInForce": "Diamond Street",
-            "how": "origin",
-            "origin": "labeled “DIAMOND STREET” and “Diamond St.” on the 1883 Lot 8, Block 35, Hancock Survey and the 1884 35 Acre Lot 1, Block 38 {{(source)}} — no namesake documented",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
-          },
-          {
-            "from": "by 1951",
-            "until": null,
-            "name": "1st Street",
-            "entityId": "first-street",
-            "formInForce": "1st Street",
-            "how": "renaming",
-            "origin": "labeled “FIRST ST.” and “FIRST STREET” on the 1951 Tract No. 14505 and the 1963 Tract No. 26922 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0417/TR0417-049-p2.pdf"
-          }
-        ],
-        "note": "Since 1883 1st Street has divided north from south in Los Angeles addresses, as Main Street divides east from west. Claims dating the numbering to 1846 are doubtful.",
-        "attested": true,
-        "knownFraction": 0.43,
-        "earliest": {
-          "year": 1883,
-          "kind": "by"
-        },
-        "categories": [
-          "number",
-          "renamed",
-          "basis-intrinsic"
-        ],
-        "ancestors": [
-          "abstract",
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: 1st Street (on the numbering system)",
-            "url": "https://lastreetnames.com/street/0001st-street/"
-          },
-          {
-            "title": "Subdivision Map of Lot 8, Block 35, Hancock Survey (M.R. 5-69, Jan. 25, 1883; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
-          },
-          {
-            "title": "Subdivision Map of 35 Acre Lot 1, Block 38, Hancock's Survey, and Part of Woolen Mill Tract (M.R. 6-115, Nov. 24, 1884; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
-          },
-          {
-            "title": "Tract No. 14505 (Oct. 21, 1951; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0417/TR0417-049-p2.pdf"
-          },
-          {
-            "title": "Tract No. 26922 (Dec. 6, 1963; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0713/TR0713-093-p2.pdf"
-          },
-          {
-            "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
-          },
-          {
-            "title": "Electric Railway Historical Association of Southern California, quoting the Second Street Cable Railroad franchise — “Commencing at the intersection of Second Street with the westerly line of Spring Street, and running thence westerly along said Second Street… to Lake Shore Avenue; thence westerly along said Lake Shore Avenue… to Diamond Street; thence westerly along said Diamond Street… to the west boundary of said city”, with the note that “Diamond Street and what is now (1921) known as West First Street are the same street.”",
-            "url": "https://www.facebook.com/groups/echoparkhistory/posts/1741372899282840/"
-          }
-        ],
-        "minLng": -118.2571,
-        "maxLng": -118.2564,
-        "from": {
-          "px": [
-            111,
-            657
-          ]
-        },
-        "to": {
-          "px": [
-            807,
-            963
-          ]
-        }
-      },
-      {
-        "label": "part of (Diamond St)",
-        "name": "1st Street",
-        "entityId": "first-street",
-        "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 1st Street",
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1883",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1883",
-            "until": "?",
-            "name": "Diamond Street",
-            "entityId": "diamond-street",
-            "formInForce": "Diamond Street",
-            "how": "origin",
-            "origin": "labeled “DIAMOND STREET”, “Diamond St.” and “Diamond” on the 1883 Lot 8, Block 35, Hancock Survey, the 1884 35 Acre Lot 1, Block 38 and the 1885 Park Tract {{(source)}} — no namesake documented",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
-          },
-          {
-            "from": "by 1921",
-            "until": null,
-            "name": "1st Street",
-            "entityId": "first-street",
-            "formInForce": "1st Street",
-            "how": "renaming",
-            "origin": "labeled “First Street”, “FIRST STREET” and “FIRST ST.” on the 1921 Tract No. 4071, the 1939 Tract No. 9697, the 1951 Tract No. 14505 and the 1963 Tract No. 26922 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0043/TR0043-032.pdf"
+            "origin": "renamed per Ord. 364, Diamond and Second → First Street {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890919.1.7"
           }
         ],
         "note": "Since 1883 1st Street has divided north from south in Los Angeles addresses, as Main Street divides east from west. Claims dating the numbering to 1846 are doubtful.",
@@ -5213,7 +5047,7 @@ const STREET_DATA = {
           "text": "1884 (35 Acre Lot 1, Block 38)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
         },
-        "knownFraction": 0.8,
+        "knownFraction": 1,
         "earliest": {
           "year": 1883,
           "kind": "by"
@@ -5244,6 +5078,18 @@ const STREET_DATA = {
           {
             "title": "Map of the Park Tract, Los Angeles City, Cal. (M.R. 7-26, Jan. 1885; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
+          },
+          {
+            "title": "Map of the Los Angeles Improvement Co.'s Subdivision of Part of Lot 2, Block 38, Hancock's Survey (M.R. 7-56, Jan. 26, 1886; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-056.pdf"
+          },
+          {
+            "title": "Map of the Los Angeles Improvement Co's Subdivision of Part of Lot 1, Block 38, Hancock's Survey (M.R. 10-81, after June 30, 1886)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
+          },
+          {
+            "title": "Ordinance No. 364 (New Series), changing portions of Diamond Street and Second Street to First Street — adopted Sept. 16, 1889, approved Sept. 18, published Sept. 19, 1889 (with a second ordinance of the same day opening Maple Street)",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890919.1.7"
           },
           {
             "title": "Tract No. 4071 (Feb. 17, 1921; identified by map alignment, not a lot-level record)",
@@ -5270,14 +5116,8 @@ const STREET_DATA = {
             "url": "https://www.facebook.com/groups/echoparkhistory/posts/1741372899282840/"
           }
         ],
-        "minLng": -118.2564,
         "maxLng": -118.2553,
-        "from": {
-          "px": [
-            807,
-            963
-          ]
-        },
+        "from": null,
         "to": {
           "px": [
             1093,
@@ -5286,7 +5126,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Diamond St)",
+        "label": "beyond Beaudry (Diamond St)",
         "name": "1st Street",
         "entityId": "first-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 1st Street",
@@ -5299,7 +5139,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1885",
-            "until": "?",
+            "until": "Sept. 1889",
             "name": "Diamond Street",
             "entityId": "diamond-street",
             "formInForce": "Diamond Street",
@@ -5308,14 +5148,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
           },
           {
-            "from": "by 1939",
+            "from": "Sept. 1889",
             "until": null,
             "name": "1st Street",
             "entityId": "first-street",
             "formInForce": "1st Street",
             "how": "renaming",
-            "origin": "labeled “FIRST STREET” on the 1939 Tract No. 9697 and the 1963 Tract No. 26922 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0221/TR0221-009-p2.pdf"
+            "origin": "renamed per Ord. 364, Diamond and Second → First Street {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890919.1.7"
           }
         ],
         "note": "Since 1883 1st Street has divided north from south in Los Angeles addresses, as Main Street divides east from west. Claims dating the numbering to 1846 are doubtful.",
@@ -5324,7 +5164,7 @@ const STREET_DATA = {
           "text": "1884 (35 Acre Lot 1, Block 38)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
         },
-        "knownFraction": 0.69,
+        "knownFraction": 0.99,
         "earliest": {
           "year": 1885,
           "kind": "by"
@@ -5350,6 +5190,10 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
           },
           {
+            "title": "Ordinance No. 364 (New Series), changing portions of Diamond Street and Second Street to First Street — adopted Sept. 16, 1889, approved Sept. 18, published Sept. 19, 1889 (with a second ordinance of the same day opening Maple Street)",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890919.1.7"
+          },
+          {
             "title": "Tract No. 9697 (Sept. 29, 1939; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0221/TR0221-009-p2.pdf"
           },
@@ -5371,22 +5215,17 @@ const STREET_DATA = {
           }
         ],
         "minLng": -118.2553,
-        "maxLng": -118.2544,
+        "maxLng": -118.2542,
         "from": {
           "px": [
             1093,
             1122
           ]
         },
-        "to": {
-          "px": [
-            1869,
-            928
-          ]
-        }
+        "to": "Beaudry Avenue"
       },
       {
-        "label": "part of (Diamond St)",
+        "label": "beyond Beaudry (Diamond St)",
         "name": "1st Street",
         "entityId": "first-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 1st Street",
@@ -5465,63 +5304,9 @@ const STREET_DATA = {
             "url": "https://www.facebook.com/groups/echoparkhistory/posts/1741372899282840/"
           }
         ],
-        "minLng": -118.2544,
-        "maxLng": -118.2538,
-        "from": {
-          "px": [
-            1869,
-            928
-          ]
-        },
-        "to": {
-          "px": [
-            1578,
-            1544
-          ]
-        }
-      },
-      {
-        "label": "part of",
-        "name": "1st Street",
-        "entityId": "first-street",
-        "namedAfter": "Its ordinal position in the downtown grid — how and when this stretch joined 1st Street is not yet researched",
-        "namedAfterLink": null,
-        "planned": "not yet researched",
-        "built": "not yet researched",
-        "note": "Since 1883 1st Street has divided north from south in Los Angeles addresses, as Main Street divides east from west. Claims dating the numbering to 1846 are doubtful.",
-        "attested": false,
-        "absentAsOf": {
-          "text": "1884 (35 Acre Lot 1, Block 38)",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
-        },
-        "absentYear": 1884,
-        "categories": [
-          "number",
-          "basis-intrinsic"
-        ],
-        "ancestors": [
-          "abstract",
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: 1st Street (on the numbering system)",
-            "url": "https://lastreetnames.com/street/0001st-street/"
-          },
-          {
-            "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
-          }
-        ],
-        "minLng": -118.2538,
+        "minLng": -118.2542,
         "maxLng": -118.2532,
-        "from": {
-          "px": [
-            1578,
-            1544
-          ]
-        },
+        "from": "Beaudry Avenue",
         "to": {
           "px": [
             1321,
@@ -6314,7 +6099,7 @@ const STREET_DATA = {
         "gapAfter": true
       },
       {
-        "label": "part of (Northern Ave) (discontinuous)",
+        "label": "part of (Arnold St) (discontinuous)",
         "name": "2nd Street",
         "entityId": "second-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 2nd Street",
@@ -6344,6 +6129,26 @@ const STREET_DATA = {
             "how": "origin",
             "origin": "labeled “Northern Ave” on the 1886 J. W. Ellis' Subdivision {{(source)}} — The north side of the Colina Park tract, which this street bounded",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-062.pdf"
+          },
+          {
+            "from": "?",
+            "until": "Apr. 1889",
+            "name": "North Avenue",
+            "entityId": "north-ave",
+            "formInForce": "North Avenue",
+            "how": "renaming",
+            "origin": "arrival on this stretch not directly documented — {{The north}} side of the Colina Park tract, which this street bounded",
+            "originLink": null
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Arnold Street",
+            "entityId": "arnold",
+            "formInForce": "Arnold Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — namesake untraced",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -6393,6 +6198,14 @@ const STREET_DATA = {
           {
             "title": "Map of J. W. Ellis' Subdivision of Parts of Lots 2 and 3, Block 38, Hancock's Survey (M.R. 10-88, Sept. 2, 1886)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-088.pdf"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
           },
           {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
@@ -6811,7 +6624,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Lake Shore Ave)",
+        "label": "beyond Glendale (Lake Shore Ave)",
         "name": "2nd Street",
         "entityId": "second-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 2nd Street",
@@ -6888,15 +6701,10 @@ const STREET_DATA = {
             918
           ]
         },
-        "to": {
-          "px": [
-            389,
-            1114
-          ]
-        }
+        "to": "Glendale Boulevard"
       },
       {
-        "label": "part of (Lake Shore Ave)",
+        "label": "beyond Glendale (Lake Shore Ave)",
         "name": "2nd Street",
         "entityId": "second-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 2nd Street",
@@ -6909,13 +6717,33 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Lake Shore Avenue",
             "entityId": "lake-shore-ave",
             "formInForce": "Lake Shore Avenue",
             "how": "origin",
             "origin": "labeled “Lake Shore Ave” on the 1886 Los Angeles Improvement Co. Subdivision {{(source)}} — The shore of Echo Park Lake, which the street runs along",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "Dec. 1889",
+            "name": "2nd Street",
+            "entityId": "second-street",
+            "formInForce": "2nd Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "from": "Dec. 1889",
+            "until": "?",
+            "name": "Lake Shore Avenue",
+            "entityId": "lake-shore-ave",
+            "formInForce": "Lake Shore Avenue",
+            "how": "renaming",
+            "origin": "renamed per Ord. 482, Regent → Maple {{(source)}} — The shore of Echo Park Lake, which the street runs along",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891214.1.9"
           },
           {
             "from": "?",
@@ -6934,7 +6762,7 @@ const STREET_DATA = {
           "text": "1884 (35 Acre Lot 1, Block 38)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
         },
-        "knownFraction": 0.19,
+        "knownFraction": 0.21,
         "earliest": {
           "year": 1883,
           "kind": "by"
@@ -6969,18 +6797,21 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Ordinance No. 482 (New Series), changing Second Street to Lakeshore Avenue, Regent Street to Maple Avenue, and Downey Avenue west of the river to Olympia Street — adopted Dec. 9, 1889, approved Dec. 13, published Dec. 14 and again Dec. 15, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891214.1.9"
+          },
+          {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
           }
         ],
         "minLng": -118.2596,
         "maxLng": -118.2591,
-        "from": {
-          "px": [
-            389,
-            1114
-          ]
-        },
+        "from": "Glendale Boulevard",
         "to": {
           "px": [
             997,
@@ -7011,13 +6842,33 @@ const STREET_DATA = {
           },
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Lake Shore Avenue",
             "entityId": "lake-shore-ave",
             "formInForce": "Lake Shore Avenue",
             "how": "origin",
             "origin": "labeled “Lake Shore Ave” on the 1886 Los Angeles Improvement Co. Subdivision {{(source)}} — The shore of Echo Park Lake, which the street runs along",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "Dec. 1889",
+            "name": "2nd Street",
+            "entityId": "second-street",
+            "formInForce": "2nd Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "from": "Dec. 1889",
+            "until": "?",
+            "name": "Lake Shore Avenue",
+            "entityId": "lake-shore-ave",
+            "formInForce": "Lake Shore Avenue",
+            "how": "renaming",
+            "origin": "renamed per Ord. 482, Regent → Maple {{(source)}} — The shore of Echo Park Lake, which the street runs along",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891214.1.9"
           },
           {
             "from": "?",
@@ -7036,7 +6887,7 @@ const STREET_DATA = {
           "text": "1884 (35 Acre Lot 1, Block 38)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
         },
-        "knownFraction": 0.19,
+        "knownFraction": 0.21,
         "earliest": {
           "year": 1883,
           "kind": "by"
@@ -7075,6 +6926,14 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Ordinance No. 482 (New Series), changing Second Street to Lakeshore Avenue, Regent Street to Maple Avenue, and Downey Avenue west of the river to Olympia Street — adopted Dec. 9, 1889, approved Dec. 13, published Dec. 14 and again Dec. 15, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891214.1.9"
+          },
+          {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
           }
@@ -7108,13 +6967,33 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Lake Shore Avenue",
             "entityId": "lake-shore-ave",
             "formInForce": "Lake Shore Avenue",
             "how": "origin",
             "origin": "labeled “Lake Shore Ave” on the 1886 Los Angeles Improvement Co. Subdivision {{(source)}} — The shore of Echo Park Lake, which the street runs along",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "Dec. 1889",
+            "name": "2nd Street",
+            "entityId": "second-street",
+            "formInForce": "2nd Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "from": "Dec. 1889",
+            "until": "?",
+            "name": "Lake Shore Avenue",
+            "entityId": "lake-shore-ave",
+            "formInForce": "Lake Shore Avenue",
+            "how": "renaming",
+            "origin": "renamed per Ord. 482, Regent → Maple {{(source)}} — The shore of Echo Park Lake, which the street runs along",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891214.1.9"
           },
           {
             "from": "?",
@@ -7133,7 +7012,7 @@ const STREET_DATA = {
           "text": "1884 (35 Acre Lot 1, Block 38)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
         },
-        "knownFraction": 0.19,
+        "knownFraction": 0.21,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -7165,12 +7044,20 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Ordinance No. 482 (New Series), changing Second Street to Lakeshore Avenue, Regent Street to Maple Avenue, and Downey Avenue west of the river to Olympia Street — adopted Dec. 9, 1889, approved Dec. 13, published Dec. 14 and again Dec. 15, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891214.1.9"
+          },
+          {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
           }
         ],
         "minLng": -118.2586,
-        "maxLng": -118.2577,
+        "maxLng": -118.2578,
         "from": {
           "px": [
             598,
@@ -7179,13 +7066,13 @@ const STREET_DATA = {
         },
         "to": {
           "px": [
-            88,
-            1524
+            64,
+            1066
           ]
         }
       },
       {
-        "label": "part of (Lake Shore Ave)",
+        "label": "beyond Emerald (Lake Shore Ave)",
         "name": "2nd Street",
         "entityId": "second-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 2nd Street",
@@ -7198,13 +7085,33 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Lake Shore Avenue",
             "entityId": "lake-shore-ave",
             "formInForce": "Lake Shore Avenue",
             "how": "origin",
             "origin": "labeled “Lake Shore Ave” on the 1886 Los Angeles Improvement Co. Subdivision {{(source)}} — The shore of Echo Park Lake, which the street runs along",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "Dec. 1889",
+            "name": "2nd Street",
+            "entityId": "second-street",
+            "formInForce": "2nd Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "from": "Dec. 1889",
+            "until": "?",
+            "name": "Lake Shore Avenue",
+            "entityId": "lake-shore-ave",
+            "formInForce": "Lake Shore Avenue",
+            "how": "renaming",
+            "origin": "renamed per Ord. 482, Regent → Maple {{(source)}} — The shore of Echo Park Lake, which the street runs along",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891214.1.9"
           },
           {
             "from": "by 1951",
@@ -7223,7 +7130,7 @@ const STREET_DATA = {
           "text": "1884 (35 Acre Lot 1, Block 38)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
         },
-        "knownFraction": 0.62,
+        "knownFraction": 0.64,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -7255,6 +7162,14 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Ordinance No. 482 (New Series), changing Second Street to Lakeshore Avenue, Regent Street to Maple Avenue, and Downey Avenue west of the river to Olympia Street — adopted Dec. 9, 1889, approved Dec. 13, published Dec. 14 and again Dec. 15, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891214.1.9"
+          },
+          {
             "title": "Tract No. 14505 (Oct. 21, 1951; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0417/TR0417-049-p2.pdf"
           },
@@ -7267,23 +7182,18 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
           }
         ],
-        "minLng": -118.2577,
-        "maxLng": -118.2567,
+        "minLng": -118.2578,
+        "maxLng": -118.2573,
         "from": {
           "px": [
-            88,
-            1524
+            64,
+            1066
           ]
         },
-        "to": {
-          "px": [
-            204,
-            526
-          ]
-        }
+        "to": "Emerald Street"
       },
       {
-        "label": "part of (Lake Shore Ave)",
+        "label": "beyond Emerald (Lake Shore Ave)",
         "name": "2nd Street",
         "entityId": "second-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 2nd Street",
@@ -7295,14 +7205,133 @@ const STREET_DATA = {
         "built": "not yet researched",
         "nameHistory": [
           {
-            "from": "by 1886",
+            "from": "?",
+            "until": "Dec. 1889",
+            "name": "2nd Street",
+            "entityId": "second-street",
+            "formInForce": "2nd Street",
+            "origin": "arrival on this stretch not directly documented — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": null
+          },
+          {
+            "from": "Dec. 1889",
             "until": "?",
             "name": "Lake Shore Avenue",
             "entityId": "lake-shore-ave",
             "formInForce": "Lake Shore Avenue",
             "how": "origin",
-            "origin": "labeled “Lake Shore Ave” on the 1886 Los Angeles Improvement Co. Subdivision {{(source)}} — The shore of Echo Park Lake, which the street runs along",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
+            "origin": "renamed per Ord. 482, Regent → Maple {{(source)}} — The shore of Echo Park Lake, which the street runs along",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891214.1.9"
+          },
+          {
+            "from": "by 1903",
+            "until": null,
+            "name": "2nd Street",
+            "entityId": "second-street",
+            "formInForce": "2nd Street",
+            "how": "renaming",
+            "origin": "labeled “SECOND ST.” and “SECOND STREET” on the 1903 Allison Barlow Tract, the 1951 Tract No. 14505 and the 1963 Tract No. 26922 {{(source)}}",
+            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0006/TR0006-150a.pdf"
+          }
+        ],
+        "note": null,
+        "attested": true,
+        "absentAsOf": {
+          "text": "1884 (35 Acre Lot 1, Block 38)",
+          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
+        },
+        "knownFraction": 0.89,
+        "earliest": {
+          "year": 1886,
+          "kind": "by"
+        },
+        "absentYear": 1884,
+        "categories": [
+          "number",
+          "renamed",
+          "basis-intrinsic"
+        ],
+        "ancestors": [
+          "abstract",
+          "basis"
+        ],
+        "formerCategories": [
+          "descriptive"
+        ],
+        "formerAncestors": [
+          "abstract"
+        ],
+        "disputed": false,
+        "sources": [
+          {
+            "title": "L.A. Street Names: 1st Street (on the numbering system)",
+            "url": "https://lastreetnames.com/street/0001st-street/"
+          },
+          {
+            "title": "Map of the Los Angeles Improvement Co's Subdivision of Part of Lot 1, Block 38, Hancock's Survey (M.R. 10-81, after June 30, 1886; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
+          },
+          {
+            "title": "Ordinance No. 482 (New Series), changing Second Street to Lakeshore Avenue, Regent Street to Maple Avenue, and Downey Avenue west of the river to Olympia Street — adopted Dec. 9, 1889, approved Dec. 13, published Dec. 14 and again Dec. 15, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891214.1.9"
+          },
+          {
+            "title": "Map of Allison Barlow Tract (Feb. 1903; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0006/TR0006-150a.pdf"
+          },
+          {
+            "title": "Tract No. 14505 (Oct. 21, 1951; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0417/TR0417-049-p2.pdf"
+          },
+          {
+            "title": "Tract No. 26922 (Dec. 6, 1963; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0713/TR0713-093-p2.pdf"
+          },
+          {
+            "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
+          }
+        ],
+        "minLng": -118.2573,
+        "maxLng": -118.2567,
+        "from": "Emerald Street",
+        "to": {
+          "px": [
+            204,
+            526
+          ]
+        }
+      },
+      {
+        "label": "beyond Beaudry (Lake Shore Ave)",
+        "name": "2nd Street",
+        "entityId": "second-street",
+        "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 2nd Street",
+        "namedAfterLink": null,
+        "planned": {
+          "text": "by 1886",
+          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
+        },
+        "built": "not yet researched",
+        "nameHistory": [
+          {
+            "from": "?",
+            "until": "Dec. 1889",
+            "name": "2nd Street",
+            "entityId": "second-street",
+            "formInForce": "2nd Street",
+            "origin": "arrival on this stretch not directly documented — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": null
+          },
+          {
+            "from": "Dec. 1889",
+            "until": "?",
+            "name": "Lake Shore Avenue",
+            "entityId": "lake-shore-ave",
+            "formInForce": "Lake Shore Avenue",
+            "how": "origin",
+            "origin": "renamed per Ord. 482, Regent → Maple {{(source)}} — The shore of Echo Park Lake, which the street runs along",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891214.1.9"
           },
           {
             "from": "by 1901",
@@ -7353,6 +7382,10 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
           },
           {
+            "title": "Ordinance No. 482 (New Series), changing Second Street to Lakeshore Avenue, Regent Street to Maple Avenue, and Downey Avenue west of the river to Olympia Street — adopted Dec. 9, 1889, approved Dec. 13, published Dec. 14 and again Dec. 15, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891214.1.9"
+          },
+          {
             "title": "Allison Barlow's Subdivision of Part of Block 9, Woolen Mill Tract (Nov. 1901; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0001/TR0001-052.pdf"
           },
@@ -7374,86 +7407,17 @@ const STREET_DATA = {
           }
         ],
         "minLng": -118.2567,
-        "maxLng": -118.2562,
+        "maxLng": -118.2553,
         "from": {
           "px": [
             204,
             526
           ]
         },
-        "to": {
-          "px": [
-            928,
-            581
-          ]
-        }
+        "to": "Beaudry Avenue"
       },
       {
-        "label": "part of",
-        "name": "2nd Street",
-        "entityId": "second-street",
-        "namedAfter": "Its ordinal position in the downtown grid — how and when this stretch joined 2nd Street is not yet researched",
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1901",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0001/TR0001-052.pdf"
-        },
-        "built": "not yet researched",
-        "note": null,
-        "attested": true,
-        "knownFraction": 0.71,
-        "earliest": {
-          "year": 1901,
-          "kind": "by"
-        },
-        "categories": [
-          "number",
-          "basis-intrinsic"
-        ],
-        "ancestors": [
-          "abstract",
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: 1st Street (on the numbering system)",
-            "url": "https://lastreetnames.com/street/0001st-street/"
-          },
-          {
-            "title": "Allison Barlow's Subdivision of Part of Block 9, Woolen Mill Tract (Nov. 1901; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0001/TR0001-052.pdf"
-          },
-          {
-            "title": "Map of Allison Barlow Tract (Feb. 1903; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0006/TR0006-150a.pdf"
-          },
-          {
-            "title": "Tract No. 26922 (Dec. 6, 1963; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0713/TR0713-093-p2.pdf"
-          },
-          {
-            "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
-          }
-        ],
-        "minLng": -118.2562,
-        "maxLng": -118.255,
-        "from": {
-          "px": [
-            928,
-            581
-          ]
-        },
-        "to": {
-          "px": [
-            1049,
-            520
-          ]
-        }
-      },
-      {
-        "label": "part of",
+        "label": "beyond Beaudry",
         "name": "2nd Street",
         "entityId": "second-street",
         "namedAfter": "Its ordinal position in the downtown grid — how and when this stretch joined 2nd Street is not yet researched",
@@ -7481,14 +7445,9 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
           }
         ],
-        "minLng": -118.255,
+        "minLng": -118.2553,
         "maxLng": -118.2535,
-        "from": {
-          "px": [
-            1049,
-            520
-          ]
-        },
+        "from": "Beaudry Avenue",
         "to": {
           "px": [
             2963,
@@ -8003,7 +7962,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Guadalupe St)",
+        "label": "beyond Alameda (Guadalupe St)",
         "name": "2nd Street",
         "entityId": "second-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 2nd Street",
@@ -8021,7 +7980,7 @@ const STREET_DATA = {
             "entityId": "guadalupe",
             "formInForce": "Guadalupe Street",
             "how": "origin",
-            "origin": "labeled “Guadalupe Street” and “GUADALUPE ST” on the 1871 Johnston Tract (sheets 1, 2) and the 1875 Thomas Tract (sheets 1, 2) {{(source)}} — known from the Johnston and Thomas Tract maps of 1871–1875, in 2nd Street’s position east of Alameda. Ordinance No. 242 of July 19, 1886 changed Guadalupe Street, from Alameda Street to Geary Street, to Davies Street (documents/lah-1886-07-23), and an Oct. 1890 ordinance would then have changed Davies Street to Second Street (documents/lah-1890-10-28), but the mayor returned it unsigned — so when Davies became Second is not yet documented",
+            "origin": "labeled “Guadalupe Street” on the 1871 Johnston Tract (sheets 1, 2) {{(source)}} — known from the Johnston and Thomas Tract maps of 1871–1875, in 2nd Street’s position east of Alameda. Ordinance No. 242 of July 19, 1886 changed Guadalupe Street, from Alameda Street to Geary Street, to Davies Street (documents/lah-1886-07-23), and an Oct. 1890 ordinance would then have changed Davies Street to Second Street (documents/lah-1890-10-28), but the mayor returned it unsigned — so when Davies became Second is not yet documented",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-092.pdf"
           },
           {
@@ -8041,7 +8000,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.29,
+        "knownFraction": 0.27,
         "earliest": {
           "year": 1871,
           "kind": "by"
@@ -8065,10 +8024,6 @@ const STREET_DATA = {
           {
             "title": "Plan of the Johnston Tract at the corner of First and Alameda Sts., Los Angeles City (M.R. 2-92, Mar. 1871; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-092.pdf"
-          },
-          {
-            "title": "Map of the Thomas Tract, being a portion of the Johnson and Mott Tract (M.R. 3-60, May 19, 1875; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-060.pdf"
           },
           {
             "title": "Tract No. 35332 in the City of Los Angeles, State of California, for Redevelopment Purposes (Sept. 18, 1979; identified by map alignment, not a lot-level record)",
@@ -8080,22 +8035,17 @@ const STREET_DATA = {
           }
         ],
         "minLng": -118.2386,
-        "maxLng": -118.2378,
+        "maxLng": -118.2381,
         "from": {
           "px": [
             840,
             1577
           ]
         },
-        "to": {
-          "px": [
-            1458,
-            994
-          ]
-        }
+        "to": "Alameda Street"
       },
       {
-        "label": "part of (Guadalupe St)",
+        "label": "beyond Alameda (Davies St)",
         "name": "2nd Street",
         "entityId": "second-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 2nd Street",
@@ -8108,7 +8058,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1871",
-            "until": "?",
+            "until": "July 1886",
             "name": "Guadalupe Street",
             "entityId": "guadalupe",
             "formInForce": "Guadalupe Street",
@@ -8117,14 +8067,24 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-092.pdf"
           },
           {
-            "from": "?",
+            "from": "July 1886",
+            "until": "?",
+            "name": "Davies Street",
+            "entityId": "davies-2nd",
+            "formInForce": "Davies Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 242, Guadalupe → Davies and Cemetery → Castelar {{(source)}} — the name Ordinance No. 242 of July 1886 gave Guadalupe Street, from Alameda Street to Geary Street, east of Alameda on the line of today's 2nd Street",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18860723.1.1"
+          },
+          {
+            "from": "by 1979",
             "until": null,
             "name": "2nd Street",
             "entityId": "second-street",
             "formInForce": "2nd Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "labeled “2ND STREET” on the 1979 Tract No. 35332 {{(source)}}",
+            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0926/TR0926-086.pdf"
           }
         ],
         "note": null,
@@ -8133,7 +8093,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.02,
+        "knownFraction": 0.35,
         "earliest": {
           "year": 1871,
           "kind": "by"
@@ -8163,18 +8123,21 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-060.pdf"
           },
           {
+            "title": "Ordinance No. 242, “An ordinance changing the names of certain streets” — adopted July 19, 1886, approved July 22, published in the Los Angeles Herald July 23, 1886",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18860723.1.1"
+          },
+          {
+            "title": "Tract No. 35332 in the City of Los Angeles, State of California, for Redevelopment Purposes (Sept. 18, 1979; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0926/TR0926-086.pdf"
+          },
+          {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
           }
         ],
-        "minLng": -118.2378,
+        "minLng": -118.2381,
         "maxLng": -118.2372,
-        "from": {
-          "px": [
-            1458,
-            994
-          ]
-        },
+        "from": "Alameda Street",
         "to": {
           "px": [
             398,
@@ -8183,7 +8146,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Guadalupe St)",
+        "label": "part of (Davies St)",
         "name": "2nd Street",
         "entityId": "second-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 2nd Street",
@@ -8196,13 +8159,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1871",
-            "until": "?",
+            "until": "July 1886",
             "name": "Guadalupe Street",
             "entityId": "guadalupe",
             "formInForce": "Guadalupe Street",
             "how": "origin",
             "origin": "labeled “Guadalupe Street” and “GUADALUPE ST” on the 1871 Johnston Tract (sheets 1, 2) and the 1875 Thomas Tract (sheets 1, 2) {{(source)}} — known from the Johnston and Thomas Tract maps of 1871–1875, in 2nd Street’s position east of Alameda. Ordinance No. 242 of July 19, 1886 changed Guadalupe Street, from Alameda Street to Geary Street, to Davies Street (documents/lah-1886-07-23), and an Oct. 1890 ordinance would then have changed Davies Street to Second Street (documents/lah-1890-10-28), but the mayor returned it unsigned — so when Davies became Second is not yet documented",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-092.pdf"
+          },
+          {
+            "from": "July 1886",
+            "until": "?",
+            "name": "Davies Street",
+            "entityId": "davies-2nd",
+            "formInForce": "Davies Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 242, Guadalupe → Davies and Cemetery → Castelar {{(source)}} — the name Ordinance No. 242 of July 1886 gave Guadalupe Street, from Alameda Street to Geary Street, east of Alameda on the line of today's 2nd Street",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18860723.1.1"
           },
           {
             "from": "by 2007",
@@ -8221,7 +8194,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.13,
+        "knownFraction": 0.19,
         "earliest": {
           "year": 1871,
           "kind": "by"
@@ -8249,6 +8222,10 @@ const STREET_DATA = {
           {
             "title": "Map of the Thomas Tract, being a portion of the Johnson and Mott Tract (M.R. 3-60, May 19, 1875; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-060.pdf"
+          },
+          {
+            "title": "Ordinance No. 242, “An ordinance changing the names of certain streets” — adopted July 19, 1886, approved July 22, published in the Los Angeles Herald July 23, 1886",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18860723.1.1"
           },
           {
             "title": "Tract No. 62057 in the City of Los Angeles, State of California (Oct. 9, 2007; identified by map alignment, not a lot-level record)",
@@ -8275,7 +8252,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Guadalupe St)",
+        "label": "beyond Garey (Davies St)",
         "name": "2nd Street",
         "entityId": "second-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 2nd Street",
@@ -8288,13 +8265,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1871",
-            "until": "?",
+            "until": "July 1886",
             "name": "Guadalupe Street",
             "entityId": "guadalupe",
             "formInForce": "Guadalupe Street",
             "how": "origin",
             "origin": "labeled “Guadalupe Street” and “GUADALUPE ST” on the 1871 Johnston Tract (sheets 1, 2) and the 1875 Thomas Tract (sheets 1, 2) {{(source)}} — known from the Johnston and Thomas Tract maps of 1871–1875, in 2nd Street’s position east of Alameda. Ordinance No. 242 of July 19, 1886 changed Guadalupe Street, from Alameda Street to Geary Street, to Davies Street (documents/lah-1886-07-23), and an Oct. 1890 ordinance would then have changed Davies Street to Second Street (documents/lah-1890-10-28), but the mayor returned it unsigned — so when Davies became Second is not yet documented",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-092.pdf"
+          },
+          {
+            "from": "July 1886",
+            "until": "?",
+            "name": "Davies Street",
+            "entityId": "davies-2nd",
+            "formInForce": "Davies Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 242, Guadalupe → Davies and Cemetery → Castelar {{(source)}} — the name Ordinance No. 242 of July 1886 gave Guadalupe Street, from Alameda Street to Geary Street, east of Alameda on the line of today's 2nd Street",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18860723.1.1"
           },
           {
             "from": "?",
@@ -8313,7 +8300,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.02,
+        "knownFraction": 0.09,
         "earliest": {
           "year": 1871,
           "kind": "by"
@@ -8343,27 +8330,26 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-060.pdf"
           },
           {
+            "title": "Ordinance No. 242, “An ordinance changing the names of certain streets” — adopted July 19, 1886, approved July 22, published in the Los Angeles Herald July 23, 1886",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18860723.1.1"
+          },
+          {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
           }
         ],
         "minLng": -118.236,
-        "maxLng": -118.2351,
+        "maxLng": -118.2352,
         "from": {
           "px": [
             1318,
             1978
           ]
         },
-        "to": {
-          "px": [
-            1121,
-            397
-          ]
-        }
+        "to": "Garey Street"
       },
       {
-        "label": "part of (Topeka St)",
+        "label": "beyond Garey (Davies St)",
         "name": "2nd Street",
         "entityId": "second-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 2nd Street",
@@ -8386,13 +8372,23 @@ const STREET_DATA = {
           },
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Topeka Street",
             "entityId": "topeka-st",
             "formInForce": "Topeka Street",
             "how": "origin",
             "origin": "labeled “TOPEKA ST.” on the 1887 Bigelow Tract {{(source)}} — The Atchison, Topeka and Santa Fe Railway, whose subsidiary the California Central had reached Los Angeles five months before this tract was recorded beside its depot",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR024/MR024-081.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Davies Street",
+            "entityId": "davies-2nd",
+            "formInForce": "Davies Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — the name Ordinance No. 242 of July 1886 gave Guadalupe Street, from Alameda Street to Geary Street, east of Alameda on the line of today's 2nd Street",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "by 1925",
@@ -8411,7 +8407,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.6,
+        "knownFraction": 0.61,
         "earliest": {
           "year": 1871,
           "kind": "by"
@@ -8448,8 +8444,16 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR024/MR024-081.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Tract No. 8421, Sheet No. 1 (Apr. 19, 1925; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0116/TR0116-085.pdf"
+          },
+          {
+            "title": "Ordinance No. 242, “An ordinance changing the names of certain streets” — adopted July 19, 1886, approved July 22, published in the Los Angeles Herald July 23, 1886",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18860723.1.1"
           },
           {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
@@ -8460,14 +8464,9 @@ const STREET_DATA = {
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
           }
         ],
-        "minLng": -118.2351,
+        "minLng": -118.2352,
         "maxLng": -118.2344,
-        "from": {
-          "px": [
-            1121,
-            397
-          ]
-        },
+        "from": "Garey Street",
         "to": {
           "px": [
             866,
@@ -8476,7 +8475,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Topeka St)",
+        "label": "part of (Davies St)",
         "name": "2nd Street",
         "entityId": "second-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 2nd Street",
@@ -8489,13 +8488,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Topeka Street",
             "entityId": "topeka-st",
             "formInForce": "Topeka Street",
             "how": "origin",
             "origin": "labeled “TOPEKA ST.” on the 1887 Bigelow Tract {{(source)}} — The Atchison, Topeka and Santa Fe Railway, whose subsidiary the California Central had reached Los Angeles five months before this tract was recorded beside its depot",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR024/MR024-081.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Davies Street",
+            "entityId": "davies-2nd",
+            "formInForce": "Davies Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — the name Ordinance No. 242 of July 1886 gave Guadalupe Street, from Alameda Street to Geary Street, east of Alameda on the line of today's 2nd Street",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "by 1925",
@@ -8514,7 +8523,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.57,
+        "knownFraction": 0.59,
         "earliest": {
           "year": 1887,
           "kind": "by"
@@ -8543,8 +8552,16 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR024/MR024-081.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Tract No. 8421, Sheet No. 1 (Apr. 19, 1925; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0116/TR0116-085.pdf"
+          },
+          {
+            "title": "Ordinance No. 242, “An ordinance changing the names of certain streets” — adopted July 19, 1886, approved July 22, published in the Los Angeles Herald July 23, 1886",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18860723.1.1"
           },
           {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
@@ -9620,7 +9637,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1882",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Morgan Lane",
             "entityId": "morgan-lane",
             "formInForce": "Morgan Lane",
@@ -9629,14 +9646,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-005.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
             "until": null,
             "name": "3rd Street",
             "entityId": "third-street",
             "formInForce": "3rd Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": null,
@@ -9645,7 +9662,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0,
+        "knownFraction": 0.82,
         "earliest": {
           "year": 1882,
           "kind": "by"
@@ -9674,6 +9691,10 @@ const STREET_DATA = {
           {
             "title": "Map of the Orchard Tract in the City of Los Angeles (M.R. 5-5, Aug. 2, 1882; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-005.pdf"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
@@ -10109,7 +10130,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Atchison St)",
+        "label": "part of (Georgia St)",
         "name": "3rd Street",
         "entityId": "third-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 3rd Street",
@@ -10132,13 +10153,23 @@ const STREET_DATA = {
           },
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Atchison Street",
             "entityId": "atchison-st",
             "formInForce": "Atchison Street",
             "how": "origin",
             "origin": "labeled “ATCHISON ST.” on the 1887 Bigelow Tract {{(source)}} — The Atchison, Topeka and Santa Fe Railway, whose subsidiary the California Central had reached Los Angeles five months before this tract was recorded beside its depot",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR024/MR024-081.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Georgia Street",
+            "entityId": "georgia-east",
+            "formInForce": "Georgia Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — Likely the state",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -10157,7 +10188,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.02,
+        "knownFraction": 0.03,
         "earliest": {
           "year": 1871,
           "kind": "by"
@@ -10198,6 +10229,10 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR024/MR024-081.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
           },
@@ -10230,7 +10265,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Atchison St)",
+        "label": "part of (Georgia St)",
         "name": "3rd Street",
         "entityId": "third-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 3rd Street",
@@ -10243,13 +10278,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Atchison Street",
             "entityId": "atchison-st",
             "formInForce": "Atchison Street",
             "how": "origin",
             "origin": "labeled “ATCHISON ST.” on the 1887 Bigelow Tract {{(source)}} — The Atchison, Topeka and Santa Fe Railway, whose subsidiary the California Central had reached Los Angeles five months before this tract was recorded beside its depot",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR024/MR024-081.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Georgia Street",
+            "entityId": "georgia-east",
+            "formInForce": "Georgia Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — Likely the state",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -10268,7 +10313,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0,
+        "knownFraction": 0.01,
         "earliest": {
           "year": 1887,
           "kind": "by"
@@ -10284,7 +10329,11 @@ const STREET_DATA = {
           "basis"
         ],
         "formerCategories": [
-          "company"
+          "company",
+          "state"
+        ],
+        "formerAncestors": [
+          "place"
         ],
         "disputed": false,
         "sources": [
@@ -10295,6 +10344,14 @@ const STREET_DATA = {
           {
             "title": "Subdivision of the Bigelow Tract Adjoining the California Central Depot Grounds, Los Angeles, California (M.R. 24-81, Oct. 14, 1887; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR024/MR024-081.pdf"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Plan of the Johnston Tract at the corner of First and Alameda Sts., Los Angeles City (M.R. 2-92, Mar. 1871)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-092.pdf"
           },
           {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
@@ -10329,7 +10386,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Atchison St)",
+        "label": "part of (Georgia St)",
         "name": "3rd Street",
         "entityId": "third-street",
         "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 3rd Street",
@@ -10342,13 +10399,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Atchison Street",
             "entityId": "atchison-st",
             "formInForce": "Atchison Street",
             "how": "origin",
             "origin": "labeled “ATCHISON ST.” on the 1887 Bigelow Tract {{(source)}} — The Atchison, Topeka and Santa Fe Railway, whose subsidiary the California Central had reached Los Angeles five months before this tract was recorded beside its depot",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR024/MR024-081.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Georgia Street",
+            "entityId": "georgia-east",
+            "formInForce": "Georgia Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — Likely the state",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "by 1925",
@@ -10367,7 +10434,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.57,
+        "knownFraction": 0.59,
         "earliest": {
           "year": 1887,
           "kind": "by"
@@ -10383,7 +10450,11 @@ const STREET_DATA = {
           "basis"
         ],
         "formerCategories": [
-          "company"
+          "company",
+          "state"
+        ],
+        "formerAncestors": [
+          "place"
         ],
         "disputed": false,
         "sources": [
@@ -10396,8 +10467,16 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR024/MR024-081.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Tract No. 8421, Sheet No. 1 (Apr. 19, 1925; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0116/TR0116-085.pdf"
+          },
+          {
+            "title": "Plan of the Johnston Tract at the corner of First and Alameda Sts., Los Angeles City (M.R. 2-92, Mar. 1871)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-092.pdf"
           },
           {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
@@ -11619,7 +11698,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Huber Street",
             "entityId": "huber-st",
             "formInForce": "Huber Street",
@@ -11628,14 +11707,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR012/MR012-042.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
             "until": null,
             "name": "4th Street",
             "entityId": "fourth-street",
             "formInForce": "4th Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": null,
@@ -11644,7 +11723,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.01,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -11682,91 +11761,8 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR030/MR030-009.pdf"
           },
           {
-            "title": "Plan de la Ciudad de Los Angeles (M.R. 53-68, Aug. 29, 1849)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-068.pdf"
-          }
-        ],
-        "minLng": -118.2381,
-        "maxLng": -118.2361,
-        "from": "Alameda Street",
-        "to": {
-          "px": [
-            995,
-            1072
-          ]
-        }
-      },
-      {
-        "label": "part of (Huber St)",
-        "name": "4th Street",
-        "entityId": "fourth-street",
-        "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 4th Street",
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1886",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR012/MR012-042.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1886",
-            "until": "?",
-            "name": "Huber Street",
-            "entityId": "huber-st",
-            "formInForce": "Huber Street",
-            "how": "origin",
-            "origin": "labeled “Huber St.” and “HUBER ST.” on the 1886 Howard's Bliss Tract Subdivision and the 1887 Mills and Wicks Extension map, sheet 1 {{(source)}} — Most likely Caroline Howard (née Huber), wife of the tract developer Dr. Frederick Preston Howard: Kines names Huber Street and Carolina Street (now Hewitt Street) together on Howard’s 1886 tract and adds that his wife was born Caroline Huber",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR012/MR012-042.pdf"
-          },
-          {
-            "from": "by 1966",
-            "until": null,
-            "name": "4th Street",
-            "entityId": "fourth-street",
-            "formInForce": "4th Street",
-            "how": "renaming",
-            "origin": "labeled “FOURTH STREET” on the 1966 Tract No. 29338 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0751/TR0751-038.pdf"
-          }
-        ],
-        "note": null,
-        "attested": true,
-        "absentAsOf": {
-          "text": "1849 (Hutton / Ord Survey)",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
-        },
-        "knownFraction": 0.35,
-        "earliest": {
-          "year": 1886,
-          "kind": "by"
-        },
-        "absentYear": 1849,
-        "categories": [
-          "number",
-          "renamed",
-          "basis-intrinsic"
-        ],
-        "ancestors": [
-          "abstract",
-          "basis"
-        ],
-        "formerCategories": [
-          "person",
-          "family"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: 1st Street (on the numbering system)",
-            "url": "https://lastreetnames.com/street/0001st-street/"
-          },
-          {
-            "title": "F. P. Howard & Co.'s Subdivision of the Bliss Tract (M.R. 12-42, Dec. 6, 1886; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR012/MR012-042.pdf"
-          },
-          {
-            "title": "Recorded map: Mills and Wicks' Extension of Second St. and adjoining subdivision, City of Los Angeles, M.R. 13-87 — lots 1–144 and 160–236 subdivided at the request of M. L. Wicks and Howard W. Mills, April–May 1886, under the direction of Geo. C. Knox; further lots added Jan. 1887 (sheet 1 of 2) (identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR013/MR013-087.pdf"
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "title": "Tract No. 29338 (Jan. 4, 1966; identified by map alignment, not a lot-level record)",
@@ -11777,14 +11773,9 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-068.pdf"
           }
         ],
-        "minLng": -118.2361,
+        "minLng": -118.2381,
         "maxLng": -118.2351,
-        "from": {
-          "px": [
-            995,
-            1072
-          ]
-        },
+        "from": "Alameda Street",
         "to": {
           "px": [
             853,
@@ -16377,7 +16368,7 @@ const STREET_DATA = {
     "orientation": "EW",
     "segments": [
       {
-        "label": "part of (Lincoln Place)",
+        "label": "part of (8th St)",
         "name": "8th Place",
         "entityId": "8th-place",
         "namedAfter": null,
@@ -16390,13 +16381,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1885",
-            "until": "?",
+            "until": "Sept. 1893",
             "name": "Lincoln Place",
             "entityId": "lincoln-place",
             "formInForce": "Lincoln Place",
             "how": "origin",
             "origin": "labeled “Lincoln Place” on the 1885 Kennedy Tract {{(source)}} — lettered on the Kennedy Tract of Jan. 1885 (documents/mr006-193), on what are now 8th Street and 8th Place. Nothing found says whether the president, a family or something else was meant",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-193.pdf"
+          },
+          {
+            "from": "Sept. 1893",
+            "until": "?",
+            "name": "8th Street",
+            "entityId": "eighth-street",
+            "formInForce": "8th Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 1834, Balboa → Norwood and five others {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18930917.1.11"
           },
           {
             "from": "?",
@@ -16415,7 +16416,7 @@ const STREET_DATA = {
           "text": "1884 (Truman Tract)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-405.pdf"
         },
-        "knownFraction": 0.19,
+        "knownFraction": 0.24,
         "earliest": {
           "year": 1885,
           "kind": "by"
@@ -16430,6 +16431,12 @@ const STREET_DATA = {
         "ancestors": [
           "basis"
         ],
+        "formerCategories": [
+          "number"
+        ],
+        "formerAncestors": [
+          "abstract"
+        ],
         "disputed": false,
         "sources": [
           {
@@ -16437,8 +16444,20 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-193.pdf"
           },
           {
+            "title": "Ordinance No. 1834 (New Series), “An ordinance changing the names of certain streets” — adopted Sept. 11, 1893, approved Sept. 14, published Sept. 17, 1893",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18930917.1.11"
+          },
+          {
             "title": "Map of the Garland Tract, Being a Subdivision of a Portion of Lot 7, Block 37, Hancock's Survey, in the City of Los Angeles, California (M.R. 60-88, Apr. 1897; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR060/MR060-088.pdf"
+          },
+          {
+            "title": "Plan de la Ciudad de Los Angeles (M.R. 53-68, Aug. 29, 1849)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-068.pdf"
+          },
+          {
+            "title": "L.A. Street Names: 1st Street (on the numbering system)",
+            "url": "https://lastreetnames.com/street/0001st-street/"
           }
         ],
         "maxLng": -118.2667,
@@ -16670,13 +16689,25 @@ const STREET_DATA = {
         "label": "part of",
         "name": "8th Street",
         "entityId": "eighth-street",
-        "namedAfter": "Its ordinal position in the downtown grid — how and when this stretch joined 8th Street is not yet researched",
+        "namedAfter": "Its ordinal position in the downtown grid, extended onto this stretch",
         "namedAfterLink": null,
         "planned": {
           "text": "by 1907",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0012/TR0012-088A.pdf"
         },
         "built": "not yet researched",
+        "nameHistory": [
+          {
+            "from": "by 1907",
+            "until": null,
+            "name": "8th Street",
+            "entityId": "eighth-street",
+            "formInForce": "8th Street",
+            "how": "extension",
+            "origin": "labeled “EIGHTH ST.” on the 1907 Cathedral Property {{(source)}}",
+            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0012/TR0012-088A.pdf"
+          }
+        ],
         "note": null,
         "attested": true,
         "knownFraction": 0.68,
@@ -16736,7 +16767,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1885",
-            "until": "?",
+            "until": "Sept. 1893",
             "name": "Lincoln Place",
             "entityId": "lincoln-place",
             "formInForce": "Lincoln Place",
@@ -16744,19 +16775,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-193.pdf"
           },
           {
-            "from": "?",
+            "from": "Sept. 1893",
             "until": null,
             "name": "8th Street",
             "entityId": "eighth-street",
             "formInForce": "8th Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 1834, Balboa → Norwood and five others {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18930917.1.11"
           }
         ],
         "note": null,
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1885,
           "kind": "by"
@@ -16781,82 +16812,8 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-193.pdf"
           },
           {
-            "title": "Plan de la Ciudad de Los Angeles (M.R. 53-68, Aug. 29, 1849)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-068.pdf"
-          }
-        ],
-        "minLng": -118.2694,
-        "maxLng": -118.2683,
-        "from": {
-          "px": [
-            187,
-            473
-          ]
-        },
-        "to": {
-          "px": [
-            33,
-            1131
-          ]
-        }
-      },
-      {
-        "label": "part of (Lincoln Place)",
-        "name": "8th Street",
-        "entityId": "eighth-street",
-        "namedAfter": "Its ordinal position in the downtown grid, once this stretch was folded into 8th Street",
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1885",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-193.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1885",
-            "until": "?",
-            "name": "Lincoln Place",
-            "entityId": "lincoln-place",
-            "formInForce": "Lincoln Place",
-            "origin": "labeled “Lincoln Place” on the 1885 Kennedy Tract {{(source)}} — lettered on the Kennedy Tract of Jan. 1885 (documents/mr006-193), on what are now 8th Street and 8th Place. Nothing found says whether the president, a family or something else was meant",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-193.pdf"
-          },
-          {
-            "from": "by 1897",
-            "until": null,
-            "name": "8th Street",
-            "entityId": "eighth-street",
-            "formInForce": "8th Street",
-            "how": "renaming",
-            "origin": "labeled “EIGHTH STREET” on the 1897 Garland Tract {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR060/MR060-088.pdf"
-          }
-        ],
-        "note": null,
-        "attested": true,
-        "knownFraction": 0.73,
-        "earliest": {
-          "year": 1885,
-          "kind": "by"
-        },
-        "categories": [
-          "number",
-          "renamed",
-          "basis-intrinsic"
-        ],
-        "ancestors": [
-          "abstract",
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: 1st Street (on the numbering system)",
-            "url": "https://lastreetnames.com/street/0001st-street/"
-          },
-          {
-            "title": "Map of the Kennedy Tract, Los Angeles, Cal. (surveyed May 1884 by E. T. Wright) (M.R. 6-193; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-193.pdf"
+            "title": "Ordinance No. 1834 (New Series), “An ordinance changing the names of certain streets” — adopted Sept. 11, 1893, approved Sept. 14, published Sept. 17, 1893",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18930917.1.11"
           },
           {
             "title": "Map of the Garland Tract, Being a Subdivision of a Portion of Lot 7, Block 37, Hancock's Survey, in the City of Los Angeles, California (M.R. 60-88, Apr. 1897; identified by map alignment, not a lot-level record)",
@@ -16867,12 +16824,12 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-068.pdf"
           }
         ],
-        "minLng": -118.2683,
+        "minLng": -118.2694,
         "maxLng": -118.2672,
         "from": {
           "px": [
-            33,
-            1131
+            187,
+            473
           ]
         },
         "to": {
@@ -20029,7 +19986,7 @@ const STREET_DATA = {
     "orientation": "NS",
     "segments": [
       {
-        "label": "part of (Rio Ave)",
+        "label": "part of (Rio St)",
         "name": "Anderson Street",
         "entityId": "anderson",
         "namedAfter": null,
@@ -20042,13 +19999,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Rio Avenue",
             "entityId": "rio-avenue",
             "formInForce": "Rio Avenue",
             "how": "origin",
             "origin": "labeled “Rio Avenue” on the 1887 Clement Tract {{(source)}} — The river — the Los Angeles River, which this street ran beside",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR017/MR017-041.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Rio Street",
+            "entityId": "rio-st",
+            "formInForce": "Rio Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — The river — the Los Angeles River, which this street ran beside",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -20063,7 +20030,7 @@ const STREET_DATA = {
         ],
         "note": "Lettered on the Clement Tract of May 1887 (documents/mr017-041), on Tract No. 207 of 1908 (documents/tr0013-168-p1) and on Tract No. 5301 of 1926 (documents/tr0122-053-p3), and still Anderson Street today. It grew by absorbing its neighbours: an Anderson Avenue was folded into it in Oct. 1888, and South Rio Street became South Anderson Street in the mid-1920s when the Union Pacific extended it to East 7th. Nothing found says who Anderson was.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.01,
         "earliest": {
           "year": 1887,
           "kind": "by"
@@ -20093,6 +20060,10 @@ const STREET_DATA = {
           {
             "title": "Map of the Clement Tract, Situated on First Street in the City and County of Los Angeles, California (M.R. 17-41, May 23, 1887; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR017/MR017-041.pdf"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "minLat": 34.0472,
@@ -20101,92 +20072,6 @@ const STREET_DATA = {
           "px": [
             952,
             743
-          ]
-        }
-      },
-      {
-        "label": "part of (Rio Ave)",
-        "name": "Anderson Street",
-        "entityId": "anderson",
-        "namedAfter": null,
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1887",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR017/MR017-041.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1887",
-            "until": "?",
-            "name": "Rio Avenue",
-            "entityId": "rio-avenue",
-            "formInForce": "Rio Avenue",
-            "how": "origin",
-            "origin": "labeled “Rio Avenue” on the 1887 Clement Tract {{(source)}} — The river — the Los Angeles River, which this street ran beside",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR017/MR017-041.pdf"
-          },
-          {
-            "from": "by 1926",
-            "until": null,
-            "name": "Anderson Street",
-            "entityId": "anderson",
-            "formInForce": "Anderson Street",
-            "how": "renaming",
-            "origin": "labeled “ANDERSON STREET” on the 1926 Tract No. 5301 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0122/TR0122-053.pdf"
-          }
-        ],
-        "note": "Lettered on the Clement Tract of May 1887 (documents/mr017-041), on Tract No. 207 of 1908 (documents/tr0013-168-p1) and on Tract No. 5301 of 1926 (documents/tr0122-053-p3), and still Anderson Street today. It grew by absorbing its neighbours: an Anderson Avenue was folded into it in Oct. 1888, and South Rio Street became South Anderson Street in the mid-1920s when the Union Pacific extended it to East 7th. Nothing found says who Anderson was.",
-        "attested": true,
-        "knownFraction": 0.57,
-        "earliest": {
-          "year": 1887,
-          "kind": "by"
-        },
-        "categories": [
-          "renamed",
-          "basis-none",
-          "searched-extensive"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "formerCategories": [
-          "nature",
-          "water"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee's street-name list: “Anderson St. and Anderson Ave. changed to Anderson St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          },
-          {
-            "title": "L.A. City Planning, 500–600 South Anderson Street Industrial District (Adelante district DPR forms) — “the renaming of South Rio Street as South Anderson Street as it was extended to East 7th Street”, among works “completed by the Union Pacific” by the mid-1920s",
-            "url": "https://planning.lacity.gov/odocument/f94c695f-d13c-4889-825e-ea340112c233/Adelante_District_DPR_Forms_0.pdf"
-          },
-          {
-            "title": "Map of the Clement Tract, Situated on First Street in the City and County of Los Angeles, California (M.R. 17-41, May 23, 1887; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR017/MR017-041.pdf"
-          },
-          {
-            "title": "Tract No. 5301, Sheet No. 3 (Feb. 20, 1926; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0122/TR0122-053.pdf"
-          }
-        ],
-        "minLat": 34.0465,
-        "maxLat": 34.0472,
-        "from": {
-          "px": [
-            952,
-            743
-          ]
-        },
-        "to": {
-          "px": [
-            584,
-            733
           ]
         }
       },
@@ -20204,7 +20089,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Rio Avenue",
             "entityId": "rio-avenue",
             "formInForce": "Rio Avenue",
@@ -20213,14 +20098,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR017/MR017-041.pdf"
           },
           {
-            "from": "by 1908",
+            "from": "Apr. 1889",
             "until": "?",
             "name": "Rio Street",
             "entityId": "rio-st",
             "formInForce": "Rio Street",
             "how": "origin",
-            "origin": "labeled “Rio St” on the 1908 Tract No. 207 {{(source)}} — The river — the Los Angeles River, which this street ran beside",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0013/TR0013-168.pdf"
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — The river — the Los Angeles River, which this street ran beside",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "by 1926",
@@ -20235,7 +20120,7 @@ const STREET_DATA = {
         ],
         "note": "Lettered on the Clement Tract of May 1887 (documents/mr017-041), on Tract No. 207 of 1908 (documents/tr0013-168-p1) and on Tract No. 5301 of 1926 (documents/tr0122-053-p3), and still Anderson Street today. It grew by absorbing its neighbours: an Anderson Avenue was folded into it in Oct. 1888, and South Rio Street became South Anderson Street in the mid-1920s when the Union Pacific extended it to East 7th. Nothing found says who Anderson was.",
         "attested": true,
-        "knownFraction": 0.57,
+        "knownFraction": 0.69,
         "earliest": {
           "year": 1887,
           "kind": "by"
@@ -20267,24 +20152,24 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR017/MR017-041.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Tract No. 207 (Mar. 2, 1908; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0013/TR0013-168.pdf"
           },
           {
             "title": "Tract No. 5301, Sheet No. 3 (Feb. 20, 1926; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0122/TR0122-053.pdf"
-          },
-          {
-            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "minLat": 34.0457,
-        "maxLat": 34.0465,
+        "maxLat": 34.0472,
         "from": {
           "px": [
-            584,
-            733
+            952,
+            743
           ]
         },
         "to": {
@@ -21736,7 +21621,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Canal Street",
             "entityId": "canal-street-beaudry",
             "formInForce": "Canal Street",
@@ -21745,19 +21630,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR016/MR016-059.pdf"
           },
           {
-            "from": "by 1901",
+            "from": "Apr. 1889",
             "until": null,
             "name": "Beaudry Avenue",
             "entityId": "beaudry-avenue",
             "formInForce": "Beaudry Avenue",
             "how": "renaming",
-            "origin": "labeled “BEAUDRY AVE.” on the 1901 Allison Barlow's Subdivision, the 1903 Allison Barlow Tract and the 1917 Tract No. 3085 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0001/TR0001-052.pdf"
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "Named for the Montreal-born promoter who moved to Los Angeles in 1852, ran a store at Los Angeles and Aliso Streets until 1867, then went into real estate and made the western hills habitable. He was elected to the City Council in 1871 and to the mayoralty in 1874, presided over the creation of City Park (now Pershing Square), and built a streetcar line along Temple, where he lived. A lifelong bachelor, he died in Los Angeles and is buried in Montreal.",
         "attested": true,
-        "knownFraction": 0.71,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -21786,6 +21671,10 @@ const STREET_DATA = {
           {
             "title": "Map of the Chadwick Subdivision of Blocks 1 and 12, Woolen Mill Tract, Los Angeles City, Cal. (M.R. 16-59, Dec. 1886; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR016/MR016-059.pdf"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "title": "Allison Barlow's Subdivision of Part of Block 9, Woolen Mill Tract (Nov. 1901; identified by map alignment, not a lot-level record)",
@@ -21812,109 +21701,12 @@ const STREET_DATA = {
             "url": "https://lamag.com/lahistory/citydig-1869-map-antique-blueprint-bunker-hill/"
           }
         ],
-        "minLat": 34.0564,
+        "minLat": 34.0556,
         "maxLat": 34.0569,
         "from": {
           "px": [
             964,
             1011
-          ]
-        },
-        "to": {
-          "px": [
-            915,
-            1449
-          ]
-        }
-      },
-      {
-        "label": "part of (Canal St)",
-        "name": "Beaudry Avenue",
-        "entityId": "beaudry-avenue",
-        "namedAfter": "{{Prudent Beaudry}} (c. 1819–1893), mayor of Los Angeles 1874–76 and the promoter who bought up and subdivided the hills west of downtown, once this stretch was folded into Beaudry Avenue",
-        "namedAfterLink": "https://en.wikipedia.org/wiki/Prudent_Beaudry",
-        "planned": {
-          "text": "by 1886",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR016/MR016-059.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1886",
-            "until": "?",
-            "name": "Canal Street",
-            "entityId": "canal-street-beaudry",
-            "formInForce": "Canal Street",
-            "how": "origin",
-            "origin": "labeled “Canal Street” on the 1886 Chadwick Subdivision {{(source)}} — The Canal and Reservoir Company, Prudent Beaudry's own water utility, whose ditches had crossed this hillside since 1868",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR016/MR016-059.pdf"
-          },
-          {
-            "from": "by 1917",
-            "until": null,
-            "name": "Beaudry Avenue",
-            "entityId": "beaudry-avenue",
-            "formInForce": "Beaudry Avenue",
-            "how": "renaming",
-            "origin": "labeled “BEAUDRY AVE.” on the 1917 Tract No. 3085 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0035/TR0035-092.pdf"
-          }
-        ],
-        "note": "Named for the Montreal-born promoter who moved to Los Angeles in 1852, ran a store at Los Angeles and Aliso Streets until 1867, then went into real estate and made the western hills habitable. He was elected to the City Council in 1871 and to the mayoralty in 1874, presided over the creation of City Park (now Pershing Square), and built a streetcar line along Temple, where he lived. A lifelong bachelor, he died in Los Angeles and is buried in Montreal.",
-        "attested": true,
-        "knownFraction": 0.62,
-        "earliest": {
-          "year": 1886,
-          "kind": "by"
-        },
-        "categories": [
-          "person",
-          "politician",
-          "mayor",
-          "landowner",
-          "foreign",
-          "renamed",
-          "basis-attested"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "formerCategories": [
-          "company"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Beaudry Avenue — “(Beaudry Avenue itself was born Beaudry Street, at the corner of 6th, on 1868's bluntly-titled Beaudry tract.)” and “Beaudry's specialty was buying up the seemingly uninhabitable hills on what were then the outskirts of town and subdividing them – most notably Bunker Hill, which he likely named.”",
-            "url": "https://lastreetnames.com/street/beaudry-avenue/"
-          },
-          {
-            "title": "Map of the Chadwick Subdivision of Blocks 1 and 12, Woolen Mill Tract, Los Angeles City, Cal. (M.R. 16-59, Dec. 1886; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR016/MR016-059.pdf"
-          },
-          {
-            "title": "Tract No. 3085 (Oct. 1917; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0035/TR0035-092.pdf"
-          },
-          {
-            "title": "Subdivision Map of 35 Acre Lot 1, Block 38, Hancock's Survey, and Part of Woolen Mill Tract (M.R. 6-115, Nov. 24, 1884)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Beaudry Ave., from Third St. north, changed to Canal St.” and “Branch of Beaudry Ave., passing west of Sisters’ Hospital, changed to West Canal St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          },
-          {
-            "title": "Los Angeles Magazine, CityDig — “Monsieur Beaudry managed to wrangle two other L.A. big shots to form the Canal and Reservoir Company, of which Prudent was, prudently, president.”",
-            "url": "https://lamag.com/lahistory/citydig-1869-map-antique-blueprint-bunker-hill/"
-          }
-        ],
-        "minLat": 34.0556,
-        "maxLat": 34.0564,
-        "from": {
-          "px": [
-            915,
-            1449
           ]
         },
         "to": {
@@ -22767,7 +22559,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of",
+        "label": "beyond Burlington",
         "name": "Beverly Boulevard",
         "entityId": "beverly-boulevard",
         "namedAfter": null,
@@ -22792,22 +22584,17 @@ const STREET_DATA = {
           }
         ],
         "minLng": -118.2683,
-        "maxLng": -118.2669,
+        "maxLng": -118.267,
         "from": {
           "px": [
             1613,
             1090
           ]
         },
-        "to": {
-          "px": [
-            53,
-            89
-          ]
-        }
+        "to": "Burlington Avenue"
       },
       {
-        "label": "beyond Belmont (Diamond St)",
+        "label": "Burlington to Belmont (2nd St)",
         "name": "Beverly Boulevard",
         "entityId": "beverly-boulevard",
         "namedAfter": null,
@@ -22820,13 +22607,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1885",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Diamond Street",
             "entityId": "diamond-street",
             "formInForce": "Diamond Street",
             "how": "extension",
             "origin": "labeled “Diamond St” and “DIAMOND ST” on the 1885 Colina Park and the 1886 J. W. Ellis' Subdivision {{(source)}} — no namesake documented",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-036.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "2nd Street",
+            "entityId": "second-street",
+            "formInForce": "2nd Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -22841,7 +22638,7 @@ const STREET_DATA = {
         ],
         "note": null,
         "attested": true,
-        "knownFraction": 0.01,
+        "knownFraction": 0.02,
         "earliest": {
           "year": 1885,
           "kind": "by"
@@ -22854,6 +22651,12 @@ const STREET_DATA = {
         ],
         "ancestors": [
           "basis"
+        ],
+        "formerCategories": [
+          "number"
+        ],
+        "formerAncestors": [
+          "abstract"
         ],
         "disputed": false,
         "sources": [
@@ -22870,26 +22673,33 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-088.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Subdivision Map of Lot 8, Block 35, Hancock Survey (M.R. 5-69, Jan. 25, 1883)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
           },
           {
+            "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
+          },
+          {
             "title": "Electric Railway Historical Association of Southern California, quoting the Second Street Cable Railroad franchise — “Commencing at the intersection of Second Street with the westerly line of Spring Street, and running thence westerly along said Second Street… to Lake Shore Avenue; thence westerly along said Lake Shore Avenue… to Diamond Street; thence westerly along said Diamond Street… to the west boundary of said city”, with the note that “Diamond Street and what is now (1921) known as West First Street are the same street.”",
             "url": "https://www.facebook.com/groups/echoparkhistory/posts/1741372899282840/"
+          },
+          {
+            "title": "L.A. Street Names: 1st Street (on the numbering system)",
+            "url": "https://lastreetnames.com/street/0001st-street/"
           }
         ],
-        "minLng": -118.2669,
+        "minLng": -118.267,
         "maxLng": -118.2631,
-        "from": {
-          "px": [
-            53,
-            89
-          ]
-        },
+        "from": "Burlington Avenue",
         "to": "Belmont Avenue"
       },
       {
-        "label": "beyond Belmont (Diamond St)",
+        "label": "Belmont to 1st (2nd St)",
         "name": "Beverly Boulevard",
         "entityId": "beverly-boulevard",
         "namedAfter": null,
@@ -22902,12 +22712,22 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1884",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Diamond Street",
             "entityId": "diamond-street",
             "formInForce": "Diamond Street",
             "origin": "labeled “Diamond Street”, “Diamond St” and “DIAMOND ST” on the 1884 Glassell's Subdivision map, the 1885 Colina Park, the 1886 Los Angeles Improvement Co.'s Subdivision and the 1886 J. W. Ellis' Subdivision {{(source)}} — no namesake documented",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-138.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "2nd Street",
+            "entityId": "second-street",
+            "formInForce": "2nd Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -22922,7 +22742,7 @@ const STREET_DATA = {
         ],
         "note": null,
         "attested": true,
-        "knownFraction": 0.01,
+        "knownFraction": 0.03,
         "earliest": {
           "year": 1884,
           "kind": "by"
@@ -22935,6 +22755,12 @@ const STREET_DATA = {
         ],
         "ancestors": [
           "basis"
+        ],
+        "formerCategories": [
+          "number"
+        ],
+        "formerAncestors": [
+          "abstract"
         ],
         "disputed": false,
         "sources": [
@@ -22959,12 +22785,24 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-088.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Subdivision Map of Lot 8, Block 35, Hancock Survey (M.R. 5-69, Jan. 25, 1883)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
           },
           {
+            "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
+          },
+          {
             "title": "Electric Railway Historical Association of Southern California, quoting the Second Street Cable Railroad franchise — “Commencing at the intersection of Second Street with the westerly line of Spring Street, and running thence westerly along said Second Street… to Lake Shore Avenue; thence westerly along said Lake Shore Avenue… to Diamond Street; thence westerly along said Diamond Street… to the west boundary of said city”, with the note that “Diamond Street and what is now (1921) known as West First Street are the same street.”",
             "url": "https://www.facebook.com/groups/echoparkhistory/posts/1741372899282840/"
+          },
+          {
+            "title": "L.A. Street Names: 1st Street (on the numbering system)",
+            "url": "https://lastreetnames.com/street/0001st-street/"
           }
         ],
         "minLng": -118.2631,
@@ -23283,14 +23121,14 @@ const STREET_DATA = {
             "url": "https://stevemorse.org/census/changes/LosAngelesChanges2.htm"
           }
         ],
-        "minLat": 34.0581,
+        "minLat": 34.0582,
         "maxLat": 34.0606,
         "from": "1st Street",
         "to": "2nd Street",
         "gapAfter": true
       },
       {
-        "label": "beyond 3rd (Lafayette Ave)",
+        "label": "Miramar to 6th (Lafayette Ave)",
         "name": "Bixel Street",
         "entityId": "bixel",
         "namedAfter": null,
@@ -23308,12 +23146,12 @@ const STREET_DATA = {
             "entityId": "lafayette-bixel",
             "formInForce": "Lafayette Street",
             "how": "origin",
-            "origin": "labeled “LAFAYETTE ST.” on the 1875 P. Beaudry Subdivision B {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
+            "origin": "labeled “LAFAYETTE ST.” on the 1875 P. Beaudry Subdivision B (sheets 1, 2) {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
           },
           {
             "from": "by 1883",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Lafayette Avenue",
             "entityId": "lafayette-bixel",
             "formInForce": "Lafayette Avenue",
@@ -23321,19 +23159,19 @@ const STREET_DATA = {
             "originLink": null
           },
           {
-            "from": "by 1894",
+            "from": "Apr. 1889",
             "until": null,
             "name": "Bixel Street",
             "entityId": "bixel",
             "formInForce": "Bixel Street",
-            "how": "renaming",
-            "origin": "labeled “BIXEL ST” and “Bixel Street” on the 1894 Washington Tract map and the 1901 Nicklin Tract {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR066/MR066-035.pdf"
+            "how": "origin",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "The name reached this ground in stages. Kines dates its arrival on the Lafayette Avenue corridor to 1889; in December 1897 the city engineer proposed carrying it north over Jewel Street, from Sapphire Street to that street’s north end. Nothing found here says who Bixel was.",
         "attested": true,
-        "knownFraction": 0.8,
+        "knownFraction": 0.86,
         "earliest": {
           "year": 1875,
           "kind": "by"
@@ -23365,6 +23203,14 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Map of the Subdivision of the Lands of St. Paul's School, Situated in Lot 1, Block 37, Hancock Survey, Lying to the North of Orange Street, Los Angeles, California (M.R. 52-85, Jan. 1893; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR052/MR052-085.pdf"
+          },
+          {
             "title": "Recorded map: Compromise Subdivision of a portion of the O.T. Johnson tract, known as the Washington Tract, M.R. 66-35 (surveyed Mar. 1894 by E.D. Severance) (identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR066/MR066-035.pdf"
           },
@@ -23373,284 +23219,6 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0001/TR0001-057a.pdf"
           },
           {
-            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
-          },
-          {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “La Fayett Ave. in W part of city, changed to Contra Costa St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          }
-        ],
-        "minLat": 34.0575,
-        "maxLat": 34.0581,
-        "from": {
-          "px": [
-            107,
-            1531
-          ]
-        },
-        "to": "3rd Street"
-      },
-      {
-        "label": "beyond 3rd (Lafayette Ave)",
-        "name": "Bixel Street",
-        "entityId": "bixel",
-        "namedAfter": null,
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1875",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1875",
-            "until": "?",
-            "name": "Lafayette Street",
-            "entityId": "lafayette-bixel",
-            "formInForce": "Lafayette Street",
-            "how": "origin",
-            "origin": "labeled “LAFAYETTE ST.” on the 1875 P. Beaudry Subdivision B {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-          },
-          {
-            "from": "by 1883",
-            "until": "?",
-            "name": "Lafayette Avenue",
-            "entityId": "lafayette-bixel",
-            "formInForce": "Lafayette Avenue",
-            "origin": "arrival on this stretch not directly documented — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
-            "originLink": null
-          },
-          {
-            "from": "?",
-            "until": null,
-            "name": "Bixel Street",
-            "entityId": "bixel",
-            "formInForce": "Bixel Street",
-            "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
-          }
-        ],
-        "note": "The name reached this ground in stages. Kines dates its arrival on the Lafayette Avenue corridor to 1889; in December 1897 the city engineer proposed carrying it north over Jewel Street, from Sapphire Street to that street’s north end. Nothing found here says who Bixel was.",
-        "attested": true,
-        "knownFraction": 0.05,
-        "earliest": {
-          "year": 1875,
-          "kind": "by"
-        },
-        "categories": [
-          "renamed",
-          "basis-none",
-          "searched-partial"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "Los Angeles Herald, Dec. 7, 1897 — the city engineer’s omnibus report: “Jewel street, Sapphire street to north termination, changed to Bixel street”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18971207.1.11"
-          },
-          {
-            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-          },
-          {
-            "title": "Downey Tract, Being a Subdivision of Division A, Lot 8, Block 38, of the Canal and Reservoir Lands, Los Angeles City (M.R. 6-427, Aug. 20, 1883; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-427.pdf"
-          },
-          {
-            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
-          },
-          {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “La Fayett Ave. in W part of city, changed to Contra Costa St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          }
-        ],
-        "minLat": 34.0562,
-        "maxLat": 34.0575,
-        "from": "3rd Street",
-        "to": {
-          "px": [
-            283,
-            1280
-          ]
-        }
-      },
-      {
-        "label": "part of (Lafayette Ave)",
-        "name": "Bixel Street",
-        "entityId": "bixel",
-        "namedAfter": null,
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1875",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1875",
-            "until": "?",
-            "name": "Lafayette Street",
-            "entityId": "lafayette-bixel",
-            "formInForce": "Lafayette Street",
-            "how": "origin",
-            "origin": "labeled “LAFAYETTE ST.” on the 1875 P. Beaudry Subdivision B (sheets 1, 2) {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-          },
-          {
-            "from": "by 1883",
-            "until": "?",
-            "name": "Lafayette Avenue",
-            "entityId": "lafayette-bixel",
-            "formInForce": "Lafayette Avenue",
-            "origin": "arrival on this stretch not directly documented — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
-            "originLink": null
-          },
-          {
-            "from": "by 1955",
-            "until": null,
-            "name": "Bixel Street",
-            "entityId": "bixel",
-            "formInForce": "Bixel Street",
-            "how": "renaming",
-            "origin": "labeled “BIXEL STREET” on the 1955 Tract No. 21497 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0588/TR0588-055.pdf"
-          }
-        ],
-        "note": "The name reached this ground in stages. Kines dates its arrival on the Lafayette Avenue corridor to 1889; in December 1897 the city engineer proposed carrying it north over Jewel Street, from Sapphire Street to that street’s north end. Nothing found here says who Bixel was.",
-        "attested": true,
-        "knownFraction": 0.45,
-        "earliest": {
-          "year": 1875,
-          "kind": "by"
-        },
-        "categories": [
-          "renamed",
-          "basis-none",
-          "searched-partial"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "Los Angeles Herald, Dec. 7, 1897 — the city engineer’s omnibus report: “Jewel street, Sapphire street to north termination, changed to Bixel street”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18971207.1.11"
-          },
-          {
-            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-          },
-          {
-            "title": "Downey Tract, Being a Subdivision of Division A, Lot 8, Block 38, of the Canal and Reservoir Lands, Los Angeles City (M.R. 6-427, Aug. 20, 1883; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-427.pdf"
-          },
-          {
-            "title": "Tract No. 21497 (Mar. 1955; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0588/TR0588-055.pdf"
-          },
-          {
-            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
-          },
-          {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “La Fayett Ave. in W part of city, changed to Contra Costa St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          }
-        ],
-        "minLat": 34.0551,
-        "maxLat": 34.0562,
-        "from": {
-          "px": [
-            283,
-            1280
-          ]
-        },
-        "to": {
-          "px": [
-            924,
-            461
-          ]
-        }
-      },
-      {
-        "label": "part of (Lafayette Ave)",
-        "name": "Bixel Street",
-        "entityId": "bixel",
-        "namedAfter": null,
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1875",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1875",
-            "until": "?",
-            "name": "Lafayette Street",
-            "entityId": "lafayette-bixel",
-            "formInForce": "Lafayette Street",
-            "origin": "labeled “LAFAYETTE ST.” on the 1875 P. Beaudry Subdivision B {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-          },
-          {
-            "from": "by 1883",
-            "until": "?",
-            "name": "Lafayette Avenue",
-            "entityId": "lafayette-bixel",
-            "formInForce": "Lafayette Avenue",
-            "origin": "arrival on this stretch not directly documented — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
-            "originLink": null
-          },
-          {
-            "from": "by 1902",
-            "until": null,
-            "name": "Bixel Street",
-            "entityId": "bixel",
-            "formInForce": "Bixel Street",
-            "how": "renaming",
-            "origin": "labeled “Bixel St”, “BIXEL ST.” and “BIXEL STREET” on the 1902 Sixth Street and Lucas Avenue Tract, the 1905 Bixel Street Tract and the 1955 Tract No. 21497 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0002/TR0002-037a.pdf"
-          }
-        ],
-        "note": "The name reached this ground in stages. Kines dates its arrival on the Lafayette Avenue corridor to 1889; in December 1897 the city engineer proposed carrying it north over Jewel Street, from Sapphire Street to that street’s north end. Nothing found here says who Bixel was.",
-        "attested": true,
-        "knownFraction": 0.75,
-        "earliest": {
-          "year": 1875,
-          "kind": "by"
-        },
-        "categories": [
-          "renamed",
-          "basis-none",
-          "searched-partial"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "Los Angeles Herald, Dec. 7, 1897 — the city engineer’s omnibus report: “Jewel street, Sapphire street to north termination, changed to Bixel street”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18971207.1.11"
-          },
-          {
-            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-          },
-          {
-            "title": "Downey Tract, Being a Subdivision of Division A, Lot 8, Block 38, of the Canal and Reservoir Lands, Los Angeles City (M.R. 6-427, Aug. 20, 1883; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-427.pdf"
-          },
-          {
             "title": "Map of the Sixth Street and Lucas Avenue Tract (July 22, 1902; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0002/TR0002-037a.pdf"
           },
@@ -23663,137 +23231,17 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0588/TR0588-055.pdf"
           },
           {
-            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
-          },
-          {
             "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “La Fayett Ave. in W part of city, changed to Contra Costa St.”",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
           }
         ],
-        "minLat": 34.0546,
-        "maxLat": 34.0551,
-        "from": {
-          "px": [
-            924,
-            461
-          ]
-        },
-        "to": {
-          "px": [
-            273,
-            2146
-          ]
-        }
+        "minLat": 34.054,
+        "maxLat": 34.0582,
+        "from": "Miramar Street",
+        "to": "6th Street"
       },
       {
-        "label": "part of (Lafayette Ave)",
-        "name": "Bixel Street",
-        "entityId": "bixel",
-        "namedAfter": null,
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1875",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1875",
-            "until": "?",
-            "name": "Lafayette Street",
-            "entityId": "lafayette-bixel",
-            "formInForce": "Lafayette Street",
-            "origin": "labeled “LAFAYETTE ST.” on the 1875 P. Beaudry Subdivision B {{(source)}} — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-          },
-          {
-            "from": "by 1883",
-            "until": "?",
-            "name": "Lafayette Avenue",
-            "entityId": "lafayette-bixel",
-            "formInForce": "Lafayette Avenue",
-            "origin": "arrival on this stretch not directly documented — lettered “LAFAYETTE ST.” on P. Beaudry Subdivision B of May 1875 (documents/mr003-046-p1 and -p2) and “Lafayette Av.” on the Crown Hill sheet of November 1884 (documents/mr006-115), along what is now Bixel Street. Bixel took the corridor in 1889. The Marquis de Lafayette is the obvious reading and no source confirms it. In October 1888 the city council’s street-name committee proposed renaming it Contra Costa Street; no Contra Costa Street was ever laid out here, and the corridor took Bixel instead the following year",
-            "originLink": null
-          },
-          {
-            "from": "by 1893",
-            "until": null,
-            "name": "Bixel Street",
-            "entityId": "bixel",
-            "formInForce": "Bixel Street",
-            "how": "origin",
-            "origin": "labeled “BIXEL STREET”, “Bixel St” and “BIXEL ST.” on the 1893 St. Paul's School Subdivision, the 1902 Sixth Street and Lucas Avenue Tract and the 1905 Bixel Street Tract {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR052/MR052-085.pdf"
-          }
-        ],
-        "note": "The name reached this ground in stages. Kines dates its arrival on the Lafayette Avenue corridor to 1889; in December 1897 the city engineer proposed carrying it north over Jewel Street, from Sapphire Street to that street’s north end. Nothing found here says who Bixel was.",
-        "attested": true,
-        "knownFraction": 0.8,
-        "earliest": {
-          "year": 1875,
-          "kind": "by"
-        },
-        "categories": [
-          "renamed",
-          "basis-none",
-          "searched-partial"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "Los Angeles Herald, Dec. 7, 1897 — the city engineer’s omnibus report: “Jewel street, Sapphire street to north termination, changed to Bixel street”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18971207.1.11"
-          },
-          {
-            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-          },
-          {
-            "title": "Downey Tract, Being a Subdivision of Division A, Lot 8, Block 38, of the Canal and Reservoir Lands, Los Angeles City (M.R. 6-427, Aug. 20, 1883; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-427.pdf"
-          },
-          {
-            "title": "Map of the Subdivision of the Lands of St. Paul's School, Situated in Lot 1, Block 37, Hancock Survey, Lying to the North of Orange Street, Los Angeles, California (M.R. 52-85, Jan. 1893; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR052/MR052-085.pdf"
-          },
-          {
-            "title": "Map of the Sixth Street and Lucas Avenue Tract (July 22, 1902; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0002/TR0002-037a.pdf"
-          },
-          {
-            "title": "Bixel Street Tract (June 8, 1905; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0007/TR0007-078a.pdf"
-          },
-          {
-            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
-          },
-          {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “La Fayett Ave. in W part of city, changed to Contra Costa St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          }
-        ],
-        "minLat": 34.0539,
-        "maxLat": 34.0546,
-        "from": {
-          "px": [
-            273,
-            2146
-          ]
-        },
-        "to": {
-          "px": [
-            163,
-            1025
-          ]
-        }
-      },
-      {
-        "label": "part of (original Bixel St)",
+        "label": "beyond 6th (original Bixel St)",
         "name": "Bixel Street",
         "entityId": "bixel",
         "namedAfter": null,
@@ -23845,13 +23293,8 @@ const STREET_DATA = {
           }
         ],
         "minLat": 34.0526,
-        "maxLat": 34.0539,
-        "from": {
-          "px": [
-            163,
-            1025
-          ]
-        },
+        "maxLat": 34.054,
+        "from": "6th Street",
         "to": {
           "px": [
             229,
@@ -23941,7 +23384,7 @@ const STREET_DATA = {
         "to": "Ingraham Street"
       },
       {
-        "label": "Ingraham to 7th (William St)",
+        "label": "Ingraham to 7th (Farragut St)",
         "name": "Bixel Street",
         "entityId": "bixel",
         "namedAfter": null,
@@ -23954,13 +23397,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1888",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "William Street",
             "entityId": "william-farragut",
             "formInForce": "William Street",
             "how": "origin",
             "origin": "labeled “William St.” and “WILLIAM ST.” on the 1888 St. Paul's P.E. Church Subdivision and the 1889 St. Paul's P.E. Church Subdivision {{(source)}} — lettered in 1888 and 1889 on two subdivisions of lot 1, block 37 of Hancock's survey (documents/mr009-095, documents/mr005-566), between Seventh and Ingraham streets on what is now Bixel Street. Ordinance No. 48 of May 1889 changed it to Farragut Street",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR009/MR009-095.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Farragut Street",
+            "entityId": "farragut-bixel",
+            "formInForce": "Farragut Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — the name Ordinance No. 48 of May 1889 gave William Street, from Seventh Street to Ingraham Street, on the line that is Bixel Street today",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -23999,12 +23452,12 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR009/MR009-095.pdf"
           },
           {
-            "title": "Plat of Subdivision of a Portion of Lot 1, Block 37, Hancock's Survey, Los Angeles City, Made at the Request of the Vestry of St. Paul's P.E. Church (M.R. 5-566, May 9, 1889; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-566.pdf"
-          },
-          {
             "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Plat of Subdivision of a Portion of Lot 1, Block 37, Hancock's Survey, Los Angeles City, Made at the Request of the Vestry of St. Paul's P.E. Church (M.R. 5-566, May 9, 1889; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-566.pdf"
           }
         ],
         "minLat": 34.0509,
@@ -24268,13 +23721,23 @@ const STREET_DATA = {
     "nameHistory": [
       {
         "from": "by 1886",
-        "until": "?",
+        "until": "Apr. 1889",
         "name": "Cummings Avenue",
         "entityId": "cummings-ave",
         "formInForce": "Cummings Avenue",
         "how": "origin",
         "origin": "labeled “Cummings ave.” on the 1886 Angeleno Heights, Blocks 23–25 {{(source)}} — lettered on documents/mr012-025. Hall and Stilson renamed it Ionia in 1886, for the Hall family's hometown in Michigan; it is Boston Street today. Nothing found says who Cummings was",
         "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR012/MR012-025.pdf"
+      },
+      {
+        "from": "Apr. 1889",
+        "until": "?",
+        "name": "Ionia Street",
+        "entityId": "ionia-boston",
+        "formInForce": "Ionia Street",
+        "how": "renaming",
+        "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — the name Ordinance No. 48 of May 1889 gave Cummings Avenue in Angeleño Heights, north of and parallel to Temple Street",
+        "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
       },
       {
         "from": "?",
@@ -24289,7 +23752,7 @@ const STREET_DATA = {
     ],
     "note": "One of the patriotic-American names on Prudent Beaudry's Park tract (documents/mr007-026-p1). The modern Boston Street also absorbed Ionia Street, the Angeleno Heights name that ran between Edgeware Road and Boylston.",
     "attested": true,
-    "knownFraction": 0,
+    "knownFraction": 0.02,
     "earliest": {
       "year": 1886,
       "kind": "by"
@@ -24315,6 +23778,10 @@ const STREET_DATA = {
       {
         "title": "Map of Blocks 23, 24 and 25, Angeleno Heights, Los Angeles, Cal. (M.R. 12-25, Nov. 24, 1886; identified by map alignment, not a lot-level record)",
         "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR012/MR012-025.pdf"
+      },
+      {
+        "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+        "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
       },
       {
         "title": "Map of the Park Tract, Los Angeles City, Cal. (M.R. 7-26, Jan. 1885)",
@@ -24493,7 +23960,7 @@ const STREET_DATA = {
     "orientation": "NS",
     "segments": [
       {
-        "label": "part of (Figueroa St)",
+        "label": "beyond Everett (Figueroa St)",
         "name": "Boylston Street",
         "entityId": "boylston",
         "namedAfter": "Possibly Boston's {{Boylston Street}}, once this stretch was folded into Boylston Street",
@@ -24506,104 +23973,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1885",
-            "until": "?",
-            "name": "Figueroa Street",
-            "entityId": "figueroa-gov",
-            "formInForce": "Figueroa Street",
-            "origin": "labeled “Figueroa Street” and “Figueroa St” on the 1885 Park Tract and the 1886 Angeleno Heights, Blocks 23–25 {{(source)}} — José Figueroa (1792–1835), governor of Alta California 1833–1835",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
-          },
-          {
-            "from": "by 1922",
-            "until": null,
-            "name": "Boylston Street",
-            "entityId": "boylston",
-            "formInForce": "Boylston Street",
-            "how": "renaming",
-            "origin": "labeled “BOYLSTON STREET” on the 1922 Tract No. 3791 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0063/TR0063-098-p1.pdf"
-          }
-        ],
-        "note": "The name that replaced “De La Guerra” on the old line of Figueroa Street. The Feb. 2, 1897 draft ordinance would have called the street De La Guerra; the council’s Feb. 23 amendments made it Boylston instead — De La Guerra was only ever draft text. The suggestion came from Orson Thomas “O. T.” Johnson (1839–1916), a financier who lived on nearby Orange Street, today’s Wilshire Boulevard. The street runs through Prudent Beaudry’s Park tract and crosses his Boston Street, one of the patriotic set he named there in the 1870s (Boston, Bunker Hill, Centennial, Philadelphia) — the likeliest reason a Boston name suggested itself, though no source says so.",
-        "attested": true,
-        "knownFraction": 0.6,
-        "earliest": {
-          "year": 1885,
-          "kind": "by"
-        },
-        "categories": [
-          "place",
-          "borrowed",
-          "renamed",
-          "basis-guess"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "formerCategories": [
-          "person",
-          "politician",
-          "governor"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Boylston Street — O. T. Johnson (1839–1916) suggested the name in 1897 in place of “De La Guerra”",
-            "url": "https://lastreetnames.com/street/boylston-street/"
-          },
-          {
-            "title": "Los Angeles Revisited: “The Pulchritude of Pearl Street” — portions “Bellevue to Sixth Streets were re-named Boylston in 1897”, citing Bernice Kimball, Street Names of Los Angeles (1988)",
-            "url": "https://losangelesrevisited.blogspot.com/2019/01/the-pulchritude-of-pearl-street.html"
-          },
-          {
-            "title": "Map of the Park Tract, Los Angeles City, Cal. (M.R. 7-26, Jan. 1885; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
-          },
-          {
-            "title": "Map of Blocks 23, 24 and 25, Angeleno Heights, Los Angeles, Cal. (M.R. 12-25, Nov. 24, 1886; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR012/MR012-025.pdf"
-          },
-          {
-            "title": "Tract No. 3791 (May 1922; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0063/TR0063-098-p1.pdf"
-          },
-          {
-            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-          },
-          {
-            "title": "Ordinance No. 4093 (N.S.), the Feb. 1897 citywide street renaming (adopted Feb. 23, signed Feb. 26, 1897; Ordinance Book IV p. 337 — full text pending; changes as reported in the Los Angeles Herald and the council minutes)",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18970224.2.20"
-          },
-          {
-            "title": "L.A. Street Names: Figueroa Street",
-            "url": "https://lastreetnames.com/street/figueroa-street/"
-          }
-        ],
-        "minLat": 34.0663,
-        "from": null,
-        "to": {
-          "px": [
-            -113,
-            1038
-          ]
-        }
-      },
-      {
-        "label": "part of (Figueroa St)",
-        "name": "Boylston Street",
-        "entityId": "boylston",
-        "namedAfter": "Possibly Boston's {{Boylston Street}}, once this stretch was folded into Boylston Street",
-        "namedAfterLink": "https://en.wikipedia.org/wiki/Boylston_Street",
-        "planned": {
-          "text": "by 1885",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1885",
-            "until": "?",
+            "until": "Feb. 1897",
             "name": "Figueroa Street",
             "entityId": "figueroa-gov",
             "formInForce": "Figueroa Street",
@@ -24612,19 +23982,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
           },
           {
-            "from": "?",
+            "from": "Feb. 1897",
             "until": null,
             "name": "Boylston Street",
             "entityId": "boylston",
             "formInForce": "Boylston Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 4093, the Feb. 1897 citywide renaming {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18970224.2.20"
           }
         ],
         "note": "The name that replaced “De La Guerra” on the old line of Figueroa Street. The Feb. 2, 1897 draft ordinance would have called the street De La Guerra; the council’s Feb. 23 amendments made it Boylston instead — De La Guerra was only ever draft text. The suggestion came from Orson Thomas “O. T.” Johnson (1839–1916), a financier who lived on nearby Orange Street, today’s Wilshire Boulevard. The street runs through Prudent Beaudry’s Park tract and crosses his Boston Street, one of the patriotic set he named there in the 1870s (Boston, Bunker Hill, Centennial, Philadelphia) — the likeliest reason a Boston name suggested itself, though no source says so.",
         "attested": true,
-        "knownFraction": 0.02,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1885,
           "kind": "by"
@@ -24670,12 +24040,16 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-391.pdf"
           },
           {
-            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-          },
-          {
             "title": "Ordinance No. 4093 (N.S.), the Feb. 1897 citywide street renaming (adopted Feb. 23, signed Feb. 26, 1897; Ordinance Book IV p. 337 — full text pending; changes as reported in the Los Angeles Herald and the council minutes)",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18970224.2.20"
+          },
+          {
+            "title": "Tract No. 3791 (May 1922; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0063/TR0063-098-p1.pdf"
+          },
+          {
+            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
           },
           {
             "title": "L.A. Street Names: Figueroa Street",
@@ -24683,13 +24057,7 @@ const STREET_DATA = {
           }
         ],
         "minLat": 34.0641,
-        "maxLat": 34.0663,
-        "from": {
-          "px": [
-            -113,
-            1038
-          ]
-        },
+        "from": null,
         "to": {
           "px": [
             1025,
@@ -24698,7 +24066,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Figueroa St)",
+        "label": "beyond Colton (Figueroa St) (discontinuous)",
         "name": "Boylston Street",
         "entityId": "boylston",
         "namedAfter": "Possibly Boston's {{Boylston Street}}, once this stretch was folded into Boylston Street",
@@ -24711,7 +24079,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1883",
-            "until": "?",
+            "until": "Feb. 1897",
             "name": "Figueroa Street",
             "entityId": "figueroa-gov",
             "formInForce": "Figueroa Street",
@@ -24719,19 +24087,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
           },
           {
-            "from": "?",
+            "from": "Feb. 1897",
             "until": null,
             "name": "Boylston Street",
             "entityId": "boylston",
             "formInForce": "Boylston Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 4093, the Feb. 1897 citywide renaming {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18970224.2.20"
           }
         ],
         "note": "The name that replaced “De La Guerra” on the old line of Figueroa Street. The Feb. 2, 1897 draft ordinance would have called the street De La Guerra; the council’s Feb. 23 amendments made it Boylston instead — De La Guerra was only ever draft text. The suggestion came from Orson Thomas “O. T.” Johnson (1839–1916), a financier who lived on nearby Orange Street, today’s Wilshire Boulevard. The street runs through Prudent Beaudry’s Park tract and crosses his Boston Street, one of the patriotic set he named there in the 1870s (Boston, Bunker Hill, Centennial, Philadelphia) — the likeliest reason a Boston name suggested itself, though no source says so.",
         "attested": true,
-        "knownFraction": 0.01,
+        "knownFraction": 0.81,
         "earliest": {
           "year": 1883,
           "kind": "by"
@@ -24773,103 +24141,8 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-429.pdf"
           },
           {
-            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-          },
-          {
             "title": "Ordinance No. 4093 (N.S.), the Feb. 1897 citywide street renaming (adopted Feb. 23, signed Feb. 26, 1897; Ordinance Book IV p. 337 — full text pending; changes as reported in the Los Angeles Herald and the council minutes)",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18970224.2.20"
-          },
-          {
-            "title": "L.A. Street Names: Figueroa Street",
-            "url": "https://lastreetnames.com/street/figueroa-street/"
-          }
-        ],
-        "minLat": 34.0632,
-        "maxLat": 34.0641,
-        "from": {
-          "px": [
-            1025,
-            341
-          ]
-        },
-        "to": {
-          "px": [
-            282,
-            927
-          ]
-        }
-      },
-      {
-        "label": "beyond Colton (Figueroa St) (discontinuous)",
-        "name": "Boylston Street",
-        "entityId": "boylston",
-        "namedAfter": "Possibly Boston's {{Boylston Street}}, once this stretch was folded into Boylston Street",
-        "namedAfterLink": "https://en.wikipedia.org/wiki/Boylston_Street",
-        "planned": {
-          "text": "by 1883",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1883",
-            "until": "?",
-            "name": "Figueroa Street",
-            "entityId": "figueroa-gov",
-            "formInForce": "Figueroa Street",
-            "origin": "labeled “FIGUEROA STREET” and “Figueroa St” on the 1883 Lot 8, Block 35, Hancock Survey and the 1885 Park Tract {{(source)}} — José Figueroa (1792–1835), governor of Alta California 1833–1835",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
-          },
-          {
-            "from": "by 1908",
-            "until": null,
-            "name": "Boylston Street",
-            "entityId": "boylston",
-            "formInForce": "Boylston Street",
-            "how": "renaming",
-            "origin": "labeled “BOYLSTON ST.” on the 1908 Tract No. 365, the 1911 Boylston Heights Tract and the 1913 Tract No. 2059 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0014/TR0014-097b.pdf"
-          }
-        ],
-        "note": "The name that replaced “De La Guerra” on the old line of Figueroa Street. The Feb. 2, 1897 draft ordinance would have called the street De La Guerra; the council’s Feb. 23 amendments made it Boylston instead — De La Guerra was only ever draft text. The suggestion came from Orson Thomas “O. T.” Johnson (1839–1916), a financier who lived on nearby Orange Street, today’s Wilshire Boulevard. The street runs through Prudent Beaudry’s Park tract and crosses his Boston Street, one of the patriotic set he named there in the 1870s (Boston, Bunker Hill, Centennial, Philadelphia) — the likeliest reason a Boston name suggested itself, though no source says so.",
-        "attested": true,
-        "knownFraction": 0.68,
-        "earliest": {
-          "year": 1883,
-          "kind": "by"
-        },
-        "categories": [
-          "place",
-          "borrowed",
-          "renamed",
-          "basis-guess"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "formerCategories": [
-          "person",
-          "politician",
-          "governor"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Boylston Street — O. T. Johnson (1839–1916) suggested the name in 1897 in place of “De La Guerra”",
-            "url": "https://lastreetnames.com/street/boylston-street/"
-          },
-          {
-            "title": "Los Angeles Revisited: “The Pulchritude of Pearl Street” — portions “Bellevue to Sixth Streets were re-named Boylston in 1897”, citing Bernice Kimball, Street Names of Los Angeles (1988)",
-            "url": "https://losangelesrevisited.blogspot.com/2019/01/the-pulchritude-of-pearl-street.html"
-          },
-          {
-            "title": "Subdivision Map of Lot 8, Block 35, Hancock Survey (M.R. 5-69, Jan. 25, 1883; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
-          },
-          {
-            "title": "Map of the Park Tract, Los Angeles City, Cal. (M.R. 7-26, Jan. 1885; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
           },
           {
             "title": "Tract No. 365 (Dec. 1908; identified by map alignment, not a lot-level record)",
@@ -24888,20 +24161,16 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
           },
           {
-            "title": "Ordinance No. 4093 (N.S.), the Feb. 1897 citywide street renaming (adopted Feb. 23, signed Feb. 26, 1897; Ordinance Book IV p. 337 — full text pending; changes as reported in the Los Angeles Herald and the council minutes)",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18970224.2.20"
-          },
-          {
             "title": "L.A. Street Names: Figueroa Street",
             "url": "https://lastreetnames.com/street/figueroa-street/"
           }
         ],
         "minLat": 34.0571,
-        "maxLat": 34.0632,
+        "maxLat": 34.0641,
         "from": {
           "px": [
-            282,
-            927
+            1025,
+            341
           ]
         },
         "to": "Colton Street",
@@ -24921,28 +24190,28 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1875",
-            "until": "?",
+            "until": "Feb. 1897",
             "name": "Figueroa Street",
             "entityId": "figueroa-gov",
             "formInForce": "Figueroa Street",
             "how": "origin",
-            "origin": "labeled “FIGUEROA ST.” and “Figueroa Street” on the 1875 P. Beaudry Subdivision B, the 1886 Chadwick Subdivision and the 1894 Washington Tract map {{(source)}} — José Figueroa (1792–1835), governor of Alta California 1833–1835",
+            "origin": "labeled “FIGUEROA ST.” and “Figueroa Street” on the 1875 P. Beaudry Subdivision B (sheets 1, 2), the 1886 Chadwick Subdivision and the 1894 Washington Tract map {{(source)}} — José Figueroa (1792–1835), governor of Alta California 1833–1835",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
           },
           {
-            "from": "by 1917",
+            "from": "Feb. 1897",
             "until": null,
             "name": "Boylston Street",
             "entityId": "boylston",
             "formInForce": "Boylston Street",
             "how": "renaming",
-            "origin": "labeled “BOYLSTON ST.” on the 1917 Tract No. 3085 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0035/TR0035-092.pdf"
+            "origin": "renamed per Ord. 4093, the Feb. 1897 citywide renaming {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18970224.2.20"
           }
         ],
         "note": "The name that replaced “De La Guerra” on the old line of Figueroa Street. The Feb. 2, 1897 draft ordinance would have called the street De La Guerra; the council’s Feb. 23 amendments made it Boylston instead — De La Guerra was only ever draft text. The suggestion came from Orson Thomas “O. T.” Johnson (1839–1916), a financier who lived on nearby Orange Street, today’s Wilshire Boulevard. The street runs through Prudent Beaudry’s Park tract and crosses his Boston Street, one of the patriotic set he named there in the 1870s (Boston, Bunker Hill, Centennial, Philadelphia) — the likeliest reason a Boston name suggested itself, though no source says so.",
         "attested": true,
-        "knownFraction": 0.73,
+        "knownFraction": 0.86,
         "earliest": {
           "year": 1875,
           "kind": "by"
@@ -24984,215 +24253,28 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR066/MR066-035.pdf"
           },
           {
-            "title": "Tract No. 3085 (Oct. 1917; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0035/TR0035-092.pdf"
-          },
-          {
             "title": "Ordinance No. 4093 (N.S.), the Feb. 1897 citywide street renaming (adopted Feb. 23, signed Feb. 26, 1897; Ordinance Book IV p. 337 — full text pending; changes as reported in the Los Angeles Herald and the council minutes)",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18970224.2.20"
-          },
-          {
-            "title": "L.A. Street Names: Figueroa Street",
-            "url": "https://lastreetnames.com/street/figueroa-street/"
-          }
-        ],
-        "minLat": 34.056,
-        "maxLat": 34.0571,
-        "from": "Huntley Drive",
-        "to": {
-          "px": [
-            157,
-            692
-          ]
-        }
-      },
-      {
-        "label": "part of (Figueroa St)",
-        "name": "Boylston Street",
-        "entityId": "boylston",
-        "namedAfter": "Possibly Boston's {{Boylston Street}}, once this stretch was folded into Boylston Street",
-        "namedAfterLink": "https://en.wikipedia.org/wiki/Boylston_Street",
-        "planned": {
-          "text": "by 1875",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1875",
-            "until": "?",
-            "name": "Figueroa Street",
-            "entityId": "figueroa-gov",
-            "formInForce": "Figueroa Street",
-            "how": "origin",
-            "origin": "labeled “FIGUEROA ST.” on the 1875 P. Beaudry Subdivision B (sheets 1, 2) {{(source)}} — José Figueroa (1792–1835), governor of Alta California 1833–1835",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-          },
-          {
-            "from": "by 1955",
-            "until": null,
-            "name": "Boylston Street",
-            "entityId": "boylston",
-            "formInForce": "Boylston Street",
-            "how": "renaming",
-            "origin": "labeled “BOYLSTON STREET” on the 1955 Tract No. 21497 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0588/TR0588-055.pdf"
-          }
-        ],
-        "note": "The name that replaced “De La Guerra” on the old line of Figueroa Street. The Feb. 2, 1897 draft ordinance would have called the street De La Guerra; the council’s Feb. 23 amendments made it Boylston instead — De La Guerra was only ever draft text. The suggestion came from Orson Thomas “O. T.” Johnson (1839–1916), a financier who lived on nearby Orange Street, today’s Wilshire Boulevard. The street runs through Prudent Beaudry’s Park tract and crosses his Boston Street, one of the patriotic set he named there in the 1870s (Boston, Bunker Hill, Centennial, Philadelphia) — the likeliest reason a Boston name suggested itself, though no source says so.",
-        "attested": true,
-        "knownFraction": 0.4,
-        "earliest": {
-          "year": 1875,
-          "kind": "by"
-        },
-        "categories": [
-          "place",
-          "borrowed",
-          "renamed",
-          "basis-guess"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "formerCategories": [
-          "person",
-          "politician",
-          "governor"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Boylston Street — O. T. Johnson (1839–1916) suggested the name in 1897 in place of “De La Guerra”",
-            "url": "https://lastreetnames.com/street/boylston-street/"
-          },
-          {
-            "title": "Los Angeles Revisited: “The Pulchritude of Pearl Street” — portions “Bellevue to Sixth Streets were re-named Boylston in 1897”, citing Bernice Kimball, Street Names of Los Angeles (1988)",
-            "url": "https://losangelesrevisited.blogspot.com/2019/01/the-pulchritude-of-pearl-street.html"
-          },
-          {
-            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-          },
-          {
-            "title": "Tract No. 21497 (Mar. 1955; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0588/TR0588-055.pdf"
-          },
-          {
-            "title": "Ordinance No. 4093 (N.S.), the Feb. 1897 citywide street renaming (adopted Feb. 23, signed Feb. 26, 1897; Ordinance Book IV p. 337 — full text pending; changes as reported in the Los Angeles Herald and the council minutes)",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18970224.2.20"
-          },
-          {
-            "title": "L.A. Street Names: Figueroa Street",
-            "url": "https://lastreetnames.com/street/figueroa-street/"
-          }
-        ],
-        "minLat": 34.0543,
-        "maxLat": 34.056,
-        "from": {
-          "px": [
-            157,
-            692
-          ]
-        },
-        "to": {
-          "px": [
-            438,
-            368
-          ]
-        }
-      },
-      {
-        "label": "part of (Figueroa St)",
-        "name": "Boylston Street",
-        "entityId": "boylston",
-        "namedAfter": "Possibly Boston's {{Boylston Street}}, once this stretch was folded into Boylston Street",
-        "namedAfterLink": "https://en.wikipedia.org/wiki/Boylston_Street",
-        "planned": {
-          "text": "by 1875",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1875",
-            "until": "?",
-            "name": "Figueroa Street",
-            "entityId": "figueroa-gov",
-            "formInForce": "Figueroa Street",
-            "origin": "labeled “FIGUEROA ST.” on the 1875 P. Beaudry Subdivision B {{(source)}} — José Figueroa (1792–1835), governor of Alta California 1833–1835",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
-          },
-          {
-            "from": "by 1906",
-            "until": null,
-            "name": "Boylston Street",
-            "entityId": "boylston",
-            "formInForce": "Boylston Street",
-            "how": "renaming",
-            "origin": "labeled “BOYLSTON ST.” and “BOYLSTON STREET” on the 1906 Arthur G. Newton's Subdivision and the 1955 Tract No. 21497 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0010/TR0010-175a.pdf"
-          }
-        ],
-        "note": "The name that replaced “De La Guerra” on the old line of Figueroa Street. The Feb. 2, 1897 draft ordinance would have called the street De La Guerra; the council’s Feb. 23 amendments made it Boylston instead — De La Guerra was only ever draft text. The suggestion came from Orson Thomas “O. T.” Johnson (1839–1916), a financier who lived on nearby Orange Street, today’s Wilshire Boulevard. The street runs through Prudent Beaudry’s Park tract and crosses his Boston Street, one of the patriotic set he named there in the 1870s (Boston, Bunker Hill, Centennial, Philadelphia) — the likeliest reason a Boston name suggested itself, though no source says so.",
-        "attested": true,
-        "knownFraction": 0.68,
-        "earliest": {
-          "year": 1875,
-          "kind": "by"
-        },
-        "categories": [
-          "place",
-          "borrowed",
-          "renamed",
-          "basis-guess"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "formerCategories": [
-          "person",
-          "politician",
-          "governor"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Boylston Street — O. T. Johnson (1839–1916) suggested the name in 1897 in place of “De La Guerra”",
-            "url": "https://lastreetnames.com/street/boylston-street/"
-          },
-          {
-            "title": "Los Angeles Revisited: “The Pulchritude of Pearl Street” — portions “Bellevue to Sixth Streets were re-named Boylston in 1897”, citing Bernice Kimball, Street Names of Los Angeles (1988)",
-            "url": "https://losangelesrevisited.blogspot.com/2019/01/the-pulchritude-of-pearl-street.html"
-          },
-          {
-            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
           },
           {
             "title": "Arthur G. Newton's Subdivision of Block 18, Woolen Mill Tract (Apr. 1906; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0010/TR0010-175a.pdf"
           },
           {
-            "title": "Tract No. 21497 (Mar. 1955; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0588/TR0588-055.pdf"
+            "title": "Tract No. 3085 (Oct. 1917; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0035/TR0035-092.pdf"
           },
           {
-            "title": "Ordinance No. 4093 (N.S.), the Feb. 1897 citywide street renaming (adopted Feb. 23, signed Feb. 26, 1897; Ordinance Book IV p. 337 — full text pending; changes as reported in the Los Angeles Herald and the council minutes)",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18970224.2.20"
+            "title": "Tract No. 21497 (Mar. 1955; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0588/TR0588-055.pdf"
           },
           {
             "title": "L.A. Street Names: Figueroa Street",
             "url": "https://lastreetnames.com/street/figueroa-street/"
           }
         ],
-        "maxLat": 34.0543,
-        "from": {
-          "px": [
-            438,
-            368
-          ]
-        },
+        "maxLat": 34.0571,
+        "from": "Huntley Drive",
         "to": null
       }
     ]
@@ -27336,7 +26418,7 @@ const STREET_DATA = {
     "orientation": "EW",
     "segments": [
       {
-        "label": "part of (Bellevue Ave)",
+        "label": "part of (Sunset Blvd)",
         "name": "Cesar E Chavez Avenue",
         "entityId": "cesar-e-chavez-avenue",
         "namedAfter": "{{Cesar Chavez}} (1927–1993), labor leader who co-founded the United Farm Workers, once this stretch was folded into Cesar E Chavez Avenue",
@@ -27368,18 +26450,28 @@ const STREET_DATA = {
           },
           {
             "from": "?",
+            "until": "Oct. 1993",
+            "name": "Sunset Boulevard",
+            "entityId": "sunset-boulevard",
+            "formInForce": "Sunset Boulevard",
+            "how": "renaming",
+            "origin": "arrival on this stretch not directly documented — the Echo Park stretch is not part of the boulevard's own naming: Sunset began as a few blocks near Cahuenga Pass, advertised under that name by Hollywood's founder in July 1887, and crept east, taking Bellevue Avenue's line through Echo Park and reaching the Plaza by 1904. Nothing found says what the boulevard itself was named for",
+            "originLink": null
+          },
+          {
+            "from": "Oct. 1993",
             "until": null,
             "name": "Cesar E Chavez Avenue",
             "entityId": "cesar-e-chavez-avenue",
             "formInForce": "Cesar E Chavez Avenue",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 169111, Brooklyn, Macy and Sunset to Cesar E. Chavez Avenue {{(source)}}",
+            "originLink": "https://cityclerk.lacity.org/onlinedocs/1993/93-0907_ORD_169111_03-03-1994.pdf"
           }
         ],
         "note": "Macy Street through the Plaza and Chinatown until March 31, 1994, when Macy Street, Brooklyn Avenue (in Boyle Heights) and a new Sunset Boulevard connector were united under Chavez's name on his would-be 67th birthday, at Supervisor Gloria Molina's urging. In March 2026 a New York Times investigation reported that Chavez had sexually abused several women and minors, including UFW co-founder Dolores Huerta; California and Denver subsequently renamed the associated holiday.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.19,
         "earliest": {
           "year": 1885,
           "kind": "by"
@@ -27430,6 +26522,10 @@ const STREET_DATA = {
             "url": "https://cityclerk.lacity.org/onlinedocs/1993/93-0907_ORD_169111_03-03-1994.pdf"
           },
           {
+            "title": "Ordinance No. 1888 (New Series), changing five streets to Sunset Boulevard — adopted Oct. 23, 1893, approved Oct. 26, published Oct. 29, 1893",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18931029.1.11"
+          },
+          {
             "title": "Los Angeles Magazine, CityDig — “Monsieur Beaudry managed to wrangle two other L.A. big shots to form the Canal and Reservoir Company, of which Prudent was, prudently, president.”",
             "url": "https://lamag.com/lahistory/citydig-1869-map-antique-blueprint-bunker-hill/"
           },
@@ -27440,6 +26536,10 @@ const STREET_DATA = {
           {
             "title": "Water and Power Associates: L.A.'s Early Water Works System — “Part of this flow was leased to the Canal and Reservoir Company for irrigation from 1868 to 1877”",
             "url": "https://waterandpower.org/museum/LA's_Early_Water_Works_System.html"
+          },
+          {
+            "title": "L.A. Street Names: Sunset Boulevard — Harvey H. Wilcox's July 1887 advertisement, “Look out for Hollywood, at Cahuenga Pass, on Sunset Boulevard”, and the street “gradually crept eastward, swallowing up streets with names like Bread, Short, Elysian, and Marchessault until terminating in 1904 in what is now Chinatown”",
+            "url": "https://lastreetnames.com/street/sunset-boulevard/"
           }
         ],
         "maxLng": -118.2435,
@@ -27452,17 +26552,39 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of",
+        "label": "part of (Sunset Blvd)",
         "name": "Cesar E Chavez Avenue",
         "entityId": "cesar-e-chavez-avenue",
-        "namedAfter": "{{Cesar Chavez}} (1927–1993), labor leader who co-founded the United Farm Workers — how and when this stretch joined Cesar E Chavez Avenue is not yet researched",
+        "namedAfter": "{{Cesar Chavez}} (1927–1993), labor leader who co-founded the United Farm Workers, once this stretch was folded into Cesar E Chavez Avenue",
         "namedAfterLink": "https://en.wikipedia.org/wiki/Cesar_Chavez",
         "planned": "not yet researched",
         "built": "not yet researched",
+        "nameHistory": [
+          {
+            "from": "?",
+            "until": "Oct. 1993",
+            "name": "Sunset Boulevard",
+            "entityId": "sunset-boulevard",
+            "formInForce": "Sunset Boulevard",
+            "origin": "arrival on this stretch not directly documented — the Echo Park stretch is not part of the boulevard's own naming: Sunset began as a few blocks near Cahuenga Pass, advertised under that name by Hollywood's founder in July 1887, and crept east, taking Bellevue Avenue's line through Echo Park and reaching the Plaza by 1904. Nothing found says what the boulevard itself was named for",
+            "originLink": null
+          },
+          {
+            "from": "Oct. 1993",
+            "until": null,
+            "name": "Cesar E Chavez Avenue",
+            "entityId": "cesar-e-chavez-avenue",
+            "formInForce": "Cesar E Chavez Avenue",
+            "how": "renaming",
+            "origin": "renamed per Ord. 169111, Brooklyn, Macy and Sunset to Cesar E. Chavez Avenue {{(source)}}",
+            "originLink": "https://cityclerk.lacity.org/onlinedocs/1993/93-0907_ORD_169111_03-03-1994.pdf"
+          }
+        ],
         "note": "Macy Street through the Plaza and Chinatown until March 31, 1994, when Macy Street, Brooklyn Avenue (in Boyle Heights) and a new Sunset Boulevard connector were united under Chavez's name on his would-be 67th birthday, at Supervisor Gloria Molina's urging. In March 2026 a New York Times investigation reported that Chavez had sexually abused several women and minors, including UFW co-founder Dolores Huerta; California and Denver subsequently renamed the associated holiday.",
         "attested": false,
         "categories": [
           "person",
+          "renamed",
           "basis-attested"
         ],
         "ancestors": [
@@ -27489,6 +26611,14 @@ const STREET_DATA = {
           {
             "title": "Ordinance No. 169111, “An Ordinance of the City of Los Angeles changing the names of Brooklyn Avenue between Indiana Street and Bridge Street; Macy Street between Bridge Street and New High Street; and Sunset Boulevard between Alameda Street and Los Angeles Street and between North Main Street and Figueroa Street and establishing the same as Cesar E. Chavez Avenue” — passed Oct. 22, 1993, approved Oct. 29, 1993, effective Mar. 31, 1994 (Council File 93-0907)",
             "url": "https://cityclerk.lacity.org/onlinedocs/1993/93-0907_ORD_169111_03-03-1994.pdf"
+          },
+          {
+            "title": "Ordinance No. 1888 (New Series), changing five streets to Sunset Boulevard — adopted Oct. 23, 1893, approved Oct. 26, published Oct. 29, 1893",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18931029.1.11"
+          },
+          {
+            "title": "L.A. Street Names: Sunset Boulevard — Harvey H. Wilcox's July 1887 advertisement, “Look out for Hollywood, at Cahuenga Pass, on Sunset Boulevard”, and the street “gradually crept eastward, swallowing up streets with names like Bread, Short, Elysian, and Marchessault until terminating in 1904 in what is now Chinatown”",
+            "url": "https://lastreetnames.com/street/sunset-boulevard/"
           }
         ],
         "minLng": -118.2435,
@@ -27507,7 +26637,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Bellevue Ave)",
+        "label": "part of (Sunset Blvd)",
         "name": "Cesar E Chavez Avenue",
         "entityId": "cesar-e-chavez-avenue",
         "namedAfter": "{{Cesar Chavez}} (1927–1993), labor leader who co-founded the United Farm Workers, once this stretch was folded into Cesar E Chavez Avenue",
@@ -27539,13 +26669,23 @@ const STREET_DATA = {
           },
           {
             "from": "?",
+            "until": "Oct. 1993",
+            "name": "Sunset Boulevard",
+            "entityId": "sunset-boulevard",
+            "formInForce": "Sunset Boulevard",
+            "how": "renaming",
+            "origin": "arrival on this stretch not directly documented — the Echo Park stretch is not part of the boulevard's own naming: Sunset began as a few blocks near Cahuenga Pass, advertised under that name by Hollywood's founder in July 1887, and crept east, taking Bellevue Avenue's line through Echo Park and reaching the Plaza by 1904. Nothing found says what the boulevard itself was named for",
+            "originLink": null
+          },
+          {
+            "from": "Oct. 1993",
             "until": null,
             "name": "Cesar E Chavez Avenue",
             "entityId": "cesar-e-chavez-avenue",
             "formInForce": "Cesar E Chavez Avenue",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 169111, Brooklyn, Macy and Sunset to Cesar E. Chavez Avenue {{(source)}}",
+            "originLink": "https://cityclerk.lacity.org/onlinedocs/1993/93-0907_ORD_169111_03-03-1994.pdf"
           }
         ],
         "note": "Macy Street through the Plaza and Chinatown until March 31, 1994, when Macy Street, Brooklyn Avenue (in Boyle Heights) and a new Sunset Boulevard connector were united under Chavez's name on his would-be 67th birthday, at Supervisor Gloria Molina's urging. In March 2026 a New York Times investigation reported that Chavez had sexually abused several women and minors, including UFW co-founder Dolores Huerta; California and Denver subsequently renamed the associated holiday.",
@@ -27554,7 +26694,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
         },
-        "knownFraction": 0.05,
+        "knownFraction": 0.24,
         "earliest": {
           "year": 1876,
           "kind": "by"
@@ -27601,12 +26741,20 @@ const STREET_DATA = {
             "url": "https://link.gale.com/apps/doc/DT0106633769/MMLP?u=uclosangeles"
           },
           {
+            "title": "Ordinance No. 169111, “An Ordinance of the City of Los Angeles changing the names of Brooklyn Avenue between Indiana Street and Bridge Street; Macy Street between Bridge Street and New High Street; and Sunset Boulevard between Alameda Street and Los Angeles Street and between North Main Street and Figueroa Street and establishing the same as Cesar E. Chavez Avenue” — passed Oct. 22, 1993, approved Oct. 29, 1993, effective Mar. 31, 1994 (Council File 93-0907)",
+            "url": "https://cityclerk.lacity.org/onlinedocs/1993/93-0907_ORD_169111_03-03-1994.pdf"
+          },
+          {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-73, Aug. 29, 1849)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-073.pdf"
           },
           {
-            "title": "Ordinance No. 169111, “An Ordinance of the City of Los Angeles changing the names of Brooklyn Avenue between Indiana Street and Bridge Street; Macy Street between Bridge Street and New High Street; and Sunset Boulevard between Alameda Street and Los Angeles Street and between North Main Street and Figueroa Street and establishing the same as Cesar E. Chavez Avenue” — passed Oct. 22, 1993, approved Oct. 29, 1993, effective Mar. 31, 1994 (Council File 93-0907)",
-            "url": "https://cityclerk.lacity.org/onlinedocs/1993/93-0907_ORD_169111_03-03-1994.pdf"
+            "title": "Ordinance No. 1888 (New Series), changing five streets to Sunset Boulevard — adopted Oct. 23, 1893, approved Oct. 26, published Oct. 29, 1893",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18931029.1.11"
+          },
+          {
+            "title": "L.A. Street Names: Sunset Boulevard — Harvey H. Wilcox's July 1887 advertisement, “Look out for Hollywood, at Cahuenga Pass, on Sunset Boulevard”, and the street “gradually crept eastward, swallowing up streets with names like Bread, Short, Elysian, and Marchessault until terminating in 1904 in what is now Chinatown”",
+            "url": "https://lastreetnames.com/street/sunset-boulevard/"
           }
         ],
         "minLng": -118.2428,
@@ -27625,13 +26773,34 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "beyond Broadway",
+        "label": "beyond Broadway (Sunset Blvd)",
         "name": "Cesar E Chavez Avenue",
         "entityId": "cesar-e-chavez-avenue",
-        "namedAfter": "{{Cesar Chavez}} (1927–1993), labor leader who co-founded the United Farm Workers — how and when this stretch joined Cesar E Chavez Avenue is not yet researched",
+        "namedAfter": "{{Cesar Chavez}} (1927–1993), labor leader who co-founded the United Farm Workers, once this stretch was folded into Cesar E Chavez Avenue",
         "namedAfterLink": "https://en.wikipedia.org/wiki/Cesar_Chavez",
         "planned": "not yet researched",
         "built": "not yet researched",
+        "nameHistory": [
+          {
+            "from": "?",
+            "until": "Oct. 1993",
+            "name": "Sunset Boulevard",
+            "entityId": "sunset-boulevard",
+            "formInForce": "Sunset Boulevard",
+            "origin": "arrival on this stretch not directly documented — the Echo Park stretch is not part of the boulevard's own naming: Sunset began as a few blocks near Cahuenga Pass, advertised under that name by Hollywood's founder in July 1887, and crept east, taking Bellevue Avenue's line through Echo Park and reaching the Plaza by 1904. Nothing found says what the boulevard itself was named for",
+            "originLink": null
+          },
+          {
+            "from": "Oct. 1993",
+            "until": null,
+            "name": "Cesar E Chavez Avenue",
+            "entityId": "cesar-e-chavez-avenue",
+            "formInForce": "Cesar E Chavez Avenue",
+            "how": "renaming",
+            "origin": "renamed per Ord. 169111, Brooklyn, Macy and Sunset to Cesar E. Chavez Avenue {{(source)}}",
+            "originLink": "https://cityclerk.lacity.org/onlinedocs/1993/93-0907_ORD_169111_03-03-1994.pdf"
+          }
+        ],
         "note": "Macy Street through the Plaza and Chinatown until March 31, 1994, when Macy Street, Brooklyn Avenue (in Boyle Heights) and a new Sunset Boulevard connector were united under Chavez's name on his would-be 67th birthday, at Supervisor Gloria Molina's urging. In March 2026 a New York Times investigation reported that Chavez had sexually abused several women and minors, including UFW co-founder Dolores Huerta; California and Denver subsequently renamed the associated holiday.",
         "attested": false,
         "absentAsOf": {
@@ -27641,6 +26810,7 @@ const STREET_DATA = {
         "absentYear": 1849,
         "categories": [
           "person",
+          "renamed",
           "basis-attested"
         ],
         "ancestors": [
@@ -27667,6 +26837,14 @@ const STREET_DATA = {
           {
             "title": "Ordinance No. 169111, “An Ordinance of the City of Los Angeles changing the names of Brooklyn Avenue between Indiana Street and Bridge Street; Macy Street between Bridge Street and New High Street; and Sunset Boulevard between Alameda Street and Los Angeles Street and between North Main Street and Figueroa Street and establishing the same as Cesar E. Chavez Avenue” — passed Oct. 22, 1993, approved Oct. 29, 1993, effective Mar. 31, 1994 (Council File 93-0907)",
             "url": "https://cityclerk.lacity.org/onlinedocs/1993/93-0907_ORD_169111_03-03-1994.pdf"
+          },
+          {
+            "title": "Ordinance No. 1888 (New Series), changing five streets to Sunset Boulevard — adopted Oct. 23, 1893, approved Oct. 26, published Oct. 29, 1893",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18931029.1.11"
+          },
+          {
+            "title": "L.A. Street Names: Sunset Boulevard — Harvey H. Wilcox's July 1887 advertisement, “Look out for Hollywood, at Cahuenga Pass, on Sunset Boulevard”, and the street “gradually crept eastward, swallowing up streets with names like Bread, Short, Elysian, and Marchessault until terminating in 1904 in what is now Chinatown”",
+            "url": "https://lastreetnames.com/street/sunset-boulevard/"
           }
         ],
         "minLng": -118.241,
@@ -27680,7 +26858,7 @@ const STREET_DATA = {
         "to": "Broadway"
       },
       {
-        "label": "beyond Broadway (Bellevue Ave)",
+        "label": "beyond Broadway (Sunset Blvd)",
         "name": "Cesar E Chavez Avenue",
         "entityId": "cesar-e-chavez-avenue",
         "namedAfter": "{{Cesar Chavez}} (1927–1993), labor leader who co-founded the United Farm Workers, once this stretch was folded into Cesar E Chavez Avenue",
@@ -27713,13 +26891,23 @@ const STREET_DATA = {
           },
           {
             "from": "?",
+            "until": "Oct. 1993",
+            "name": "Sunset Boulevard",
+            "entityId": "sunset-boulevard",
+            "formInForce": "Sunset Boulevard",
+            "how": "renaming",
+            "origin": "arrival on this stretch not directly documented — the Echo Park stretch is not part of the boulevard's own naming: Sunset began as a few blocks near Cahuenga Pass, advertised under that name by Hollywood's founder in July 1887, and crept east, taking Bellevue Avenue's line through Echo Park and reaching the Plaza by 1904. Nothing found says what the boulevard itself was named for",
+            "originLink": null
+          },
+          {
+            "from": "Oct. 1993",
             "until": null,
             "name": "Cesar E Chavez Avenue",
             "entityId": "cesar-e-chavez-avenue",
             "formInForce": "Cesar E Chavez Avenue",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 169111, Brooklyn, Macy and Sunset to Cesar E. Chavez Avenue {{(source)}}",
+            "originLink": "https://cityclerk.lacity.org/onlinedocs/1993/93-0907_ORD_169111_03-03-1994.pdf"
           }
         ],
         "note": "Macy Street through the Plaza and Chinatown until March 31, 1994, when Macy Street, Brooklyn Avenue (in Boyle Heights) and a new Sunset Boulevard connector were united under Chavez's name on his would-be 67th birthday, at Supervisor Gloria Molina's urging. In March 2026 a New York Times investigation reported that Chavez had sexually abused several women and minors, including UFW co-founder Dolores Huerta; California and Denver subsequently renamed the associated holiday.",
@@ -27728,7 +26916,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
         },
-        "knownFraction": 0.2,
+        "knownFraction": 0.39,
         "earliest": {
           "year": 1849,
           "kind": "exact"
@@ -27780,6 +26968,14 @@ const STREET_DATA = {
           {
             "title": "Ordinance No. 169111, “An Ordinance of the City of Los Angeles changing the names of Brooklyn Avenue between Indiana Street and Bridge Street; Macy Street between Bridge Street and New High Street; and Sunset Boulevard between Alameda Street and Los Angeles Street and between North Main Street and Figueroa Street and establishing the same as Cesar E. Chavez Avenue” — passed Oct. 22, 1993, approved Oct. 29, 1993, effective Mar. 31, 1994 (Council File 93-0907)",
             "url": "https://cityclerk.lacity.org/onlinedocs/1993/93-0907_ORD_169111_03-03-1994.pdf"
+          },
+          {
+            "title": "Ordinance No. 1888 (New Series), changing five streets to Sunset Boulevard — adopted Oct. 23, 1893, approved Oct. 26, published Oct. 29, 1893",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18931029.1.11"
+          },
+          {
+            "title": "L.A. Street Names: Sunset Boulevard — Harvey H. Wilcox's July 1887 advertisement, “Look out for Hollywood, at Cahuenga Pass, on Sunset Boulevard”, and the street “gradually crept eastward, swallowing up streets with names like Bread, Short, Elysian, and Marchessault until terminating in 1904 in what is now Chinatown”",
+            "url": "https://lastreetnames.com/street/sunset-boulevard/"
           }
         ],
         "minLng": -118.2402,
@@ -27793,13 +26989,34 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of",
+        "label": "part of (Sunset Blvd)",
         "name": "Cesar E Chavez Avenue",
         "entityId": "cesar-e-chavez-avenue",
-        "namedAfter": "{{Cesar Chavez}} (1927–1993), labor leader who co-founded the United Farm Workers — how and when this stretch joined Cesar E Chavez Avenue is not yet researched",
+        "namedAfter": "{{Cesar Chavez}} (1927–1993), labor leader who co-founded the United Farm Workers, once this stretch was folded into Cesar E Chavez Avenue",
         "namedAfterLink": "https://en.wikipedia.org/wiki/Cesar_Chavez",
         "planned": "not yet researched",
         "built": "not yet researched",
+        "nameHistory": [
+          {
+            "from": "?",
+            "until": "Oct. 1993",
+            "name": "Sunset Boulevard",
+            "entityId": "sunset-boulevard",
+            "formInForce": "Sunset Boulevard",
+            "origin": "arrival on this stretch not directly documented — the Echo Park stretch is not part of the boulevard's own naming: Sunset began as a few blocks near Cahuenga Pass, advertised under that name by Hollywood's founder in July 1887, and crept east, taking Bellevue Avenue's line through Echo Park and reaching the Plaza by 1904. Nothing found says what the boulevard itself was named for",
+            "originLink": null
+          },
+          {
+            "from": "Oct. 1993",
+            "until": null,
+            "name": "Cesar E Chavez Avenue",
+            "entityId": "cesar-e-chavez-avenue",
+            "formInForce": "Cesar E Chavez Avenue",
+            "how": "renaming",
+            "origin": "renamed per Ord. 169111, Brooklyn, Macy and Sunset to Cesar E. Chavez Avenue {{(source)}}",
+            "originLink": "https://cityclerk.lacity.org/onlinedocs/1993/93-0907_ORD_169111_03-03-1994.pdf"
+          }
+        ],
         "note": "Macy Street through the Plaza and Chinatown until March 31, 1994, when Macy Street, Brooklyn Avenue (in Boyle Heights) and a new Sunset Boulevard connector were united under Chavez's name on his would-be 67th birthday, at Supervisor Gloria Molina's urging. In March 2026 a New York Times investigation reported that Chavez had sexually abused several women and minors, including UFW co-founder Dolores Huerta; California and Denver subsequently renamed the associated holiday.",
         "attested": false,
         "absentAsOf": {
@@ -27809,6 +27026,7 @@ const STREET_DATA = {
         "absentYear": 1873,
         "categories": [
           "person",
+          "renamed",
           "basis-attested"
         ],
         "ancestors": [
@@ -27835,6 +27053,14 @@ const STREET_DATA = {
           {
             "title": "Ordinance No. 169111, “An Ordinance of the City of Los Angeles changing the names of Brooklyn Avenue between Indiana Street and Bridge Street; Macy Street between Bridge Street and New High Street; and Sunset Boulevard between Alameda Street and Los Angeles Street and between North Main Street and Figueroa Street and establishing the same as Cesar E. Chavez Avenue” — passed Oct. 22, 1993, approved Oct. 29, 1993, effective Mar. 31, 1994 (Council File 93-0907)",
             "url": "https://cityclerk.lacity.org/onlinedocs/1993/93-0907_ORD_169111_03-03-1994.pdf"
+          },
+          {
+            "title": "Ordinance No. 1888 (New Series), changing five streets to Sunset Boulevard — adopted Oct. 23, 1893, approved Oct. 26, published Oct. 29, 1893",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18931029.1.11"
+          },
+          {
+            "title": "L.A. Street Names: Sunset Boulevard — Harvey H. Wilcox's July 1887 advertisement, “Look out for Hollywood, at Cahuenga Pass, on Sunset Boulevard”, and the street “gradually crept eastward, swallowing up streets with names like Bread, Short, Elysian, and Marchessault until terminating in 1904 in what is now Chinatown”",
+            "url": "https://lastreetnames.com/street/sunset-boulevard/"
           }
         ],
         "minLng": -118.239,
@@ -28905,7 +28131,7 @@ const STREET_DATA = {
     "orientation": "EW",
     "segments": [
       {
-        "label": "beyond Belmont (State St)",
+        "label": "beyond Belmont (Pink St)",
         "name": "Colton Street",
         "entityId": "colton-st",
         "namedAfter": null,
@@ -28918,13 +28144,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1884",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "State Street",
             "entityId": "state-colton",
             "formInForce": "State Street",
             "how": "extension",
             "origin": "labeled “State Street” on the 1884 Glassell's Subdivision map {{(source)}} — no namesake documented",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-138.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Pink Street",
+            "entityId": "pink-st",
+            "formInForce": "Pink Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — lettered on Prudent Beaudry's Park tract in 1885 (documents/mr007-026-p2). Nothing found says who or what it was named for",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -28939,7 +28175,7 @@ const STREET_DATA = {
         ],
         "note": "Lettered on three tracts between 1908 and 1912 and still Colton Street today. It replaced State Street on the same ground: Edward Doheny's first oil well of 1892 is described as being at the corner of Patton and State, and at the corner of Colton and Patton. Nothing found says who or what Colton was.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.03,
         "earliest": {
           "year": 1884,
           "kind": "by"
@@ -28959,8 +28195,16 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-138.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Subdivision Map of Lot 8, Block 35, Hancock Survey (M.R. 5-69, Jan. 25, 1883)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
+          },
+          {
+            "title": "Map of the Park Tract, Los Angeles City, Cal. (M.R. 7-26, Jan. 1885)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
           },
           {
             "title": "Tract No. 365 (Dec. 1908)",
@@ -28977,7 +28221,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (State St)",
+        "label": "part of (Pink St)",
         "name": "Colton Street",
         "entityId": "colton-st",
         "namedAfter": null,
@@ -28990,13 +28234,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1883",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "State Street",
             "entityId": "state-colton",
             "formInForce": "State Street",
             "how": "origin",
             "origin": "labeled “STATE STREET” and “State Street” on the 1883 Lot 8, Block 35, Hancock Survey and the 1884 Glassell's Subdivision map {{(source)}} — no namesake documented",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Pink Street",
+            "entityId": "pink-st",
+            "formInForce": "Pink Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — lettered on Prudent Beaudry's Park tract in 1885 (documents/mr007-026-p2). Nothing found says who or what it was named for",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -29011,7 +28265,7 @@ const STREET_DATA = {
         ],
         "note": "Lettered on three tracts between 1908 and 1912 and still Colton Street today. It replaced State Street on the same ground: Edward Doheny's first oil well of 1892 is described as being at the corner of Patton and State, and at the corner of Colton and Patton. Nothing found says who or what Colton was.",
         "attested": true,
-        "knownFraction": 0.01,
+        "knownFraction": 0.03,
         "earliest": {
           "year": 1883,
           "kind": "by"
@@ -29033,6 +28287,14 @@ const STREET_DATA = {
           {
             "title": "Recorded map: Glassell's Subdivision of Lot No. 7 etc., Block 39, Hancock Survey No. 1, M.R. 6-138 (recorded Dec. 27, 1884 at request of A. Glassell) (identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-138.pdf"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Map of the Park Tract, Los Angeles City, Cal. (M.R. 7-26, Jan. 1885)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
           },
           {
             "title": "Tract No. 365 (Dec. 1908)",
@@ -29055,7 +28317,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "beyond Boylston (State St)",
+        "label": "beyond Boylston (Pink St)",
         "name": "Colton Street",
         "entityId": "colton-st",
         "namedAfter": null,
@@ -29068,13 +28330,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1883",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "State Street",
             "entityId": "state-colton",
             "formInForce": "State Street",
             "how": "origin",
             "origin": "labeled “STATE STREET” on the 1883 Lot 8, Block 35, Hancock Survey {{(source)}} — no namesake documented",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Pink Street",
+            "entityId": "pink-st",
+            "formInForce": "Pink Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — lettered on Prudent Beaudry's Park tract in 1885 (documents/mr007-026-p2). Nothing found says who or what it was named for",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "by 1908",
@@ -29089,7 +28361,7 @@ const STREET_DATA = {
         ],
         "note": "Lettered on three tracts between 1908 and 1912 and still Colton Street today. It replaced State Street on the same ground: Edward Doheny's first oil well of 1892 is described as being at the corner of Patton and State, and at the corner of Colton and Patton. Nothing found says who or what Colton was.",
         "attested": true,
-        "knownFraction": 0.67,
+        "knownFraction": 0.7,
         "earliest": {
           "year": 1883,
           "kind": "by"
@@ -29109,6 +28381,10 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Tract No. 365 (Dec. 1908; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0014/TR0014-097b.pdf"
           },
@@ -29119,6 +28395,10 @@ const STREET_DATA = {
           {
             "title": "Tract No. 2059 (identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0021/TR0021-136b.pdf"
+          },
+          {
+            "title": "Map of the Park Tract, Los Angeles City, Cal. (M.R. 7-26, Jan. 1885)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
           }
         ],
         "minLng": -118.2558,
@@ -29381,380 +28661,99 @@ const STREET_DATA = {
   },
   "Commercial Street": {
     "name": "Commercial Street",
-    "orientation": "EW",
-    "segments": [
+    "entityId": "commercial-street",
+    "namedAfter": "The businesses it was laid out for, once this stretch was folded into Commercial Street",
+    "namedAfterLink": null,
+    "planned": {
+      "text": "by 1869",
+      "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
+    },
+    "built": "not yet researched",
+    "nameHistory": [
       {
-        "label": "beyond Alameda (Sainsevain St)",
-        "name": "Commercial Street",
-        "entityId": "commercial-street",
-        "namedAfter": "The businesses it was laid out for, once this stretch was folded into Commercial Street",
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1869",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1869",
-            "until": "?",
-            "name": "Sainsevain Street",
-            "entityId": "sainsevain-street",
-            "formInForce": "Sainsevain Street",
-            "how": "origin",
-            "origin": "labeled “SAINSEVAIN STREET” and “Sainsevain Street” on the 1869 Aliso Tract and the 1869 Alanis Vineyard Tract {{(source)}} — The Sainsevain brothers, Pierre (1818–1904) and Jean Louis (1817–1889), nephews of Jean-Louis Vignes, who bought his El Aliso vineyard in 1859 and made the best-known wine in early Los Angeles",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-          },
-          {
-            "from": "?",
-            "until": null,
-            "name": "Commercial Street",
-            "entityId": "commercial-street",
-            "formInForce": "Commercial Street",
-            "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
-          }
-        ],
-        "note": "One of the oldest named streets in Los Angeles — in print by June 19, 1852, and on Kines's reading older in practice than Flower or Hope, which were drawn in 1849 but stayed paper streets for years. Nearly the whole corridor was erased in the twentieth century by Civic Center expansion and the Hollywood Freeway.",
-        "attested": true,
-        "absentAsOf": {
-          "text": "1849 (Hutton / Ord Survey)",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-073.pdf"
-        },
-        "knownFraction": 0,
-        "earliest": {
-          "year": 1869,
-          "kind": "by"
-        },
-        "absentYear": 1849,
-        "categories": [
-          "descriptive",
-          "renamed",
-          "basis-attested"
-        ],
-        "ancestors": [
-          "abstract",
-          "basis"
-        ],
-        "formerCategories": [
-          "person",
-          "landowner",
-          "foreign"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Commercial Street (“so called because it was set up for businesses”; in print in the Los Angeles Star, June 19, 1852)",
-            "url": "https://lastreetnames.com/street/commercial-street/"
-          },
-          {
-            "title": "Plan of the Subdivision of the Aliso Tract (M.R. 4-12, Jan. 1869; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-          },
-          {
-            "title": "Plan of the Subdivision of the Alanis Vineyard Tract (M.R. 2-526, May 5, 1869; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-526.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Sainsevain St., changed to Commercial St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          },
-          {
-            "title": "Frenchtown Confidential: The Incredible Sainsevain Brothers — “An 1868 map shows Sainsevain Street ran between Aliso and Commercial Streets, with Alameda and Vignes as cross streets… it appears that Sainsevain Street was realigned and incorporated into Commercial Street.”",
-            "url": "https://frenchtownconfidential.blogspot.com/2016/06/the-incredible-sainsevain-brothers.html"
-          }
-        ],
-        "maxLng": -118.2364,
-        "from": null,
-        "to": {
-          "px": [
-            101,
-            1101
-          ]
-        }
+        "from": "by 1869",
+        "until": "Apr. 1889",
+        "name": "Sainsevain Street",
+        "entityId": "sainsevain-street",
+        "formInForce": "Sainsevain Street",
+        "how": "origin",
+        "origin": "labeled “SAINSEVAIN STREET” and “Sainsevain Street” on the 1869 Aliso Tract and the 1869 Alanis Vineyard Tract {{(source)}} — The Sainsevain brothers, Pierre (1818–1904) and Jean Louis (1817–1889), nephews of Jean-Louis Vignes, who bought his El Aliso vineyard in 1859 and made the best-known wine in early Los Angeles",
+        "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
       },
       {
-        "label": "part of (Sainsevain St)",
+        "from": "Apr. 1889",
+        "until": null,
         "name": "Commercial Street",
         "entityId": "commercial-street",
-        "namedAfter": "The businesses it was laid out for, once this stretch was folded into Commercial Street",
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1869",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1869",
-            "until": "?",
-            "name": "Sainsevain Street",
-            "entityId": "sainsevain-street",
-            "formInForce": "Sainsevain Street",
-            "how": "origin",
-            "origin": "labeled “SAINSEVAIN STREET” and “Sainsevain Street” on the 1869 Aliso Tract and the 1869 Alanis Vineyard Tract {{(source)}} — The Sainsevain brothers, Pierre (1818–1904) and Jean Louis (1817–1889), nephews of Jean-Louis Vignes, who bought his El Aliso vineyard in 1859 and made the best-known wine in early Los Angeles",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-          },
-          {
-            "from": "by 1911",
-            "until": null,
-            "name": "Commercial Street",
-            "entityId": "commercial-street",
-            "formInForce": "Commercial Street",
-            "how": "renaming",
-            "origin": "labeled “COMMERCIAL ST.” on the 1911 Tract No. 1152 and the 1911 Tract No. 1153 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0018/TR0018-025a.pdf"
-          }
-        ],
-        "note": "One of the oldest named streets in Los Angeles — in print by June 19, 1852, and on Kines's reading older in practice than Flower or Hope, which were drawn in 1849 but stayed paper streets for years. Nearly the whole corridor was erased in the twentieth century by Civic Center expansion and the Hollywood Freeway.",
-        "attested": true,
-        "knownFraction": 0.65,
-        "earliest": {
-          "year": 1869,
-          "kind": "by"
-        },
-        "categories": [
-          "descriptive",
-          "renamed",
-          "basis-attested"
-        ],
-        "ancestors": [
-          "abstract",
-          "basis"
-        ],
-        "formerCategories": [
-          "person",
-          "landowner",
-          "foreign"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Commercial Street (“so called because it was set up for businesses”; in print in the Los Angeles Star, June 19, 1852)",
-            "url": "https://lastreetnames.com/street/commercial-street/"
-          },
-          {
-            "title": "Plan of the Subdivision of the Aliso Tract (M.R. 4-12, Jan. 1869; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-          },
-          {
-            "title": "Plan of the Subdivision of the Alanis Vineyard Tract (M.R. 2-526, May 5, 1869; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-526.pdf"
-          },
-          {
-            "title": "Tract No. 1152 (Jan. 1911; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0018/TR0018-025a.pdf"
-          },
-          {
-            "title": "Tract No. 1153 (Jan. 1911; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0018/TR0018-029a.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Sainsevain St., changed to Commercial St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          },
-          {
-            "title": "Frenchtown Confidential: The Incredible Sainsevain Brothers — “An 1868 map shows Sainsevain Street ran between Aliso and Commercial Streets, with Alameda and Vignes as cross streets… it appears that Sainsevain Street was realigned and incorporated into Commercial Street.”",
-            "url": "https://frenchtownconfidential.blogspot.com/2016/06/the-incredible-sainsevain-brothers.html"
-          }
-        ],
-        "minLng": -118.2364,
-        "maxLng": -118.2343,
-        "from": {
-          "px": [
-            101,
-            1101
-          ]
-        },
-        "to": {
-          "px": [
-            1006,
-            681
-          ]
-        }
+        "formInForce": "Commercial Street",
+        "how": "renaming",
+        "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+        "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+      }
+    ],
+    "note": "One of the oldest named streets in Los Angeles — in print by June 19, 1852, and on Kines's reading older in practice than Flower or Hope, which were drawn in 1849 but stayed paper streets for years. Nearly the whole corridor was erased in the twentieth century by Civic Center expansion and the Hollywood Freeway.",
+    "attested": true,
+    "absentAsOf": {
+      "text": "1849 (Hutton / Ord Survey)",
+      "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-073.pdf"
+    },
+    "knownFraction": 0.89,
+    "earliest": {
+      "year": 1869,
+      "kind": "by"
+    },
+    "absentYear": 1849,
+    "categories": [
+      "descriptive",
+      "renamed",
+      "basis-attested"
+    ],
+    "ancestors": [
+      "abstract",
+      "basis"
+    ],
+    "formerCategories": [
+      "person",
+      "landowner",
+      "foreign"
+    ],
+    "disputed": false,
+    "sources": [
+      {
+        "title": "L.A. Street Names: Commercial Street (“so called because it was set up for businesses”; in print in the Los Angeles Star, June 19, 1852)",
+        "url": "https://lastreetnames.com/street/commercial-street/"
       },
       {
-        "label": "part of (Sainsevain St)",
-        "name": "Commercial Street",
-        "entityId": "commercial-street",
-        "namedAfter": "The businesses it was laid out for, once this stretch was folded into Commercial Street",
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1869",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1869",
-            "until": "?",
-            "name": "Sainsevain Street",
-            "entityId": "sainsevain-street",
-            "formInForce": "Sainsevain Street",
-            "how": "origin",
-            "origin": "labeled “SAINSEVAIN STREET” and “Sainsevain Street” on the 1869 Aliso Tract and the 1869 Alanis Vineyard Tract {{(source)}} — The Sainsevain brothers, Pierre (1818–1904) and Jean Louis (1817–1889), nephews of Jean-Louis Vignes, who bought his El Aliso vineyard in 1859 and made the best-known wine in early Los Angeles",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-          },
-          {
-            "from": "?",
-            "until": null,
-            "name": "Commercial Street",
-            "entityId": "commercial-street",
-            "formInForce": "Commercial Street",
-            "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
-          }
-        ],
-        "note": "One of the oldest named streets in Los Angeles — in print by June 19, 1852, and on Kines's reading older in practice than Flower or Hope, which were drawn in 1849 but stayed paper streets for years. Nearly the whole corridor was erased in the twentieth century by Civic Center expansion and the Hollywood Freeway.",
-        "attested": true,
-        "knownFraction": 0,
-        "earliest": {
-          "year": 1869,
-          "kind": "by"
-        },
-        "categories": [
-          "descriptive",
-          "renamed",
-          "basis-attested"
-        ],
-        "ancestors": [
-          "abstract",
-          "basis"
-        ],
-        "formerCategories": [
-          "person",
-          "landowner",
-          "foreign"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Commercial Street (“so called because it was set up for businesses”; in print in the Los Angeles Star, June 19, 1852)",
-            "url": "https://lastreetnames.com/street/commercial-street/"
-          },
-          {
-            "title": "Plan of the Subdivision of the Aliso Tract (M.R. 4-12, Jan. 1869; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-          },
-          {
-            "title": "Plan of the Subdivision of the Alanis Vineyard Tract (M.R. 2-526, May 5, 1869; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-526.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Sainsevain St., changed to Commercial St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          },
-          {
-            "title": "Frenchtown Confidential: The Incredible Sainsevain Brothers — “An 1868 map shows Sainsevain Street ran between Aliso and Commercial Streets, with Alameda and Vignes as cross streets… it appears that Sainsevain Street was realigned and incorporated into Commercial Street.”",
-            "url": "https://frenchtownconfidential.blogspot.com/2016/06/the-incredible-sainsevain-brothers.html"
-          }
-        ],
-        "minLng": -118.2343,
-        "maxLng": -118.2334,
-        "from": {
-          "px": [
-            1006,
-            681
-          ]
-        },
-        "to": {
-          "px": [
-            425,
-            844
-          ]
-        }
+        "title": "Plan of the Subdivision of the Aliso Tract (M.R. 4-12, Jan. 1869; identified by map alignment, not a lot-level record)",
+        "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
       },
       {
-        "label": "part of (Sainsevain St)",
-        "name": "Commercial Street",
-        "entityId": "commercial-street",
-        "namedAfter": "The businesses it was laid out for, once this stretch was folded into Commercial Street",
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1869",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1869",
-            "until": "?",
-            "name": "Sainsevain Street",
-            "entityId": "sainsevain-street",
-            "formInForce": "Sainsevain Street",
-            "how": "origin",
-            "origin": "labeled “SAINSEVAIN STREET” and “Sainsevain Street” on the 1869 Aliso Tract and the 1869 Alanis Vineyard Tract {{(source)}} — The Sainsevain brothers, Pierre (1818–1904) and Jean Louis (1817–1889), nephews of Jean-Louis Vignes, who bought his El Aliso vineyard in 1859 and made the best-known wine in early Los Angeles",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-          },
-          {
-            "from": "by 1936",
-            "until": null,
-            "name": "Commercial Street",
-            "entityId": "commercial-street",
-            "formInForce": "Commercial Street",
-            "how": "renaming",
-            "origin": "labeled “COMMERCIAL STREET” on the 1936 Tract No. 11189 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0201/TR0201-001-p2.pdf"
-          }
-        ],
-        "note": "One of the oldest named streets in Los Angeles — in print by June 19, 1852, and on Kines's reading older in practice than Flower or Hope, which were drawn in 1849 but stayed paper streets for years. Nearly the whole corridor was erased in the twentieth century by Civic Center expansion and the Hollywood Freeway.",
-        "attested": true,
-        "knownFraction": 0.51,
-        "earliest": {
-          "year": 1869,
-          "kind": "by"
-        },
-        "categories": [
-          "descriptive",
-          "renamed",
-          "basis-attested"
-        ],
-        "ancestors": [
-          "abstract",
-          "basis"
-        ],
-        "formerCategories": [
-          "person",
-          "landowner",
-          "foreign"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Commercial Street (“so called because it was set up for businesses”; in print in the Los Angeles Star, June 19, 1852)",
-            "url": "https://lastreetnames.com/street/commercial-street/"
-          },
-          {
-            "title": "Plan of the Subdivision of the Aliso Tract (M.R. 4-12, Jan. 1869; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-          },
-          {
-            "title": "Plan of the Subdivision of the Alanis Vineyard Tract (M.R. 2-526, May 5, 1869; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-526.pdf"
-          },
-          {
-            "title": "Tract No. 11189 (May 1936; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0201/TR0201-001-p2.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Sainsevain St., changed to Commercial St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          },
-          {
-            "title": "Frenchtown Confidential: The Incredible Sainsevain Brothers — “An 1868 map shows Sainsevain Street ran between Aliso and Commercial Streets, with Alameda and Vignes as cross streets… it appears that Sainsevain Street was realigned and incorporated into Commercial Street.”",
-            "url": "https://frenchtownconfidential.blogspot.com/2016/06/the-incredible-sainsevain-brothers.html"
-          }
-        ],
-        "minLng": -118.2334,
-        "from": {
-          "px": [
-            425,
-            844
-          ]
-        },
-        "to": null
+        "title": "Plan of the Subdivision of the Alanis Vineyard Tract (M.R. 2-526, May 5, 1869; identified by map alignment, not a lot-level record)",
+        "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-526.pdf"
+      },
+      {
+        "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+        "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+      },
+      {
+        "title": "Tract No. 1152 (Jan. 1911; identified by map alignment, not a lot-level record)",
+        "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0018/TR0018-025a.pdf"
+      },
+      {
+        "title": "Tract No. 1153 (Jan. 1911; identified by map alignment, not a lot-level record)",
+        "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0018/TR0018-029a.pdf"
+      },
+      {
+        "title": "Tract No. 11189 (May 1936; identified by map alignment, not a lot-level record)",
+        "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0201/TR0201-001-p2.pdf"
+      },
+      {
+        "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Sainsevain St., changed to Commercial St.”",
+        "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
+      },
+      {
+        "title": "Frenchtown Confidential: The Incredible Sainsevain Brothers — “An 1868 map shows Sainsevain Street ran between Aliso and Commercial Streets, with Alameda and Vignes as cross streets… it appears that Sainsevain Street was realigned and incorporated into Commercial Street.”",
+        "url": "https://frenchtownconfidential.blogspot.com/2016/06/the-incredible-sainsevain-brothers.html"
       }
     ]
   },
@@ -30343,7 +29342,7 @@ const STREET_DATA = {
     "orientation": "NS",
     "segments": [
       {
-        "label": "part of (Stanford Ave)",
+        "label": "beyond 3rd (Stanford Ave)",
         "name": "Crocker Street",
         "entityId": "crocker-street",
         "namedAfter": "{{Charles Crocker}} (1822–1888), Southern Pacific executive and one of the “Big Four” financiers of the Central Pacific, once this stretch was folded into Crocker Street",
@@ -30356,7 +29355,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Stanford Avenue",
             "entityId": "stanford-ave",
             "formInForce": "Stanford Avenue",
@@ -30364,14 +29363,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR030/MR030-009.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
             "until": null,
             "name": "Crocker Street",
             "entityId": "crocker-street",
             "formInForce": "Crocker Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "The third of the Southern Pacific names on Joseph Wolfskill's subdivided orchard, after Towne and Stanford — though this one arrived later than the other two, when the street platted “Stanford Avenue” in 1887 gave that name up and took Crocker's instead.",
@@ -30380,7 +29379,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0,
+        "knownFraction": 0.79,
         "earliest": {
           "year": 1887,
           "kind": "by"
@@ -30439,7 +29438,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "1887",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Stanford Avenue",
             "entityId": "stanford-ave",
             "formInForce": "Stanford Avenue",
@@ -30448,14 +29447,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR030/MR030-009.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
             "until": null,
             "name": "Crocker Street",
             "entityId": "crocker-street",
             "formInForce": "Crocker Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "The third of the Southern Pacific names on Joseph Wolfskill's subdivided orchard, after Towne and Stanford — though this one arrived later than the other two, when the street platted “Stanford Avenue” in 1887 gave that name up and took Crocker's instead.",
@@ -30464,7 +29463,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.21,
+        "knownFraction": 1,
         "earliest": {
           "year": 1887,
           "kind": "exact"
@@ -30516,7 +29515,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (original Crocker St)",
+        "label": "part of (Stanford Ave)",
         "name": "Crocker Street",
         "entityId": "crocker-street",
         "namedAfter": "{{Charles Crocker}} (1822–1888), Southern Pacific executive and one of the “Big Four” financiers of the Central Pacific",
@@ -30528,14 +29527,23 @@ const STREET_DATA = {
         "built": "not yet researched",
         "nameHistory": [
           {
-            "from": "by 1897",
+            "from": "?",
+            "until": "Apr. 1889",
+            "name": "Stanford Avenue",
+            "entityId": "stanford-ave",
+            "formInForce": "Stanford Avenue",
+            "origin": "arrival on this stretch not directly documented — {{Leland Stanford}} (1824–1893), president of the Southern Pacific Railroad and governor of California 1862–1863",
+            "originLink": "https://en.wikipedia.org/wiki/Leland_Stanford"
+          },
+          {
+            "from": "Apr. 1889",
             "until": null,
             "name": "Crocker Street",
             "entityId": "crocker-street",
             "formInForce": "Crocker Street",
             "how": "origin",
-            "origin": "labeled “CROCKER STREET” on the 1897 Wilde and Strong Subdivision {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR066/MR066-064.pdf"
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "The third of the Southern Pacific names on Joseph Wolfskill's subdivided orchard, after Towne and Stanford — though this one arrived later than the other two, when the street platted “Stanford Avenue” in 1887 gave that name up and took Crocker's instead.",
@@ -30544,7 +29552,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.73,
+        "knownFraction": 0.78,
         "earliest": {
           "year": 1897,
           "kind": "by"
@@ -30553,10 +29561,17 @@ const STREET_DATA = {
         "categories": [
           "person",
           "alive",
+          "renamed",
           "basis-pattern"
         ],
         "ancestors": [
           "basis"
+        ],
+        "formerCategories": [
+          "person",
+          "politician",
+          "alive",
+          "governor"
         ],
         "disputed": false,
         "sources": [
@@ -30565,12 +29580,16 @@ const STREET_DATA = {
             "url": "https://lastreetnames.com/street/towne-avenue-dtla/"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Map of Wilde and Strong's Subdivision of the Frank Sabichi Tract (M.R. 66-64, Sept. 21, 1897; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR066/MR066-064.pdf"
           },
           {
-            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+            "title": "Map of the Wolfskill Orchard Tract situated in the City of Los Angeles Cal. (sheet 2, M.R. 30-10, Aug. 1887)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR030/MR030-009.pdf"
           }
         ],
         "minLat": 34.0385,
@@ -30589,10 +29608,10 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "beyond 8th",
+        "label": "beyond 8th (Stanford Ave)",
         "name": "Crocker Street",
         "entityId": "crocker-street",
-        "namedAfter": "{{Charles Crocker}} (1822–1888), Southern Pacific executive and one of the “Big Four” financiers of the Central Pacific, extended onto this stretch",
+        "namedAfter": "{{Charles Crocker}} (1822–1888), Southern Pacific executive and one of the “Big Four” financiers of the Central Pacific, once this stretch was folded into Crocker Street",
         "namedAfterLink": "https://en.wikipedia.org/wiki/Charles_Crocker",
         "planned": {
           "text": "by 1907",
@@ -30601,19 +29620,28 @@ const STREET_DATA = {
         "built": "not yet researched",
         "nameHistory": [
           {
-            "from": "by 1907",
+            "from": "?",
+            "until": "Apr. 1889",
+            "name": "Stanford Avenue",
+            "entityId": "stanford-ave",
+            "formInForce": "Stanford Avenue",
+            "origin": "arrival on this stretch not directly documented — {{Leland Stanford}} (1824–1893), president of the Southern Pacific Railroad and governor of California 1862–1863",
+            "originLink": "https://en.wikipedia.org/wiki/Leland_Stanford"
+          },
+          {
+            "from": "Apr. 1889",
             "until": null,
             "name": "Crocker Street",
             "entityId": "crocker-street",
             "formInForce": "Crocker Street",
-            "how": "extension",
-            "origin": "labeled “CROCKER ST” on the 1907 Ulm Tract {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0013/TR0013-048.pdf"
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "The third of the Southern Pacific names on Joseph Wolfskill's subdivided orchard, after Towne and Stanford — though this one arrived later than the other two, when the street platted “Stanford Avenue” in 1887 gave that name up and took Crocker's instead.",
         "attested": true,
-        "knownFraction": 0.68,
+        "knownFraction": 0.78,
         "earliest": {
           "year": 1907,
           "kind": "by"
@@ -30621,10 +29649,17 @@ const STREET_DATA = {
         "categories": [
           "person",
           "alive",
+          "renamed",
           "basis-pattern"
         ],
         "ancestors": [
           "basis"
+        ],
+        "formerCategories": [
+          "person",
+          "politician",
+          "alive",
+          "governor"
         ],
         "disputed": false,
         "sources": [
@@ -30633,12 +29668,16 @@ const STREET_DATA = {
             "url": "https://lastreetnames.com/street/towne-avenue-dtla/"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Map of the Ulm Tract (Oct. 4, 1907; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0013/TR0013-048.pdf"
           },
           {
-            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+            "title": "Map of the Wolfskill Orchard Tract situated in the City of Los Angeles Cal. (sheet 2, M.R. 30-10, Aug. 1887)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR030/MR030-009.pdf"
           }
         ],
         "minLat": 34.0378,
@@ -30861,7 +29900,7 @@ const STREET_DATA = {
     "orientation": "NS",
     "segments": [
       {
-        "label": "part of (Western Ave)",
+        "label": "part of (Arnold St)",
         "name": "Crown Hill Avenue",
         "entityId": "crown-hill-ave",
         "namedAfter": "Not documented, but plainly {{Crown Hill}} itself, once this stretch was folded into Crown Hill Avenue",
@@ -30891,6 +29930,26 @@ const STREET_DATA = {
             "how": "renaming",
             "origin": "labeled “Western Ave” on the 1886 J. W. Ellis' Subdivision {{(source)}} — The west side of the Colina Park tract, which this street bounded",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-088.pdf"
+          },
+          {
+            "from": "?",
+            "until": "Apr. 1889",
+            "name": "Arch Street",
+            "entityId": "arch-st",
+            "formInForce": "Arch Street",
+            "how": "renaming",
+            "origin": "arrival on this stretch not directly documented — lettered on Colina Park in Nov. 1885 (documents/mr007-036-p2), along what is now Crown Hill Avenue. Nothing found says who or what it was named for",
+            "originLink": null
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Arnold Street",
+            "entityId": "arnold",
+            "formInForce": "Arnold Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — namesake untraced",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -30942,6 +30001,14 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-088.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
+          },
+          {
             "title": "Plat of \"Crownwood\" (Dec. 10, 1909)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0015/TR0015-166a.pdf"
           }
@@ -30956,7 +30023,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Arch St)",
+        "label": "part of (Arnold St)",
         "name": "Crown Hill Avenue",
         "entityId": "crown-hill-ave",
         "namedAfter": "Not documented, but plainly {{Crown Hill}} itself, once this stretch was folded into Crown Hill Avenue",
@@ -30969,13 +30036,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1885",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Arch Street",
             "entityId": "arch-st",
             "formInForce": "Arch Street",
             "how": "origin",
             "origin": "labeled “Arch St” on the 1885 Colina Park {{(source)}} — lettered on Colina Park in Nov. 1885 (documents/mr007-036-p2), along what is now Crown Hill Avenue. Nothing found says who or what it was named for",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-036.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Arnold Street",
+            "entityId": "arnold",
+            "formInForce": "Arnold Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — namesake untraced",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -30990,7 +30067,7 @@ const STREET_DATA = {
         ],
         "note": null,
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.02,
         "earliest": {
           "year": 1885,
           "kind": "by"
@@ -31013,6 +30090,14 @@ const STREET_DATA = {
           {
             "title": "Map of Colina Park, Los Angeles City, California (M.R. 7-36, Nov. 28, 1885; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-036.pdf"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
           },
           {
             "title": "Plat of \"Crownwood\" (Dec. 10, 1909)",
@@ -31035,7 +30120,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Arch St)",
+        "label": "part of (Arnold St)",
         "name": "Crown Hill Avenue",
         "entityId": "crown-hill-ave",
         "namedAfter": "Not documented, but plainly {{Crown Hill}} itself, once this stretch was folded into Crown Hill Avenue",
@@ -31048,13 +30133,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1885",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Arch Street",
             "entityId": "arch-st",
             "formInForce": "Arch Street",
             "how": "origin",
             "origin": "labeled “Arch St” on the 1885 Colina Park {{(source)}} — lettered on Colina Park in Nov. 1885 (documents/mr007-036-p2), along what is now Crown Hill Avenue. Nothing found says who or what it was named for",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-036.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Arnold Street",
+            "entityId": "arnold",
+            "formInForce": "Arnold Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — namesake untraced",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "by 1910",
@@ -31069,7 +30164,7 @@ const STREET_DATA = {
         ],
         "note": null,
         "attested": true,
-        "knownFraction": 0.66,
+        "knownFraction": 0.68,
         "earliest": {
           "year": 1885,
           "kind": "by"
@@ -31094,8 +30189,16 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-036.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Tract No. 754 (Feb. 21, 1910; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0015/TR0015-179a.pdf"
+          },
+          {
+            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
           },
           {
             "title": "Plat of \"Crownwood\" (Dec. 10, 1909)",
@@ -31118,7 +30221,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Arch St)",
+        "label": "part of (Arnold St)",
         "name": "Crown Hill Avenue",
         "entityId": "crown-hill-ave",
         "namedAfter": "Not documented, but plainly {{Crown Hill}} itself, once this stretch was folded into Crown Hill Avenue",
@@ -31131,13 +30234,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1885",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Arch Street",
             "entityId": "arch-st",
             "formInForce": "Arch Street",
             "how": "origin",
             "origin": "labeled “Arch St” on the 1885 Colina Park {{(source)}} — lettered on Colina Park in Nov. 1885 (documents/mr007-036-p2), along what is now Crown Hill Avenue. Nothing found says who or what it was named for",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-036.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Arnold Street",
+            "entityId": "arnold",
+            "formInForce": "Arnold Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — namesake untraced",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "by 1909",
@@ -31152,7 +30265,7 @@ const STREET_DATA = {
         ],
         "note": null,
         "attested": true,
-        "knownFraction": 0.66,
+        "knownFraction": 0.69,
         "earliest": {
           "year": 1885,
           "kind": "by"
@@ -31177,6 +30290,10 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-036.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Map of Day, Hinton and Mathes Resubdivision of Lots 1, 2, 3, 4, 5 and 6 and Included Alley of Block N, Colina Park (M.R. 37-78, Oct. 18, 1889; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR037/MR037-078.pdf"
           },
@@ -31187,6 +30304,10 @@ const STREET_DATA = {
           {
             "title": "Tract No. 754 (Feb. 21, 1910; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0015/TR0015-179a.pdf"
+          },
+          {
+            "title": "Plan of Subdivision B of Lot 8, Block 38, Hancock's Survey, the Property of P. Beaudry (M.R. 3-46, May 6, 1875)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
           }
         ],
         "maxLat": 34.06,
@@ -31286,7 +30407,7 @@ const STREET_DATA = {
     "nameHistory": [
       {
         "from": "by 1887",
-        "until": "?",
+        "until": "Apr. 1889",
         "name": "Warren Street",
         "entityId": "warren-st-arts-district",
         "formInForce": "Warren Street",
@@ -31295,19 +30416,19 @@ const STREET_DATA = {
         "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR013/MR013-091.pdf"
       },
       {
-        "from": "by 1913",
+        "from": "Apr. 1889",
         "until": null,
         "name": "Decatur Street",
         "entityId": "decatur-st",
         "formInForce": "Decatur Street",
         "how": "origin",
-        "origin": "labeled “DECATUR ST.” on the 1913 Tract No. 1836 {{(source)}}",
-        "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0023/TR0023-054c.pdf"
+        "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+        "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
       }
     ],
     "note": "Lettered on Tract No. 1836, recorded May 23, 1913 (documents/tr0023-054c), east of Alameda near 7th, and still Decatur Street today. The same corridor was lettered Warren Street on the E. B. Millar Tract of 1887, and the city council’s street-name committee proposed the change from Warren to Decatur in October 1888. Nothing found says who or what Decatur was.",
     "attested": true,
-    "knownFraction": 0.64,
+    "knownFraction": 0.79,
     "earliest": {
       "year": 1887,
       "kind": "by"
@@ -31331,12 +30452,12 @@ const STREET_DATA = {
         "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR013/MR013-091.pdf"
       },
       {
-        "title": "Tract No. 1836 (identified by map alignment, not a lot-level record)",
-        "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0023/TR0023-054c.pdf"
-      },
-      {
         "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
         "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+      },
+      {
+        "title": "Tract No. 1836 (identified by map alignment, not a lot-level record)",
+        "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0023/TR0023-054c.pdf"
       },
       {
         "title": "Los Angeles Herald, Feb. 5, 1887 — “For Sale. The E. B. Millar Property”, 26 lots bounded by Seventh Street, Alameda St. and Lemon St., “first-class vineyard”, “Just near the famous Wolfskill Orchard”; agents Byram & Poindexter, 27 W. First St.",
@@ -31357,7 +30478,7 @@ const STREET_DATA = {
     "nameHistory": [
       {
         "from": "by 1884",
-        "until": "?",
+        "until": "Apr. 1889",
         "name": "Virginia Street",
         "entityId": "virginia-conv-center",
         "formInForce": "Virginia Street",
@@ -31366,19 +30487,19 @@ const STREET_DATA = {
         "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-431.pdf"
       },
       {
-        "from": "by 1915",
+        "from": "Apr. 1889",
         "until": null,
         "name": "Delong Street",
         "entityId": "delong-street",
         "formInForce": "Delong Street",
         "how": "origin",
-        "origin": "labeled “Delong Street” on the 1915 Whiffen Tract {{(source)}}",
-        "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0030/TR0030-086.pdf"
+        "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+        "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
       }
     ],
     "note": "It replaced Virginia Street on this ground, between 16th Street — now Venice Boulevard — and Pico. Most of it is under the Los Angeles Convention Center. Nothing found says who De Long was.",
     "attested": true,
-    "knownFraction": 0.64,
+    "knownFraction": 0.81,
     "earliest": {
       "year": 1884,
       "kind": "by"
@@ -31412,12 +30533,12 @@ const STREET_DATA = {
         "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-077.pdf"
       },
       {
-        "title": "Map of Whiffen Tract (Oct. 1915; identified by map alignment, not a lot-level record)",
-        "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0030/TR0030-086.pdf"
-      },
-      {
         "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
         "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+      },
+      {
+        "title": "Map of Whiffen Tract (Oct. 1915; identified by map alignment, not a lot-level record)",
+        "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0030/TR0030-086.pdf"
       },
       {
         "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list, which disposes of all four of the city’s Virginias at once: Boyle Heights keeps the name, the SE one becomes Lion Street, “Virginia St., in SW. part of city, changed to Rouland St.”, and the W one becomes Toluca Street",
@@ -31856,7 +30977,7 @@ const STREET_DATA = {
     "orientation": "EW",
     "segments": [
       {
-        "label": "part of (Commercial St)",
+        "label": "beyond Garey (Commercial St)",
         "name": "Ducommun Street",
         "entityId": "ducommun",
         "namedAfter": "{{Charles Louis Ducommun}} (1820–1896), the watchmaker turned general merchant who had a mansion on this street — French-born, Swiss-raised, and in business in Los Angeles from 1849",
@@ -31878,7 +30999,7 @@ const STREET_DATA = {
           },
           {
             "from": "by 1869",
-            "until": "?",
+            "until": "July 1883",
             "name": "Commercial Street",
             "entityId": "commercial-street",
             "formInForce": "Commercial Street",
@@ -31887,19 +31008,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-526.pdf"
           },
           {
-            "from": "by 1908",
+            "from": "July 1883",
             "until": null,
             "name": "Ducommun Street",
             "entityId": "ducommun",
             "formInForce": "Ducommun Street",
             "how": "origin",
-            "origin": "labeled “Ducommun ST.” and “DUCOMMUN STREET” on the 1908 Tract No. 320, the 1923 Tract No. 8011 and the 1924 Tract No. 8701 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0014/TR0014-111b.pdf"
+            "origin": "renamed per Ord. 92, Commercial street named Ducommun {{(source)}}",
+            "originLink": "https://link.gale.com/apps/doc/DT0102876584/MMLP?u=uclosangeles&sid=bookmark-MMLP"
           }
         ],
         "note": "Named by 1875 for the merchant who lived on it. Ducommun's store sold hardware, guns, eyeglasses, stationery and much else; his sons carried the firm on into metal supply, and Ducommun Inc. is often called California's oldest company. He was also an original stockholder and director of the Los Angeles City Water Works.",
         "attested": true,
-        "knownFraction": 0.67,
+        "knownFraction": 0.89,
         "earliest": {
           "year": 1869,
           "kind": "by"
@@ -31940,130 +31061,14 @@ const STREET_DATA = {
           {
             "title": "Plan of the Subdivision of the Alanis Vineyard Tract (M.R. 2-526, May 5, 1869; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-526.pdf"
-          },
-          {
-            "title": "Tract No. 320 (Nov. 1908; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0014/TR0014-111b.pdf"
-          },
-          {
-            "title": "Tract No. 8011 (Nov. 1923; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0100/TR0100-025.pdf"
-          },
-          {
-            "title": "Tract No. 8701 (Sept. 1924; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0110/TR0110-048.pdf"
           },
           {
             "title": "Ordinance No. 92 (Robinson series), “An Ordinance fixing the name of Ducommun street” — adopted July 28, 1883, approved July 30, published Aug. 1, 1883",
             "url": "https://link.gale.com/apps/doc/DT0102876584/MMLP?u=uclosangeles&sid=bookmark-MMLP"
           },
           {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Sainsevain St., changed to Commercial St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          },
-          {
-            "title": "Frenchtown Confidential: The Incredible Sainsevain Brothers — “An 1868 map shows Sainsevain Street ran between Aliso and Commercial Streets, with Alameda and Vignes as cross streets… it appears that Sainsevain Street was realigned and incorporated into Commercial Street.”",
-            "url": "https://frenchtownconfidential.blogspot.com/2016/06/the-incredible-sainsevain-brothers.html"
-          },
-          {
-            "title": "L.A. Street Names: Commercial Street (“so called because it was set up for businesses”; in print in the Los Angeles Star, June 19, 1852)",
-            "url": "https://lastreetnames.com/street/commercial-street/"
-          }
-        ],
-        "maxLng": -118.2364,
-        "from": null,
-        "to": {
-          "px": [
-            768,
-            691
-          ]
-        }
-      },
-      {
-        "label": "beyond Garey (Commercial St)",
-        "name": "Ducommun Street",
-        "entityId": "ducommun",
-        "namedAfter": "{{Charles Louis Ducommun}} (1820–1896), the watchmaker turned general merchant who had a mansion on this street, once this stretch was folded into Ducommun Street",
-        "namedAfterLink": "https://en.wikipedia.org/wiki/Ducommun",
-        "planned": {
-          "text": "by 1869",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1869",
-            "until": "?",
-            "name": "Sainsevain Street",
-            "entityId": "sainsevain-street",
-            "formInForce": "Sainsevain Street",
-            "origin": "labeled “Sainsevain Street” on the 1869 Aliso Tract {{(source)}} — The Sainsevain brothers, Pierre (1818–1904) and Jean Louis (1817–1889), nephews of Jean-Louis Vignes, who bought his El Aliso vineyard in 1859 and made the best-known wine in early Los Angeles",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-          },
-          {
-            "from": "by 1869",
-            "until": "?",
-            "name": "Commercial Street",
-            "entityId": "commercial-street",
-            "formInForce": "Commercial Street",
-            "how": "origin",
-            "origin": "labeled “Commercial Street” on the 1869 Alanis Vineyard Tract {{(source)}} — The businesses it was laid out for",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-526.pdf"
-          },
-          {
-            "from": "by 1911",
-            "until": null,
-            "name": "Ducommun Street",
-            "entityId": "ducommun",
-            "formInForce": "Ducommun Street",
-            "how": "renaming",
-            "origin": "labeled “DUCOMMUN ST.” and “DUCOMMUN STREET” on the 1911 Tract No. 1152, the 1911 Tract No. 1153, the 1923 Tract No. 8011 and the 1924 Tract No. 8701 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0018/TR0018-025a.pdf"
-          }
-        ],
-        "note": "Named by 1875 for the merchant who lived on it. Ducommun's store sold hardware, guns, eyeglasses, stationery and much else; his sons carried the firm on into metal supply, and Ducommun Inc. is often called California's oldest company. He was also an original stockholder and director of the Los Angeles City Water Works.",
-        "attested": true,
-        "knownFraction": 0.65,
-        "earliest": {
-          "year": 1869,
-          "kind": "by"
-        },
-        "categories": [
-          "person",
-          "landowner",
-          "foreign",
-          "renamed",
-          "basis-attested"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "formerCategories": [
-          "person",
-          "landowner",
-          "foreign",
-          "descriptive"
-        ],
-        "formerAncestors": [
-          "abstract"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Ducommun Street — “This street, named by 1875, honors Charles Louis Ducommun (1820-1896), who had a mansion here… in 1849, Ducommun set up a watchmaking and jewelry shop here and soon expanded it into a general store”",
-            "url": "https://lastreetnames.com/street/ducommun-street/"
-          },
-          {
-            "title": "Water and Power Associates: Early Ducommun Yard — “Mr. Chas. Ducommun, for whom this street was named, was one of the original stockholders and a director of the Los Angeles City Water Works”",
-            "url": "https://waterandpower.org/museum/Early_Ducommun_Yard.html"
-          },
-          {
-            "title": "Plan of the Subdivision of the Aliso Tract (M.R. 4-12, Jan. 1869; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR004/MR004-012.pdf"
-          },
-          {
-            "title": "Plan of the Subdivision of the Alanis Vineyard Tract (M.R. 2-526, May 5, 1869; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-526.pdf"
+            "title": "Tract No. 320 (Nov. 1908; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0014/TR0014-111b.pdf"
           },
           {
             "title": "Tract No. 1152 (Jan. 1911; identified by map alignment, not a lot-level record)",
@@ -32082,10 +31087,6 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0110/TR0110-048.pdf"
           },
           {
-            "title": "Ordinance No. 92 (Robinson series), “An Ordinance fixing the name of Ducommun street” — adopted July 28, 1883, approved July 30, published Aug. 1, 1883",
-            "url": "https://link.gale.com/apps/doc/DT0102876584/MMLP?u=uclosangeles&sid=bookmark-MMLP"
-          },
-          {
             "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Sainsevain St., changed to Commercial St.”",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
           },
@@ -32098,14 +31099,8 @@ const STREET_DATA = {
             "url": "https://lastreetnames.com/street/commercial-street/"
           }
         ],
-        "minLng": -118.2364,
         "maxLng": -118.2342,
-        "from": {
-          "px": [
-            768,
-            691
-          ]
-        },
+        "from": null,
         "to": "Garey Street"
       },
       {
@@ -32512,7 +31507,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "New Cincinnati Street",
             "entityId": "new-cincinnati-st",
             "formInForce": "New Cincinnati Street",
@@ -32521,19 +31516,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR012/MR012-025.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
             "until": null,
             "name": "Edgeware Road",
             "entityId": "edgeware",
             "formInForce": "Edgeware Road",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "One of the two loop roads around the crescent hills of Angeleno Heights, laid out by Hall and Stilson in 1886. It later absorbed Kern Street on its northern arm and New Cincinnati Street on its southern one.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -32556,6 +31551,10 @@ const STREET_DATA = {
           {
             "title": "Map of Blocks 23, 24 and 25, Angeleno Heights, Los Angeles, Cal. (M.R. 12-25, Nov. 24, 1886; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR012/MR012-025.pdf"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "title": "Ordinance No. 381, “An Ordinance changing the name of a portion of New Cincinnati street” — adopted by the Council of the City of Los Angeles Mar. 12, 1888, approved Mar. 19, published Mar. 21, 1888; printed in Freeman G. Teed, comp., Charter and Compiled Ordinances and Resolutions of the City of Los Angeles, Vol. IV (1889), p. 168",
@@ -32634,6 +31633,10 @@ const STREET_DATA = {
           {
             "title": "Ordinance No. 381, “An Ordinance changing the name of a portion of New Cincinnati street” — adopted by the Council of the City of Los Angeles Mar. 12, 1888, approved Mar. 19, published Mar. 21, 1888; printed in Freeman G. Teed, comp., Charter and Compiled Ordinances and Resolutions of the City of Los Angeles, Vol. IV (1889), p. 168",
             "url": "https://link.gale.com/apps/doc/DT0106634468/MMLP?u=uclosangeles"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "minLat": 34.0663,
@@ -36193,7 +35196,7 @@ const STREET_DATA = {
         "label": "part of (Nevada St)",
         "name": "Georgia Street",
         "entityId": "georgia-bell",
-        "namedAfter": "Georgia Herrick Bell (1845–1899), wife of {{Major Horace Bell}}, on whose land the street was laid out",
+        "namedAfter": "Georgia Herrick Bell (1845–1899), wife of {{Major Horace Bell}}, on whose land the street was laid out, once this stretch was folded into Georgia Street",
         "namedAfterLink": "https://en.wikipedia.org/wiki/Horace_Bell",
         "planned": {
           "text": "by 1886",
@@ -36203,7 +35206,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Nevada Street",
             "entityId": "nevada-1886",
             "formInForce": "Nevada Street",
@@ -36211,14 +35214,33 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-077.pdf"
           },
           {
-            "from": "by 1915",
+            "from": "Apr. 1889",
+            "until": "1889",
+            "name": "Georgia Street",
+            "entityId": "georgia-bell",
+            "formInForce": "Georgia Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — Georgia Herrick Bell (1845–1899), wife of Major Horace Bell, on whose land the street was laid out",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "from": "1889",
+            "until": "Feb. 1897",
+            "name": "Georgia Bell Street",
+            "entityId": "georgia-bell",
+            "formInForce": "Georgia Bell Street",
+            "origin": "this spelling attested from 1889 {{(source)}} — Georgia Herrick Bell (1845–1899), wife of Major Horace Bell, on whose land the street was laid out",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18970219.2.24"
+          },
+          {
+            "from": "Feb. 1897",
             "until": null,
             "name": "Georgia Street",
             "entityId": "georgia-bell",
             "formInForce": "Georgia Street",
-            "how": "origin",
-            "origin": "labeled “Georgia Street” on the 1915 Whiffen Tract {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0030/TR0030-086.pdf"
+            "how": "renaming",
+            "origin": "renamed — reviving a spelling the street had carried before —, per a newspaper report: the adoption of Ordinance No. 4093 {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18970224.1.4"
           }
         ],
         "note": null,
@@ -36227,7 +35249,7 @@ const STREET_DATA = {
           "text": "1884 (Wright's Subdivision)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-431.pdf"
         },
-        "knownFraction": 0.82,
+        "knownFraction": 0.99,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -36262,6 +35284,18 @@ const STREET_DATA = {
           {
             "title": "Map of the Harvey Tract, Los Angeles, Cal., the Property of Henry W. O'Melveny (M.R. 10-77, Aug. 1886; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-077.pdf"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Los Angeles Herald, Feb. 24, 1897, p. 4 — the council passes the street-naming ordinance as amended by the joint committee; the Georgia Bell–Nevada tangle is compromised by naming the street Georgia",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18970224.1.4"
+          },
+          {
+            "title": "Ordinance No. 4093 (N.S.), the Feb. 1897 citywide street renaming (adopted Feb. 23, signed Feb. 26, 1897; Ordinance Book IV p. 337 — full text pending; changes as reported in the Los Angeles Herald and the council minutes)",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18970224.2.20"
           },
           {
             "title": "Map of Whiffen Tract (Oct. 1915; identified by map alignment, not a lot-level record)",
@@ -36905,7 +35939,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1885",
-            "until": "?",
+            "until": "July 1895",
             "name": "Philadelphia Street",
             "entityId": "philadelphia-st",
             "formInForce": "Philadelphia Street",
@@ -36913,19 +35947,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-062.pdf"
           },
           {
-            "from": "?",
+            "from": "July 1895",
             "until": null,
             "name": "Grand Avenue",
             "entityId": "grand-ave",
             "formInForce": "Grand Avenue",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed, per a newspaper report: the 1895 Hoover Street rule and Grand Avenue {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18950702.1.5"
           }
         ],
         "note": "The name Charity Street's residents got instead, after petitioning to be rid of jokes about living on charity: the council voted on May 10, 1886 and the change was official on Feb. 15, 1887. They had first asked for “Pacific Avenue”, which was refused because a Pacific Street already existed. No source gives a reason for the word “Grand” beyond its being more pleasing than Charity. The name later grew: in 1895 the city attorney was instructed to draw an ordinance changing Philadelphia Street to Grand Avenue, on petition No. 639 of J. E. Fay et al. (documents/lah-1895-07-02).",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1885,
           "kind": "by"
@@ -36954,6 +35988,10 @@ const STREET_DATA = {
           {
             "title": "Map of a Portion of Los Angeles (M.R. 7-62, 1885; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-062.pdf"
+          },
+          {
+            "title": "Los Angeles Herald, July 2, 1895, p. 5 — Milton and Wheaton streets to become Hoover Street, with a standing rule for the west city line; and Philadelphia Street becomes Grand Avenue",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18950702.1.5"
           },
           {
             "title": "Map of the Park Tract, Los Angeles City, Cal. (M.R. 7-26, Jan. 1885)",
@@ -37038,7 +36076,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1885",
-            "until": "?",
+            "until": "July 1895",
             "name": "Philadelphia Street",
             "entityId": "philadelphia-st",
             "formInForce": "Philadelphia Street",
@@ -37047,19 +36085,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
           },
           {
-            "from": "?",
+            "from": "July 1895",
             "until": null,
             "name": "Grand Avenue",
             "entityId": "grand-ave",
             "formInForce": "Grand Avenue",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed, per a newspaper report: the 1895 Hoover Street rule and Grand Avenue {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18950702.1.5"
           }
         ],
         "note": "The name Charity Street's residents got instead, after petitioning to be rid of jokes about living on charity: the council voted on May 10, 1886 and the change was official on Feb. 15, 1887. They had first asked for “Pacific Avenue”, which was refused because a Pacific Street already existed. No source gives a reason for the word “Grand” beyond its being more pleasing than Charity. The name later grew: in 1895 the city attorney was instructed to draw an ordinance changing Philadelphia Street to Grand Avenue, on petition No. 639 of J. E. Fay et al. (documents/lah-1895-07-02).",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1885,
           "kind": "by"
@@ -37088,6 +36126,10 @@ const STREET_DATA = {
           {
             "title": "Map of the Park Tract, Los Angeles City, Cal. (M.R. 7-26, Jan. 1885; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
+          },
+          {
+            "title": "Los Angeles Herald, July 2, 1895, p. 5 — Milton and Wheaton streets to become Hoover Street, with a standing rule for the west city line; and Philadelphia Street becomes Grand Avenue",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18950702.1.5"
           },
           {
             "title": "Ordinance No. 286 (Old Series), “An Ordinance changing the name of Charity street to Grand avenue” — adopted by the Council of the City of Los Angeles February 15, 1887, approved February 21, published February 22, 1887; printed in Freeman G. Teed, comp., Compiled Ordinances and Resolutions of the City of Los Angeles, Vol. III (1887), p. 248",
@@ -37212,6 +36254,10 @@ const STREET_DATA = {
           {
             "title": "Ordinance No. 286 (Old Series), “An Ordinance changing the name of Charity street to Grand avenue” — adopted by the Council of the City of Los Angeles February 15, 1887, approved February 21, published February 22, 1887; printed in Freeman G. Teed, comp., Compiled Ordinances and Resolutions of the City of Los Angeles, Vol. III (1887), p. 248",
             "url": "https://link.gale.com/apps/doc/DT0106633769/MMLP?u=uclosangeles"
+          },
+          {
+            "title": "Los Angeles Herald, July 2, 1895, p. 5 — Milton and Wheaton streets to become Hoover Street, with a standing rule for the west city line; and Philadelphia Street becomes Grand Avenue",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18950702.1.5"
           },
           {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-67, Aug. 29, 1849)",
@@ -40320,7 +39366,7 @@ const STREET_DATA = {
     "orientation": "NS",
     "segments": [
       {
-        "label": "part of (Palm St)",
+        "label": "part of (Mimosa St)",
         "name": "Imperial Street",
         "entityId": "imperial-street",
         "namedAfter": null,
@@ -40333,13 +39379,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Palm Street",
             "entityId": "palm-st-arts-district",
             "formInForce": "Palm Street",
             "how": "origin",
             "origin": "labeled “Palm St” on the 1886 Goodwin Tract {{(source)}} — The palm, one of four tree names platted together on the Goodwin Tract in Oct. 1886 — Palm, Spruce, Tulip and Willow",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Mimosa Street",
+            "entityId": "mimosa-st",
+            "formInForce": "Mimosa Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — lettered on Tract No. 1687, recorded Apr. 15, 1912 (documents/tr0020-053b), along what is now Imperial Street, and already standing on the city map of 1903. “Mimosa” names three different plants in ordinary use — the sensitive plants of the genus Mimosa, the silk tree grown as an ornamental, and the florist's acacia — and nothing on the sheet or off it says which was meant",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -40358,7 +39414,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0,
+        "knownFraction": 0.02,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -40386,8 +39442,16 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Wikipedia: Arts District, Los Angeles",
             "url": "https://en.wikipedia.org/wiki/Arts_District,_Los_Angeles"
+          },
+          {
+            "title": "George Garrigues, What Ever Became of Those Old L.A. City Streets? — “Mimosa St., bet. E. 6th & Jesse St., is Imperial St.”",
+            "url": "https://stevemorse.org/census/changes/LosAngelesChanges2.htm"
           }
         ],
         "minLat": 34.0368,
@@ -40413,7 +39477,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Palm Street",
             "entityId": "palm-st-arts-district",
             "formInForce": "Palm Street",
@@ -40422,14 +39486,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
           },
           {
-            "from": "by 1912",
+            "from": "Apr. 1889",
             "until": "?",
             "name": "Mimosa Street",
             "entityId": "mimosa-st",
             "formInForce": "Mimosa Street",
             "how": "origin",
-            "origin": "labeled “MIMOSA ST.” on the 1912 Tract No. 1687 {{(source)}} — lettered on Tract No. 1687, recorded Apr. 15, 1912 (documents/tr0020-053b), along what is now Imperial Street, and already standing on the city map of 1903. “Mimosa” names three different plants in ordinary use — the sensitive plants of the genus Mimosa, the silk tree grown as an ornamental, and the florist's acacia — and nothing on the sheet or off it says which was meant",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0020/TR0020-053b.pdf"
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — lettered on Tract No. 1687, recorded Apr. 15, 1912 (documents/tr0020-053b), along what is now Imperial Street, and already standing on the city map of 1903. “Mimosa” names three different plants in ordinary use — the sensitive plants of the genus Mimosa, the silk tree grown as an ornamental, and the florist's acacia — and nothing on the sheet or off it says which was meant",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -40444,103 +39508,7 @@ const STREET_DATA = {
         ],
         "note": null,
         "attested": true,
-        "knownFraction": 0,
-        "earliest": {
-          "year": 1887,
-          "kind": "by"
-        },
-        "categories": [
-          "renamed",
-          "basis-none",
-          "searched-none",
-          "stub"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "formerCategories": [
-          "tree"
-        ],
-        "formerAncestors": [
-          "nature"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "Wingerter Tract (M.R. 15-52, Mar. 29, 1887; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
-          },
-          {
-            "title": "Tract No. 1687 (identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0020/TR0020-053b.pdf"
-          },
-          {
-            "title": "Plan of the Goodwin Tract (M.R. 11-42, Oct. 6, 1886)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
-          },
-          {
-            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
-          },
-          {
-            "title": "Wikipedia: Arts District, Los Angeles",
-            "url": "https://en.wikipedia.org/wiki/Arts_District,_Los_Angeles"
-          },
-          {
-            "title": "George Garrigues, What Ever Became of Those Old L.A. City Streets? — “Mimosa St., bet. E. 6th & Jesse St., is Imperial St.”",
-            "url": "https://stevemorse.org/census/changes/LosAngelesChanges2.htm"
-          }
-        ],
-        "minLat": 34.0361,
-        "maxLat": 34.0368,
-        "from": {
-          "px": [
-            378,
-            1248
-          ]
-        },
-        "to": {
-          "px": [
-            1059,
-            1586
-          ]
-        }
-      },
-      {
-        "label": "part of (Palm St)",
-        "name": "Imperial Street",
-        "entityId": "imperial-street",
-        "namedAfter": null,
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1887",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1887",
-            "until": "?",
-            "name": "Palm Street",
-            "entityId": "palm-st-arts-district",
-            "formInForce": "Palm Street",
-            "origin": "labeled “Palm St.” on the 1887 Wingerter Tract {{(source)}} — The palm, one of four tree names platted together on the Goodwin Tract in Oct. 1886 — Palm, Spruce, Tulip and Willow",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
-          },
-          {
-            "from": "?",
-            "until": null,
-            "name": "Imperial Street",
-            "entityId": "imperial-street",
-            "formInForce": "Imperial Street",
-            "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
-          }
-        ],
-        "note": null,
-        "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.14,
         "earliest": {
           "year": 1887,
           "kind": "by"
@@ -40571,19 +39539,31 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-025.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Tract No. 1687 (identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0020/TR0020-053b.pdf"
+          },
+          {
             "title": "Plan of the Goodwin Tract (M.R. 11-42, Oct. 6, 1886)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
           },
           {
             "title": "Wikipedia: Arts District, Los Angeles",
             "url": "https://en.wikipedia.org/wiki/Arts_District,_Los_Angeles"
+          },
+          {
+            "title": "George Garrigues, What Ever Became of Those Old L.A. City Streets? — “Mimosa St., bet. E. 6th & Jesse St., is Imperial St.”",
+            "url": "https://stevemorse.org/census/changes/LosAngelesChanges2.htm"
           }
         ],
-        "maxLat": 34.0361,
+        "maxLat": 34.0368,
         "from": {
           "px": [
-            1059,
-            1586
+            378,
+            1248
           ]
         },
         "to": null
@@ -41005,7 +39985,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Ventura Street",
             "entityId": "ventura-ingraham",
             "formInForce": "Ventura Street",
@@ -41014,19 +39994,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-063.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
             "until": null,
             "name": "Ingraham Street",
             "entityId": "ingraham",
             "formInForce": "Ingraham Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "A street of the City West pocket, west of downtown.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.79,
         "earliest": {
           "year": 1887,
           "kind": "by"
@@ -41046,82 +40026,8 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-063.pdf"
           },
           {
-            "title": "Plot of Subdivision of That Part of Lot 1, Block 37, Hancock's Survey, Lying South of Orange Street and Westerly from William Street, in the City of Los Angeles (M.R. 9-95, June 19, 1888)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR009/MR009-095.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee's street-name list: “Ventura St., changed to Ingraham St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          }
-        ],
-        "minLng": -118.268,
-        "maxLng": -118.2674,
-        "from": {
-          "px": [
-            425,
-            1092
-          ]
-        },
-        "to": {
-          "px": [
-            95,
-            972
-          ]
-        }
-      },
-      {
-        "label": "part of (Ventura St)",
-        "name": "Ingraham Street",
-        "entityId": "ingraham",
-        "namedAfter": null,
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1887",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-063.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1887",
-            "until": "?",
-            "name": "Ventura Street",
-            "entityId": "ventura-ingraham",
-            "formInForce": "Ventura Street",
-            "how": "origin",
-            "origin": "labeled “Ventura Street” on the 1887 Orange Heights {{(source)}} — lettered on Orange Heights in June 1887 (documents/mr018-063), George R. Shatto's tract, on what is now Ingraham Street. In Oct. 1888 the city council's street-name committee proposed the change to Ingraham, and the name took. Nothing found says whether the county, the town or something else was meant",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-063.pdf"
-          },
-          {
-            "from": "by 1893",
-            "until": null,
-            "name": "Ingraham Street",
-            "entityId": "ingraham",
-            "formInForce": "Ingraham Street",
-            "how": "renaming",
-            "origin": "labeled “INGRAM STREET” and “INGRAHAM STREET” on the 1893 Wright & Lynch Tract and the 1915 Tract No. 2905 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR055/MR055-014.pdf"
-          }
-        ],
-        "note": "A street of the City West pocket, west of downtown.",
-        "attested": true,
-        "knownFraction": 0.76,
-        "earliest": {
-          "year": 1887,
-          "kind": "by"
-        },
-        "categories": [
-          "renamed",
-          "basis-none",
-          "searched-extensive"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "Map of Orange Heights, Los Angeles, California (M.R. 18-63, June 21, 1887; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-063.pdf"
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "title": "Map of the Wright & Lynch Tract, Being a Part of Lot 2, Block 37, Hancock's Survey, of the 35 Acre Tract, City of Los Angeles, California (M.R. 55-14, Aug. 9, 1893; identified by map alignment, not a lot-level record)",
@@ -41140,12 +40046,12 @@ const STREET_DATA = {
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
           }
         ],
-        "minLng": -118.2674,
+        "minLng": -118.268,
         "maxLng": -118.2662,
         "from": {
           "px": [
-            95,
-            972
+            425,
+            1092
           ]
         },
         "to": {
@@ -41362,13 +40268,23 @@ const STREET_DATA = {
           },
           {
             "from": "by 1869",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Weill Street",
             "entityId": "weill",
             "formInForce": "Weill Street",
             "how": "origin",
             "origin": "labeled “Weill” on the 1869 Alanis Vineyard Tract {{(source)}} — lettered on documents/mr002-526-p2 and documents/mr004-012-p2, in the French quarter east of Alameda. In October 1888 the city council’s street-name committee proposed folding Weill Street, together with a Jackson Street, into Sepulveda Street, and the name is gone from Los Angeles today. The same list records an “A. Weill tract” elsewhere in the city, so the family had a recorded subdivision of its own by 1888; no Weill of this quarter has been identified by name",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-526.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Sepulveda Street",
+            "entityId": "sepulveda-jackson",
+            "formInForce": "Sepulveda Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — ordinance No. 48 of May 1889 changed Weill Street, from Amelia Street to the river through the Aliso tract, to Sepulveda Street",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "by 1928",
@@ -41393,7 +40309,7 @@ const STREET_DATA = {
         ],
         "note": "Lettered on four sheets from 1908 to 1936 east of Alameda, running due east beside Ducommun Street. The eastern end survives. Nothing found says who Jackson was.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.11,
         "earliest": {
           "year": 1869,
           "kind": "by"
@@ -41419,6 +40335,10 @@ const STREET_DATA = {
           {
             "title": "Plan of the Subdivision of the Alanis Vineyard Tract (M.R. 2-526, May 5, 1869; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-526.pdf"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "title": "Tract No. 9771 in the City of Los Angeles (Jan. 4, 1928; identified by map alignment, not a lot-level record)",
@@ -41470,13 +40390,23 @@ const STREET_DATA = {
           },
           {
             "from": "by 1869",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Weill Street",
             "entityId": "weill",
             "formInForce": "Weill Street",
             "how": "origin",
             "origin": "labeled “Weill” on the 1869 Alanis Vineyard Tract {{(source)}} — lettered on documents/mr002-526-p2 and documents/mr004-012-p2, in the French quarter east of Alameda. In October 1888 the city council’s street-name committee proposed folding Weill Street, together with a Jackson Street, into Sepulveda Street, and the name is gone from Los Angeles today. The same list records an “A. Weill tract” elsewhere in the city, so the family had a recorded subdivision of its own by 1888; no Weill of this quarter has been identified by name",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-526.pdf"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": "?",
+            "name": "Sepulveda Street",
+            "entityId": "sepulveda-jackson",
+            "formInForce": "Sepulveda Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — ordinance No. 48 of May 1889 changed Weill Street, from Amelia Street to the river through the Aliso tract, to Sepulveda Street",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "by 1928",
@@ -41501,7 +40431,7 @@ const STREET_DATA = {
         ],
         "note": "Lettered on four sheets from 1908 to 1936 east of Alameda, running due east beside Ducommun Street. The eastern end survives. Nothing found says who Jackson was.",
         "attested": true,
-        "knownFraction": 0.51,
+        "knownFraction": 0.63,
         "earliest": {
           "year": 1869,
           "kind": "by"
@@ -41527,6 +40457,10 @@ const STREET_DATA = {
           {
             "title": "Plan of the Subdivision of the Alanis Vineyard Tract (M.R. 2-526, May 5, 1869; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR002/MR002-526.pdf"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "title": "Tract No. 9771 in the City of Los Angeles (Jan. 4, 1928; identified by map alignment, not a lot-level record)",
@@ -41651,51 +40585,23 @@ const STREET_DATA = {
     "orientation": "EW",
     "segments": [
       {
-        "label": "part of (9th St)",
+        "label": "part of",
         "name": "James M Wood Boulevard",
         "entityId": "james-m-wood-boulevard",
-        "namedAfter": "James Michael Wood (1945–1996), labor leader and chair of the Community Redevelopment Agency, once this stretch was folded into James M Wood Boulevard",
+        "namedAfter": "James Michael Wood (1945–1996), labor leader and chair of the Community Redevelopment Agency — how and when this stretch joined James M Wood Boulevard is not yet researched",
         "namedAfterLink": null,
         "planned": "not yet researched",
         "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "?",
-            "until": "May 1999",
-            "name": "9th Street",
-            "entityId": "ninth-street",
-            "formInForce": "9th Street",
-            "origin": "arrival on this stretch not directly documented — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
-            "originLink": null
-          },
-          {
-            "from": "May 1999",
-            "until": null,
-            "name": "James M Wood Boulevard",
-            "entityId": "james-m-wood-boulevard",
-            "formInForce": "James M Wood Boulevard",
-            "how": "renaming",
-            "origin": "renamed per Ord. 172590, 9th Street to James M. Wood Boulevard {{(source)}}",
-            "originLink": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
-          }
-        ],
         "note": "The stretch of 9th Street between Figueroa and Western, renamed by the City Council in 1999; the motion to honour Wood was made in 1997, the year after his death.",
         "attested": false,
         "categories": [
           "person",
           "official",
-          "renamed",
           "basis-attested"
         ],
         "ancestors": [
           "politician",
           "basis"
-        ],
-        "formerCategories": [
-          "number"
-        ],
-        "formerAncestors": [
-          "abstract"
         ],
         "disputed": false,
         "sources": [
@@ -41706,14 +40612,6 @@ const STREET_DATA = {
           {
             "title": "Ordinance No. 172590, “An Ordinance of The City of Los Angeles changing the name of 9th Street between Figueroa Street and Western Avenue and establishing the same as James M. Wood Boulevard” — passed May 11, 1999, approved May 14, 1999 (Council File 97-1566)",
             "url": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
-          },
-          {
-            "title": "Plan de la Ciudad de Los Angeles (M.R. 53-67, Aug. 29, 1849)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-067.pdf"
-          },
-          {
-            "title": "L.A. Street Names: 1st Street (on the numbering system)",
-            "url": "https://lastreetnames.com/street/0001st-street/"
           }
         ],
         "maxLng": -118.2722,
@@ -41739,7 +40637,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1907",
-            "until": "May 1999",
+            "until": "?",
             "name": "9th Street",
             "entityId": "ninth-street",
             "formInForce": "9th Street",
@@ -41748,19 +40646,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0012/TR0012-088A.pdf"
           },
           {
-            "from": "May 1999",
+            "from": "?",
             "until": null,
             "name": "James M Wood Boulevard",
             "entityId": "james-m-wood-boulevard",
             "formInForce": "James M Wood Boulevard",
             "how": "renaming",
-            "origin": "renamed per Ord. 172590, 9th Street to James M. Wood Boulevard {{(source)}}",
-            "originLink": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
+            "origin": "arrival on this stretch not directly documented",
+            "originLink": null
           }
         ],
         "note": "The stretch of 9th Street between Figueroa and Western, renamed by the City Council in 1999; the motion to honour Wood was made in 1997, the year after his death.",
         "attested": true,
-        "knownFraction": 0.68,
+        "knownFraction": 0,
         "earliest": {
           "year": 1907,
           "kind": "by"
@@ -41792,12 +40690,12 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0012/TR0012-088A.pdf"
           },
           {
-            "title": "Ordinance No. 172590, “An Ordinance of The City of Los Angeles changing the name of 9th Street between Figueroa Street and Western Avenue and establishing the same as James M. Wood Boulevard” — passed May 11, 1999, approved May 14, 1999 (Council File 97-1566)",
-            "url": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
-          },
-          {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-67, Aug. 29, 1849)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-067.pdf"
+          },
+          {
+            "title": "Ordinance No. 172590, “An Ordinance of The City of Los Angeles changing the name of 9th Street between Figueroa Street and Western Avenue and establishing the same as James M. Wood Boulevard” — passed May 11, 1999, approved May 14, 1999 (Council File 97-1566)",
+            "url": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
           },
           {
             "title": "L.A. Street Names: 1st Street (on the numbering system)",
@@ -41833,7 +40731,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1885",
-            "until": "May 1999",
+            "until": "?",
             "name": "9th Street",
             "entityId": "ninth-street",
             "formInForce": "9th Street",
@@ -41842,19 +40740,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-193.pdf"
           },
           {
-            "from": "May 1999",
+            "from": "?",
             "until": null,
             "name": "James M Wood Boulevard",
             "entityId": "james-m-wood-boulevard",
             "formInForce": "James M Wood Boulevard",
             "how": "renaming",
-            "origin": "renamed per Ord. 172590, 9th Street to James M. Wood Boulevard {{(source)}}",
-            "originLink": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
+            "origin": "arrival on this stretch not directly documented",
+            "originLink": null
           }
         ],
         "note": "The stretch of 9th Street between Figueroa and Western, renamed by the City Council in 1999; the motion to honour Wood was made in 1997, the year after his death.",
         "attested": true,
-        "knownFraction": 0.8,
+        "knownFraction": 0,
         "earliest": {
           "year": 1885,
           "kind": "by"
@@ -41886,12 +40784,12 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-193.pdf"
           },
           {
-            "title": "Ordinance No. 172590, “An Ordinance of The City of Los Angeles changing the name of 9th Street between Figueroa Street and Western Avenue and establishing the same as James M. Wood Boulevard” — passed May 11, 1999, approved May 14, 1999 (Council File 97-1566)",
-            "url": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
-          },
-          {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-67, Aug. 29, 1849)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-067.pdf"
+          },
+          {
+            "title": "Ordinance No. 172590, “An Ordinance of The City of Los Angeles changing the name of 9th Street between Figueroa Street and Western Avenue and establishing the same as James M. Wood Boulevard” — passed May 11, 1999, approved May 14, 1999 (Council File 97-1566)",
+            "url": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
           },
           {
             "title": "L.A. Street Names: 1st Street (on the numbering system)",
@@ -41927,7 +40825,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1884",
-            "until": "May 1999",
+            "until": "?",
             "name": "9th Street",
             "entityId": "ninth-street",
             "formInForce": "9th Street",
@@ -41935,19 +40833,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-405.pdf"
           },
           {
-            "from": "May 1999",
+            "from": "?",
             "until": null,
             "name": "James M Wood Boulevard",
             "entityId": "james-m-wood-boulevard",
             "formInForce": "James M Wood Boulevard",
             "how": "renaming",
-            "origin": "renamed per Ord. 172590, 9th Street to James M. Wood Boulevard {{(source)}}",
-            "originLink": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
+            "origin": "arrival on this stretch not directly documented",
+            "originLink": null
           }
         ],
         "note": "The stretch of 9th Street between Figueroa and Western, renamed by the City Council in 1999; the motion to honour Wood was made in 1997, the year after his death.",
         "attested": true,
-        "knownFraction": 0.81,
+        "knownFraction": 0,
         "earliest": {
           "year": 1884,
           "kind": "by"
@@ -41979,12 +40877,12 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-405.pdf"
           },
           {
-            "title": "Ordinance No. 172590, “An Ordinance of The City of Los Angeles changing the name of 9th Street between Figueroa Street and Western Avenue and establishing the same as James M. Wood Boulevard” — passed May 11, 1999, approved May 14, 1999 (Council File 97-1566)",
-            "url": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
-          },
-          {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-67, Aug. 29, 1849)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-067.pdf"
+          },
+          {
+            "title": "Ordinance No. 172590, “An Ordinance of The City of Los Angeles changing the name of 9th Street between Figueroa Street and Western Avenue and establishing the same as James M. Wood Boulevard” — passed May 11, 1999, approved May 14, 1999 (Council File 97-1566)",
+            "url": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
           },
           {
             "title": "L.A. Street Names: 1st Street (on the numbering system)",
@@ -42020,7 +40918,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1901",
-            "until": "May 1999",
+            "until": "?",
             "name": "9th Street",
             "entityId": "ninth-street",
             "formInForce": "9th Street",
@@ -42029,19 +40927,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0001/TR0001-038A.pdf"
           },
           {
-            "from": "May 1999",
+            "from": "?",
             "until": null,
             "name": "James M Wood Boulevard",
             "entityId": "james-m-wood-boulevard",
             "formInForce": "James M Wood Boulevard",
             "how": "renaming",
-            "origin": "renamed per Ord. 172590, 9th Street to James M. Wood Boulevard {{(source)}}",
-            "originLink": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
+            "origin": "arrival on this stretch not directly documented",
+            "originLink": null
           }
         ],
         "note": "The stretch of 9th Street between Figueroa and Western, renamed by the City Council in 1999; the motion to honour Wood was made in 1997, the year after his death.",
         "attested": true,
-        "knownFraction": 0.71,
+        "knownFraction": 0,
         "earliest": {
           "year": 1901,
           "kind": "by"
@@ -42077,12 +40975,12 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0001/TR0001-037.pdf"
           },
           {
-            "title": "Ordinance No. 172590, “An Ordinance of The City of Los Angeles changing the name of 9th Street between Figueroa Street and Western Avenue and establishing the same as James M. Wood Boulevard” — passed May 11, 1999, approved May 14, 1999 (Council File 97-1566)",
-            "url": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
-          },
-          {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-67, Aug. 29, 1849)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-067.pdf"
+          },
+          {
+            "title": "Ordinance No. 172590, “An Ordinance of The City of Los Angeles changing the name of 9th Street between Figueroa Street and Western Avenue and establishing the same as James M. Wood Boulevard” — passed May 11, 1999, approved May 14, 1999 (Council File 97-1566)",
+            "url": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
           },
           {
             "title": "L.A. Street Names: 1st Street (on the numbering system)",
@@ -42105,51 +41003,23 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (9th St)",
+        "label": "part of",
         "name": "James M Wood Boulevard",
         "entityId": "james-m-wood-boulevard",
-        "namedAfter": "James Michael Wood (1945–1996), labor leader and chair of the Community Redevelopment Agency, once this stretch was folded into James M Wood Boulevard",
+        "namedAfter": "James Michael Wood (1945–1996), labor leader and chair of the Community Redevelopment Agency — how and when this stretch joined James M Wood Boulevard is not yet researched",
         "namedAfterLink": null,
         "planned": "not yet researched",
         "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "?",
-            "until": "May 1999",
-            "name": "9th Street",
-            "entityId": "ninth-street",
-            "formInForce": "9th Street",
-            "origin": "arrival on this stretch not directly documented — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
-            "originLink": null
-          },
-          {
-            "from": "May 1999",
-            "until": null,
-            "name": "James M Wood Boulevard",
-            "entityId": "james-m-wood-boulevard",
-            "formInForce": "James M Wood Boulevard",
-            "how": "renaming",
-            "origin": "renamed per Ord. 172590, 9th Street to James M. Wood Boulevard {{(source)}}",
-            "originLink": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
-          }
-        ],
         "note": "The stretch of 9th Street between Figueroa and Western, renamed by the City Council in 1999; the motion to honour Wood was made in 1997, the year after his death.",
         "attested": false,
         "categories": [
           "person",
           "official",
-          "renamed",
           "basis-attested"
         ],
         "ancestors": [
           "politician",
           "basis"
-        ],
-        "formerCategories": [
-          "number"
-        ],
-        "formerAncestors": [
-          "abstract"
         ],
         "disputed": false,
         "sources": [
@@ -42160,14 +41030,6 @@ const STREET_DATA = {
           {
             "title": "Ordinance No. 172590, “An Ordinance of The City of Los Angeles changing the name of 9th Street between Figueroa Street and Western Avenue and establishing the same as James M. Wood Boulevard” — passed May 11, 1999, approved May 14, 1999 (Council File 97-1566)",
             "url": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
-          },
-          {
-            "title": "Plan de la Ciudad de Los Angeles (M.R. 53-67, Aug. 29, 1849)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-067.pdf"
-          },
-          {
-            "title": "L.A. Street Names: 1st Street (on the numbering system)",
-            "url": "https://lastreetnames.com/street/0001st-street/"
           }
         ],
         "minLng": -118.2651,
@@ -42199,7 +41061,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1878",
-            "until": "May 1999",
+            "until": "?",
             "name": "9th Street",
             "entityId": "ninth-street",
             "formInForce": "9th Street",
@@ -42207,19 +41069,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
           },
           {
-            "from": "May 1999",
+            "from": "?",
             "until": null,
             "name": "James M Wood Boulevard",
             "entityId": "james-m-wood-boulevard",
             "formInForce": "James M Wood Boulevard",
             "how": "renaming",
-            "origin": "renamed per Ord. 172590, 9th Street to James M. Wood Boulevard {{(source)}}",
-            "originLink": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
+            "origin": "arrival on this stretch not directly documented",
+            "originLink": null
           }
         ],
         "note": "The stretch of 9th Street between Figueroa and Western, renamed by the City Council in 1999; the motion to honour Wood was made in 1997, the year after his death.",
         "attested": true,
-        "knownFraction": 0.84,
+        "knownFraction": 0,
         "earliest": {
           "year": 1878,
           "kind": "by"
@@ -42251,12 +41113,12 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
           },
           {
-            "title": "Ordinance No. 172590, “An Ordinance of The City of Los Angeles changing the name of 9th Street between Figueroa Street and Western Avenue and establishing the same as James M. Wood Boulevard” — passed May 11, 1999, approved May 14, 1999 (Council File 97-1566)",
-            "url": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
-          },
-          {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-67, Aug. 29, 1849)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-067.pdf"
+          },
+          {
+            "title": "Ordinance No. 172590, “An Ordinance of The City of Los Angeles changing the name of 9th Street between Figueroa Street and Western Avenue and establishing the same as James M. Wood Boulevard” — passed May 11, 1999, approved May 14, 1999 (Council File 97-1566)",
+            "url": "https://cityclerk.lacity.org/onlinedocs/1997/97-1566_ORD_172590_05-21-1999.pdf"
           },
           {
             "title": "L.A. Street Names: 1st Street (on the numbering system)",
@@ -42358,7 +41220,7 @@ const STREET_DATA = {
     "orientation": "EW",
     "segments": [
       {
-        "label": "part of (original Jesse St)",
+        "label": "Mateo to Mesquit (Cincinnati St)",
         "name": "Jesse Street",
         "entityId": "jesse",
         "namedAfter": null,
@@ -42370,24 +41232,34 @@ const STREET_DATA = {
         "built": "not yet researched",
         "nameHistory": [
           {
-            "from": "by 1912",
+            "from": "?",
+            "until": "Aug. 1896",
+            "name": "Cincinnati Street",
+            "entityId": "cincinnati",
+            "formInForce": "Cincinnati Street",
+            "origin": "arrival on this stretch not directly documented — renamed Jessie Street on Aug. 31, 1896 by Ordinance No. 3829, along the block between Mateo and Mesquit streets. The ordinance places it “in the Wingerter tract”, which is the only thing said about it anywhere in this corpus",
+            "originLink": null
+          },
+          {
+            "from": "Aug. 1896",
             "until": null,
             "name": "Jesse Street",
             "entityId": "jesse",
             "formInForce": "Jesse Street",
             "how": "origin",
-            "origin": "labeled “JESSE ST.” and “JESSE STREET” on the 1912 Tract No. 1687, the 1913 Tract No. 1879 and the 1928 Tract No. 10542 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0020/TR0020-053b.pdf"
+            "origin": "renamed, per a newspaper report: the Aug. 1896 renamings (Herald list) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
           }
         ],
         "note": "Arrived on Aug. 31, 1896, when Ordinance No. 3829 changed Cincinnati Street, between Mateo and Mesquit, to this name. The ordinance spells it “Jessie”; the modern street is Jesse.",
         "attested": true,
-        "knownFraction": 0.65,
+        "knownFraction": 0.74,
         "earliest": {
           "year": 1887,
           "kind": "by"
         },
         "categories": [
+          "renamed",
           "basis-none",
           "searched-none"
         ],
@@ -42399,6 +41271,10 @@ const STREET_DATA = {
           {
             "title": "Wingerter Tract (M.R. 15-52, Mar. 29, 1887; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
+          },
+          {
+            "title": "Los Angeles Herald, “Street Names Changed — The Last Lot Rechristened by the City Council,” Sept. 3, 1896 (the fourteen changes made by Ordinance No. 3829, adopted Aug. 31)",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
           },
           {
             "title": "Industrial Tract (Mar. 15, 1904; identified by map alignment, not a lot-level record)",
@@ -42417,124 +41293,13 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0159/TR0159-032.pdf"
           },
           {
-            "title": "Los Angeles Herald, “Street Names Changed — The Last Lot Rechristened by the City Council,” Sept. 3, 1896 (the fourteen changes made by Ordinance No. 3829, adopted Aug. 31)",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
-          }
-        ],
-        "maxLng": -118.2313,
-        "from": null,
-        "to": {
-          "px": [
-            1135,
-            1458
-          ]
-        }
-      },
-      {
-        "label": "part of",
-        "name": "Jesse Street",
-        "entityId": "jesse",
-        "namedAfter": null,
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1887",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
-        },
-        "built": "not yet researched",
-        "note": "Arrived on Aug. 31, 1896, when Ordinance No. 3829 changed Cincinnati Street, between Mateo and Mesquit, to this name. The ordinance spells it “Jessie”; the modern street is Jesse.",
-        "attested": true,
-        "knownFraction": 0,
-        "earliest": {
-          "year": 1887,
-          "kind": "by"
-        },
-        "categories": [
-          "basis-none",
-          "searched-none"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "Wingerter Tract (M.R. 15-52, Mar. 29, 1887; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, “Street Names Changed — The Last Lot Rechristened by the City Council,” Sept. 3, 1896 (the fourteen changes made by Ordinance No. 3829, adopted Aug. 31)",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
-          }
-        ],
-        "minLng": -118.2313,
-        "maxLng": -118.2305,
-        "from": {
-          "px": [
-            1135,
-            1458
-          ]
-        },
-        "to": {
-          "px": [
-            79,
-            1426
-          ]
-        }
-      },
-      {
-        "label": "part of",
-        "name": "Jesse Street",
-        "entityId": "jesse",
-        "namedAfter": null,
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1887",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
-        },
-        "built": "not yet researched",
-        "note": "Arrived on Aug. 31, 1896, when Ordinance No. 3829 changed Cincinnati Street, between Mateo and Mesquit, to this name. The ordinance spells it “Jessie”; the modern street is Jesse.",
-        "attested": true,
-        "knownFraction": 0.56,
-        "earliest": {
-          "year": 1887,
-          "kind": "by"
-        },
-        "categories": [
-          "basis-none",
-          "searched-none"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "Wingerter Tract (M.R. 15-52, Mar. 29, 1887; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
-          },
-          {
             "title": "Tract No. 8772 (Dec. 19, 1928; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0159/TR0159-021.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, “Street Names Changed — The Last Lot Rechristened by the City Council,” Sept. 3, 1896 (the fourteen changes made by Ordinance No. 3829, adopted Aug. 31)",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
           }
         ],
-        "minLng": -118.2305,
         "maxLng": -118.2292,
-        "from": {
-          "px": [
-            79,
-            1426
-          ]
-        },
-        "to": {
-          "px": [
-            769,
-            718
-          ]
-        },
+        "from": null,
+        "to": "Mesquit Street",
         "gapAfter": true
       },
       {
@@ -47593,7 +46358,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1883",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Strelitz Street",
             "entityId": "strelitz-st",
             "formInForce": "Strelitz Street",
@@ -47602,19 +46367,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-427.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
             "until": null,
             "name": "Maryland Street",
             "entityId": "maryland-street",
             "formInForce": "Maryland Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "Lettered on a tract of 1955 (documents/tr0588-055), west of downtown. It survives.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.81,
         "earliest": {
           "year": 1883,
           "kind": "by"
@@ -47682,7 +46447,7 @@ const STREET_DATA = {
           },
           {
             "from": "by 1883",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Strelitz Street",
             "entityId": "strelitz-st",
             "formInForce": "Strelitz Street",
@@ -47691,19 +46456,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-427.pdf"
           },
           {
-            "from": "by 1955",
+            "from": "Apr. 1889",
             "until": null,
             "name": "Maryland Street",
             "entityId": "maryland-street",
             "formInForce": "Maryland Street",
             "how": "origin",
-            "origin": "labeled “MARYLAND STREET” on the 1955 Tract No. 21497 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0588/TR0588-055.pdf"
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "Lettered on a tract of 1955 (documents/tr0588-055), west of downtown. It survives.",
         "attested": true,
-        "knownFraction": 0.4,
+        "knownFraction": 0.81,
         "earliest": {
           "year": 1875,
           "kind": "by"
@@ -47732,12 +46497,12 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-427.pdf"
           },
           {
-            "title": "Tract No. 21497 (Mar. 1955; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0588/TR0588-055.pdf"
-          },
-          {
             "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Tract No. 21497 (Mar. 1955; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0588/TR0588-055.pdf"
           },
           {
             "title": "Harris Newmark, Sixty Years in Southern California, 1853–1913 (1916), p. 61 — “Temple Street had not then been opened by Beaudry and Potts, although there was a little cul-de-sac extending west from Spring Street”; and p. 126, the biography of J. Wesley Potts. Newmark’s own index runs the two together: “Potts, J. Wesley, 61, 126”.",
@@ -48966,7 +47731,7 @@ const STREET_DATA = {
         "gapAfter": true
       },
       {
-        "label": "beyond Lucas (3rd St) (discontinuous)",
+        "label": "Columbia to Lucas (3rd St) (discontinuous)",
         "name": "Miramar Street",
         "entityId": "miramar-street",
         "namedAfter": "Descriptive coinage, once this stretch was folded into Miramar Street",
@@ -48978,13 +47743,23 @@ const STREET_DATA = {
         "built": "not yet researched",
         "nameHistory": [
           {
-            "from": "by 1909",
+            "from": "?",
+            "until": "Apr. 1889",
+            "name": "Seminary Street",
+            "entityId": "seminary",
+            "formInForce": "Seminary Street",
+            "origin": "arrival on this stretch not directly documented — lettered on the 1884 Crown Hill sheet (documents/mr006-115). It was gone before the city map of 1903, and no seminary on or near the ground has been identified",
+            "originLink": null
+          },
+          {
+            "from": "Apr. 1889",
             "until": "?",
             "name": "3rd Street",
             "entityId": "third-street",
             "formInForce": "3rd Street",
-            "origin": "labeled “W. 3RD STREET” and “THIRD STREET” on the 1909 Crownwood (sheets 1, 2) and the 1923 Tract No. 5941 {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0015/TR0015-166a.pdf"
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -49003,7 +47778,7 @@ const STREET_DATA = {
           "text": "1885 (Colina Park)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-036.pdf"
         },
-        "knownFraction": 0.28,
+        "knownFraction": 0.39,
         "earliest": {
           "year": 1909,
           "kind": "by"
@@ -49031,12 +47806,20 @@ const STREET_DATA = {
             "url": "https://lastreetnames.com/street/miramar-street/"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Plat of \"Crownwood\" (Dec. 10, 1909; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0015/TR0015-166a.pdf"
           },
           {
             "title": "Tract No. 5941 (Jan. 22, 1923; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0062/TR0062-063.pdf"
+          },
+          {
+            "title": "Subdivision Map of 35 Acre Lot 1, Block 38, Hancock's Survey, and Part of Woolen Mill Tract (M.R. 6-115, Nov. 24, 1884)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
           },
           {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
@@ -49049,17 +47832,12 @@ const STREET_DATA = {
         ],
         "minLng": -118.2675,
         "maxLng": -118.261,
-        "from": {
-          "px": [
-            901,
-            583
-          ]
-        },
+        "from": "Columbia Avenue",
         "to": "Lucas Avenue",
         "gapAfter": true
       },
       {
-        "label": "beyond Bixel (3rd St) (discontinuous)",
+        "label": "Bixel to Boylston (3rd St) (discontinuous)",
         "name": "Miramar Street",
         "entityId": "miramar-street",
         "namedAfter": "Descriptive coinage, once this stretch was folded into Miramar Street",
@@ -49072,7 +47850,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1884",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Seminary Street",
             "entityId": "seminary",
             "formInForce": "Seminary Street",
@@ -49081,112 +47859,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
           },
           {
-            "from": "by 1894",
+            "from": "Apr. 1889",
             "until": "?",
             "name": "3rd Street",
             "entityId": "third-street",
             "formInForce": "3rd Street",
             "how": "renaming",
-            "origin": "labeled “THIRD ST.” on the 1894 Washington Tract map {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR066/MR066-035.pdf"
-          },
-          {
-            "from": "?",
-            "until": null,
-            "name": "Miramar Street",
-            "entityId": "miramar-street",
-            "formInForce": "Miramar Street",
-            "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
-          }
-        ],
-        "note": "The name dates from 1915, when the city unified most of Ocean View Avenue under it — Ocean View having been opened in 1886 on the Nob Hill tract, renamed Nob Hill Avenue on residents' petition in 1896, and changed back by ordinance in 1897 (the same ordinance that named a separately grown section Miramar). The original 1886 diagonal, outside this map, is still Ocean View Avenue.",
-        "attested": true,
-        "knownFraction": 0,
-        "earliest": {
-          "year": 1884,
-          "kind": "by"
-        },
-        "categories": [
-          "descriptive",
-          "renamed",
-          "basis-lexical"
-        ],
-        "ancestors": [
-          "abstract",
-          "basis"
-        ],
-        "formerCategories": [
-          "number"
-        ],
-        "formerAncestors": [
-          "abstract"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Miramar Street / Ocean View Avenue",
-            "url": "https://lastreetnames.com/street/miramar-street/"
-          },
-          {
-            "title": "Subdivision Map of 35 Acre Lot 1, Block 38, Hancock's Survey, and Part of Woolen Mill Tract (M.R. 6-115, Nov. 24, 1884; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
-          },
-          {
-            "title": "Recorded map: Compromise Subdivision of a portion of the O.T. Johnson tract, known as the Washington Tract, M.R. 66-35 (surveyed Mar. 1894 by E.D. Severance) (identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR066/MR066-035.pdf"
-          },
-          {
-            "title": "Plan de la Ciudad de Los Angeles (M.R. 53-69, Aug. 29, 1849)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
-          },
-          {
-            "title": "L.A. Street Names: 1st Street (on the numbering system)",
-            "url": "https://lastreetnames.com/street/0001st-street/"
-          }
-        ],
-        "minLng": -118.261,
-        "maxLng": -118.2581,
-        "from": "Bixel Street",
-        "to": {
-          "px": [
-            63,
-            1113
-          ]
-        }
-      },
-      {
-        "label": "beyond Boylston (3rd St)",
-        "name": "Miramar Street",
-        "entityId": "miramar-street",
-        "namedAfter": "Descriptive coinage, once this stretch was folded into Miramar Street",
-        "namedAfterLink": null,
-        "planned": {
-          "text": "by 1884",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1884",
-            "until": "?",
-            "name": "Seminary Street",
-            "entityId": "seminary",
-            "formInForce": "Seminary Street",
-            "how": "origin",
-            "origin": "labeled “Seminary Street” on the 1884 35 Acre Lot 1, Block 38 {{(source)}} — lettered on the 1884 Crown Hill sheet (documents/mr006-115). It was gone before the city map of 1903, and no seminary on or near the ground has been identified",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
-          },
-          {
-            "from": "by 1886",
-            "until": "?",
-            "name": "3rd Street",
-            "entityId": "third-street",
-            "formInForce": "3rd Street",
-            "how": "renaming",
-            "origin": "labeled “3d Street” and “THIRD ST.” on the 1886 Chadwick Subdivision, the 1894 Washington Tract map and the 1903 Allison Barlow Tract {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR016/MR016-059.pdf"
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "from": "?",
@@ -49205,7 +47885,7 @@ const STREET_DATA = {
           "text": "1875 (P. Beaudry Subdivision B)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-046.pdf"
         },
-        "knownFraction": 0.24,
+        "knownFraction": 0.25,
         "earliest": {
           "year": 1884,
           "kind": "by"
@@ -49241,6 +47921,10 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR016/MR016-059.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Recorded map: Compromise Subdivision of a portion of the O.T. Johnson tract, known as the Washington Tract, M.R. 66-35 (surveyed Mar. 1894 by E.D. Severance) (identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR066/MR066-035.pdf"
           },
@@ -49257,14 +47941,9 @@ const STREET_DATA = {
             "url": "https://lastreetnames.com/street/0001st-street/"
           }
         ],
-        "minLng": -118.2581,
+        "minLng": -118.261,
         "maxLng": -118.2576,
-        "from": {
-          "px": [
-            63,
-            1113
-          ]
-        },
+        "from": "Bixel Street",
         "to": "Boylston Street"
       },
       {
@@ -49828,10 +48507,10 @@ const STREET_DATA = {
     "orientation": "NS",
     "segments": [
       {
-        "label": "part of",
+        "label": "beyond 4th (Mateo St)",
         "name": "Molino Street",
         "entityId": "molino-st",
-        "namedAfter": "{{Molino}}, Spanish for “mill”, extended onto this stretch",
+        "namedAfter": "{{Molino}}, Spanish for “mill”, once this stretch was folded into Molino Street",
         "namedAfterLink": "https://en.wikipedia.org/wiki/Mill_(grinding)",
         "planned": {
           "text": "by 1966",
@@ -49840,14 +48519,23 @@ const STREET_DATA = {
         "built": "not yet researched",
         "nameHistory": [
           {
-            "from": "by 1966",
+            "from": "?",
+            "until": "Aug. 1896",
+            "name": "Mateo Street",
+            "entityId": "mateo",
+            "formInForce": "Mateo Street",
+            "origin": "arrival on this stretch not directly documented — {{Matthew Keller}} (c. 1811–1881), the Irish-born shopkeeper, vintner and councilman known by the Spanish honorific “Don Mateo”, whose Rising Sun Vineyard lay just west of the street",
+            "originLink": "https://en.wikipedia.org/wiki/Matthew_Keller"
+          },
+          {
+            "from": "Aug. 1896",
             "until": null,
             "name": "Molino Street",
             "entityId": "molino-st",
             "formInForce": "Molino Street",
-            "how": "extension",
-            "origin": "labeled “MOLINO STREET” on the 1966 Tract No. 29338 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0751/TR0751-038.pdf"
+            "how": "renaming",
+            "origin": "renamed, per a newspaper report: the Aug. 1896 renamings (Herald list) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
           }
         ],
         "note": "The name arrived by Council action rather than from a subdivider: Ordinance No. 3829, adopted Aug. 31, 1896, renamed this stretch Molino, three weeks after an Aug. 10 ordinance had proposed “Shafer” for the same ground — the later ordinance settling the matter by fiat, writing “Mateo, or Shafer, street”. It was in use by 1905, when a packing-house fire at 508 Molino Street was reported, and it is lettered on the Industrial Center Tract of 1907 (documents/tr0012-101). Why the council chose the Spanish word for “mill” is not documented.",
@@ -49856,7 +48544,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.34,
+        "knownFraction": 0.74,
         "earliest": {
           "year": 1966,
           "kind": "by"
@@ -49864,10 +48552,15 @@ const STREET_DATA = {
         "absentYear": 1849,
         "categories": [
           "object",
+          "renamed",
           "basis-lexical"
         ],
         "ancestors": [
           "basis"
+        ],
+        "formerCategories": [
+          "person",
+          "landowner"
         ],
         "disputed": false,
         "sources": [
@@ -49880,12 +48573,24 @@ const STREET_DATA = {
             "url": "https://lahistoryarchive.org/resources/Alameda_East/timeline.html"
           },
           {
+            "title": "Los Angeles Herald, “Street Names Changed — The Last Lot Rechristened by the City Council,” Sept. 3, 1896 (the fourteen changes made by Ordinance No. 3829, adopted Aug. 31)",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
+          },
+          {
             "title": "Tract No. 29338 (Jan. 4, 1966; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0751/TR0751-038.pdf"
           },
           {
-            "title": "Los Angeles Herald, “Street Names Changed — The Last Lot Rechristened by the City Council,” Sept. 3, 1896 (the fourteen changes made by Ordinance No. 3829, adopted Aug. 31)",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
+            "title": "Wingerter Tract (M.R. 15-52, Mar. 29, 1887)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
+          },
+          {
+            "title": "L.A. Street Names: Mateo Street — “Matthew Keller (c. 1811-1881), shopkeeper, vintner, and councilman, was known by the Spanish honorary ‘Don Mateo’”, and his “Rising Sun Vineyard was located due west of present-day Mateo Street, named in his memory in 1886”",
+            "url": "https://lastreetnames.com/street/mateo-street/"
+          },
+          {
+            "title": "Los Angeles Revisited: Downtown's Mateo Street & Keller Street — “Mateo Street was named for an Irishman Mathew Keller (1811-1881) and his vineyard near this street.”",
+            "url": "https://losangelesrevisited.blogspot.com/2011/02/downtowns-mateo-street-keller-street.html"
           }
         ],
         "minLat": 34.0407,
@@ -49898,7 +48603,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (original Molino St)",
+        "label": "beyond Palmetto (Mateo St)",
         "name": "Molino Street",
         "entityId": "molino-st",
         "namedAfter": "{{Molino}}, Spanish for “mill” — the council's choice in 1896, with no mill on or near the street documented",
@@ -49910,14 +48615,23 @@ const STREET_DATA = {
         "built": "not yet researched",
         "nameHistory": [
           {
-            "from": "by 1907",
+            "from": "?",
+            "until": "Aug. 1896",
+            "name": "Mateo Street",
+            "entityId": "mateo",
+            "formInForce": "Mateo Street",
+            "origin": "arrival on this stretch not directly documented — {{Matthew Keller}} (c. 1811–1881), the Irish-born shopkeeper, vintner and councilman known by the Spanish honorific “Don Mateo”, whose Rising Sun Vineyard lay just west of the street",
+            "originLink": "https://en.wikipedia.org/wiki/Matthew_Keller"
+          },
+          {
+            "from": "Aug. 1896",
             "until": null,
             "name": "Molino Street",
             "entityId": "molino-st",
             "formInForce": "Molino Street",
             "how": "origin",
-            "origin": "labeled “MOLINO ST.” and “MOLINO STREET” on the 1907 Industrial Center Tract and the 1966 Tract No. 29338 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0012/TR0012-101.pdf"
+            "origin": "renamed, per a newspaper report: the Aug. 1896 renamings (Herald list) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
           }
         ],
         "note": "The name arrived by Council action rather than from a subdivider: Ordinance No. 3829, adopted Aug. 31, 1896, renamed this stretch Molino, three weeks after an Aug. 10 ordinance had proposed “Shafer” for the same ground — the later ordinance settling the matter by fiat, writing “Mateo, or Shafer, street”. It was in use by 1905, when a packing-house fire at 508 Molino Street was reported, and it is lettered on the Industrial Center Tract of 1907 (documents/tr0012-101). Why the council chose the Spanish word for “mill” is not documented.",
@@ -49926,7 +48640,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.68,
+        "knownFraction": 0.74,
         "earliest": {
           "year": 1907,
           "kind": "by"
@@ -49934,10 +48648,15 @@ const STREET_DATA = {
         "absentYear": 1849,
         "categories": [
           "object",
+          "renamed",
           "basis-lexical"
         ],
         "ancestors": [
           "basis"
+        ],
+        "formerCategories": [
+          "person",
+          "landowner"
         ],
         "disputed": false,
         "sources": [
@@ -49950,6 +48669,10 @@ const STREET_DATA = {
             "url": "https://lahistoryarchive.org/resources/Alameda_East/timeline.html"
           },
           {
+            "title": "Los Angeles Herald, “Street Names Changed — The Last Lot Rechristened by the City Council,” Sept. 3, 1896 (the fourteen changes made by Ordinance No. 3829, adopted Aug. 31)",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
+          },
+          {
             "title": "Industrial Center Tract (Apr. 11, 1907; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0012/TR0012-101.pdf"
           },
@@ -49958,8 +48681,16 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0751/TR0751-038.pdf"
           },
           {
-            "title": "Los Angeles Herald, “Street Names Changed — The Last Lot Rechristened by the City Council,” Sept. 3, 1896 (the fourteen changes made by Ordinance No. 3829, adopted Aug. 31)",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
+            "title": "Wingerter Tract (M.R. 15-52, Mar. 29, 1887)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
+          },
+          {
+            "title": "L.A. Street Names: Mateo Street — “Matthew Keller (c. 1811-1881), shopkeeper, vintner, and councilman, was known by the Spanish honorary ‘Don Mateo’”, and his “Rising Sun Vineyard was located due west of present-day Mateo Street, named in his memory in 1886”",
+            "url": "https://lastreetnames.com/street/mateo-street/"
+          },
+          {
+            "title": "Los Angeles Revisited: Downtown's Mateo Street & Keller Street — “Mateo Street was named for an Irishman Mathew Keller (1811-1881) and his vineyard near this street.”",
+            "url": "https://losangelesrevisited.blogspot.com/2011/02/downtowns-mateo-street-keller-street.html"
           }
         ],
         "maxLat": 34.0407,
@@ -50772,7 +49503,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of",
+        "label": "beyond Pico",
         "name": "Olive Street",
         "entityId": "olive",
         "namedAfter": "{{The olive}}, extended onto this stretch",
@@ -50837,15 +49568,10 @@ const STREET_DATA = {
             1190
           ]
         },
-        "to": {
-          "px": [
-            648,
-            192
-          ]
-        }
+        "to": "Pico Boulevard"
       },
       {
-        "label": "beyond 14th (Elm St)",
+        "label": "Pico to 14th (Elm St)",
         "name": "Olive Street",
         "entityId": "olive",
         "namedAfter": "{{The olive}}, once this stretch was folded into Olive Street",
@@ -50858,7 +49584,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1875",
-            "until": "?",
+            "until": "Jan. 1886",
             "name": "Elm Street",
             "entityId": "elm-street",
             "formInForce": "Elm Street",
@@ -50867,14 +49593,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
           },
           {
-            "from": "?",
+            "from": "Jan. 1886",
             "until": null,
             "name": "Olive Street",
             "entityId": "olive",
             "formInForce": "Olive Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 207, the 1886 William Street renamings {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18860115.1.1"
           }
         ],
         "note": null,
@@ -50883,7 +49609,7 @@ const STREET_DATA = {
           "text": "1884 (Feldhauser's Subdivision)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-573.pdf"
         },
-        "knownFraction": 0.19,
+        "knownFraction": 1,
         "earliest": {
           "year": 1875,
           "kind": "by"
@@ -50918,18 +49644,17 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-573.pdf"
           },
           {
+            "title": "Ordinance No. 207, “An Ordinance changing the names of certain streets” — adopted Jan. 6, 1886, approved Jan. 14, published in the Los Angeles Herald Jan. 15, 1886",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18860115.1.1"
+          },
+          {
             "title": "Plan de la Ciudad de Los Angeles (M.R. 53-67, Aug. 29, 1849)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-067.pdf"
           }
         ],
         "minLat": 34.0366,
         "maxLat": 34.0381,
-        "from": {
-          "px": [
-            648,
-            192
-          ]
-        },
+        "from": "Pico Boulevard",
         "to": "14th Street"
       },
       {
@@ -51996,8 +50721,8 @@ const STREET_DATA = {
         "namedAfter": "{{Edward Otho Cresap Ord}} (1818–1883), the US Army engineer who surveyed and mapped Los Angeles in the summer of 1849, once this stretch was folded into Ord Street",
         "namedAfterLink": "https://en.wikipedia.org/wiki/Edward_Ord",
         "planned": {
-          "text": "by 1876",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-240.pdf"
+          "text": "1883",
+          "url": "https://link.gale.com/apps/doc/DT0102876584/MMLP?u=uclosangeles&sid=bookmark-MMLP"
         },
         "built": "not yet researched",
         "nameHistory": [
@@ -52007,7 +50732,7 @@ const STREET_DATA = {
             "name": "High Street",
             "entityId": "high-street-chinatown",
             "formInForce": "High Street",
-            "origin": "labeled “High St” on the 1876 Block 35½, Ord's Survey {{(source)}} — The high ground it climbed — lettered “Calle Alta” on the 1849 survey, which says the same thing in Spanish",
+            "origin": "labeled “High St” and “High street” on the 1876 Block 35½, Ord's Survey and the 1883 Ord. 105, High street dedicated through Block 35½ {{(source)}} — The high ground it climbed — lettered “Calle Alta” on the 1849 survey, which says the same thing in Spanish",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-240.pdf"
           },
           {
@@ -52074,6 +50799,10 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-240.pdf"
           },
           {
+            "title": "Ordinance No. 105 (Robinson series), “An Ordinance dedicating certain lands as a public street and highway” (lot 15 and part of lot 17, block 35½, Ord’s survey, named High street) — adopted Nov. 17, 1883, approved Nov. 19, published Nov. 21, 1883",
+            "url": "https://link.gale.com/apps/doc/DT0102876584/MMLP?u=uclosangeles&sid=bookmark-MMLP"
+          },
+          {
             "title": "Los Angeles Herald, Sept. 21, 1886, p. 5 — an ordinance changing the name of High Street to Walters Street is adopted",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18860921.1.5"
           },
@@ -52110,8 +50839,8 @@ const STREET_DATA = {
         "namedAfter": "{{Edward Otho Cresap Ord}} (1818–1883), the US Army engineer who surveyed and mapped Los Angeles in the summer of 1849, once this stretch was folded into Ord Street",
         "namedAfterLink": "https://en.wikipedia.org/wiki/Edward_Ord",
         "planned": {
-          "text": "by 1876",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-240.pdf"
+          "text": "1883",
+          "url": "https://link.gale.com/apps/doc/DT0102876584/MMLP?u=uclosangeles&sid=bookmark-MMLP"
         },
         "built": "not yet researched",
         "nameHistory": [
@@ -52122,7 +50851,7 @@ const STREET_DATA = {
             "entityId": "high-street-chinatown",
             "formInForce": "High Street",
             "how": "extension",
-            "origin": "labeled “High St” on the 1876 Block 35½, Ord's Survey {{(source)}} — The high ground it climbed — lettered “Calle Alta” on the 1849 survey, which says the same thing in Spanish",
+            "origin": "labeled “High St” and “High street” on the 1876 Block 35½, Ord's Survey and the 1883 Ord. 105, High street dedicated through Block 35½ {{(source)}} — The high ground it climbed — lettered “Calle Alta” on the 1849 survey, which says the same thing in Spanish",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-240.pdf"
           },
           {
@@ -52189,6 +50918,10 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-240.pdf"
           },
           {
+            "title": "Ordinance No. 105 (Robinson series), “An Ordinance dedicating certain lands as a public street and highway” (lot 15 and part of lot 17, block 35½, Ord’s survey, named High street) — adopted Nov. 17, 1883, approved Nov. 19, published Nov. 21, 1883",
+            "url": "https://link.gale.com/apps/doc/DT0102876584/MMLP?u=uclosangeles&sid=bookmark-MMLP"
+          },
+          {
             "title": "Los Angeles Herald, Sept. 21, 1886, p. 5 — an ordinance changing the name of High Street to Walters Street is adopted",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18860921.1.5"
           },
@@ -52239,7 +50972,7 @@ const STREET_DATA = {
             "entityId": "high-street-chinatown",
             "formInForce": "High Street",
             "how": "origin",
-            "origin": "labeled “CALLE ALTA”, “HIGH ST” and “High St” on the 1849 Hutton / Ord Survey, the 1873 Old Plaza, 1873 and the 1876 Block 35½, Ord's Survey {{(source)}} — The high ground it climbed — lettered “Calle Alta” on the 1849 survey, which says the same thing in Spanish",
+            "origin": "labeled “CALLE ALTA”, “HIGH ST”, “High St” and “High street” on the 1849 Hutton / Ord Survey, the 1873 Old Plaza, 1873, the 1876 Block 35½, Ord's Survey and the 1883 Ord. 105, High street dedicated through Block 35½ {{(source)}} — The high ground it climbed — lettered “Calle Alta” on the 1849 survey, which says the same thing in Spanish",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-073.pdf"
           },
           {
@@ -52307,6 +51040,10 @@ const STREET_DATA = {
           {
             "title": "Map of Block 35½, Being an Extension of Ord's Survey of the City of Los Angeles (M.R. 3-240, July 20, 1876; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-240.pdf"
+          },
+          {
+            "title": "Ordinance No. 105 (Robinson series), “An Ordinance dedicating certain lands as a public street and highway” (lot 15 and part of lot 17, block 35½, Ord’s survey, named High street) — adopted Nov. 17, 1883, approved Nov. 19, published Nov. 21, 1883",
+            "url": "https://link.gale.com/apps/doc/DT0102876584/MMLP?u=uclosangeles&sid=bookmark-MMLP"
           },
           {
             "title": "Los Angeles Herald, Sept. 21, 1886, p. 5 — an ordinance changing the name of High Street to Walters Street is adopted",
@@ -53549,7 +52286,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1884",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Home Street",
             "entityId": "home-street",
             "formInForce": "Home Street",
@@ -53558,19 +52295,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-138.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
             "until": null,
             "name": "Rockwood Street",
             "entityId": "rockwood-street",
             "formInForce": "Rockwood Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "Ordinance No. 48 of May 1889 gave the name to Temperance Street and Home Street, from Union Avenue through Belmont Avenue to Lake Shore Avenue.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.81,
         "earliest": {
           "year": 1884,
           "kind": "by"
@@ -54028,23 +52765,44 @@ const STREET_DATA = {
     "orientation": "NS",
     "segments": [
       {
-        "label": "part of",
+        "label": "beyond 5th (Earl St)",
         "name": "San Julian Street",
         "entityId": "san-julian-st",
-        "namedAfter": "Possibly {{St. Julian the Hospitaller}}, patron of travellers and innkeepers — how and when this stretch joined San Julian Street is not yet researched",
+        "namedAfter": "Possibly {{St. Julian the Hospitaller}}, patron of travellers and innkeepers, once this stretch was folded into San Julian Street",
         "namedAfterLink": "https://en.wikipedia.org/wiki/Julian_the_Hospitaller",
         "planned": {
           "text": "by 1883",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-307.pdf"
         },
         "built": "not yet researched",
+        "nameHistory": [
+          {
+            "from": "?",
+            "until": "Apr. 1889",
+            "name": "Earl Street",
+            "entityId": "earl-st",
+            "formInForce": "Earl Street",
+            "origin": "arrival on this stretch not directly documented — lettered on four sheets between 1884 and 1887 — the Rowan, Goldsworthy 8th Street, Beck and Moran tracts — along the corridor that is San Julian Street today. The Moran sheet letters Earl north of Ninth Street and San Julian south of it, so for a while the corridor carried both names at once. No Earl is documented",
+            "originLink": null
+          },
+          {
+            "from": "Apr. 1889",
+            "until": null,
+            "name": "San Julian Street",
+            "entityId": "san-julian-st",
+            "formInForce": "San Julian Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          }
+        ],
         "note": "One of the saints' names in the streets east of Main, with San Pedro two blocks over. Who or what it was named for is not documented. The Moran Tract of April 1887 shows the corridor with a seam in it: San Julian Street south of Ninth, Earl Street north of it, both lettered on the same sheet.",
         "attested": true,
         "absentAsOf": {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0,
+        "knownFraction": 0.78,
         "earliest": {
           "year": 1883,
           "kind": "by"
@@ -54052,6 +52810,7 @@ const STREET_DATA = {
         "absentYear": 1849,
         "categories": [
           "person",
+          "renamed",
           "basis-guess"
         ],
         "ancestors": [
@@ -54068,6 +52827,14 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-307.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Map of the Rowan Tract, Los Angeles City, Cal. (M.R. 6-39, Sept. 15, 1884)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-039.pdf"
+          },
+          {
             "title": "Map of O. W. Childs Tract in the city of Los Angeles, Cal. (Apr. 10, 1883)",
             "url": "https://hdl.huntington.org/digital/collection/p15150coll4/id/12017"
           }
@@ -54082,7 +52849,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Whisler St)",
+        "label": "part of (Earl St)",
         "name": "San Julian Street",
         "entityId": "san-julian-st",
         "namedAfter": "Possibly {{St. Julian the Hospitaller}}, patron of travellers and innkeepers, once this stretch was folded into San Julian Street",
@@ -54105,13 +52872,23 @@ const STREET_DATA = {
           },
           {
             "from": "?",
+            "until": "Apr. 1889",
+            "name": "Earl Street",
+            "entityId": "earl-st",
+            "formInForce": "Earl Street",
+            "how": "renaming",
+            "origin": "arrival on this stretch not directly documented — lettered on four sheets between 1884 and 1887 — the Rowan, Goldsworthy 8th Street, Beck and Moran tracts — along the corridor that is San Julian Street today. The Moran sheet letters Earl north of Ninth Street and San Julian south of it, so for a while the corridor carried both names at once. No Earl is documented",
+            "originLink": null
+          },
+          {
+            "from": "Apr. 1889",
             "until": null,
             "name": "San Julian Street",
             "entityId": "san-julian-st",
             "formInForce": "San Julian Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "One of the saints' names in the streets east of Main, with San Pedro two blocks over. Who or what it was named for is not documented. The Moran Tract of April 1887 shows the corridor with a seam in it: San Julian Street south of Ninth, Earl Street north of it, both lettered on the same sheet.",
@@ -54120,7 +52897,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0,
+        "knownFraction": 0.78,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -54150,6 +52927,14 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR012/MR012-064.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Map of the Rowan Tract, Los Angeles City, Cal. (M.R. 6-39, Sept. 15, 1884)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-039.pdf"
+          },
+          {
             "title": "Map of O. W. Childs Tract in the city of Los Angeles, Cal. (Apr. 10, 1883)",
             "url": "https://hdl.huntington.org/digital/collection/p15150coll4/id/12017"
           }
@@ -54170,13 +52955,34 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of",
+        "label": "part of (Earl St)",
         "name": "San Julian Street",
         "entityId": "san-julian-st",
-        "namedAfter": "Possibly {{St. Julian the Hospitaller}}, patron of travellers and innkeepers — how and when this stretch joined San Julian Street is not yet researched",
+        "namedAfter": "Possibly {{St. Julian the Hospitaller}}, patron of travellers and innkeepers, once this stretch was folded into San Julian Street",
         "namedAfterLink": "https://en.wikipedia.org/wiki/Julian_the_Hospitaller",
         "planned": "not yet researched",
         "built": "not yet researched",
+        "nameHistory": [
+          {
+            "from": "?",
+            "until": "Apr. 1889",
+            "name": "Earl Street",
+            "entityId": "earl-st",
+            "formInForce": "Earl Street",
+            "origin": "arrival on this stretch not directly documented — lettered on four sheets between 1884 and 1887 — the Rowan, Goldsworthy 8th Street, Beck and Moran tracts — along the corridor that is San Julian Street today. The Moran sheet letters Earl north of Ninth Street and San Julian south of it, so for a while the corridor carried both names at once. No Earl is documented",
+            "originLink": null
+          },
+          {
+            "from": "Apr. 1889",
+            "until": null,
+            "name": "San Julian Street",
+            "entityId": "san-julian-st",
+            "formInForce": "San Julian Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          }
+        ],
         "note": "One of the saints' names in the streets east of Main, with San Pedro two blocks over. Who or what it was named for is not documented. The Moran Tract of April 1887 shows the corridor with a seam in it: San Julian Street south of Ninth, Earl Street north of it, both lettered on the same sheet.",
         "attested": false,
         "absentAsOf": {
@@ -54186,6 +52992,7 @@ const STREET_DATA = {
         "absentYear": 1849,
         "categories": [
           "person",
+          "renamed",
           "basis-guess"
         ],
         "ancestors": [
@@ -54196,6 +53003,14 @@ const STREET_DATA = {
           {
             "title": "J. Michael Walker, “Street Saints: Los Angeles Is Full of Them,” U.S. Catholic (Sept. 2009)",
             "url": "https://uscatholic.org/articles/200909/street-saints-los-angeles-is-full-of-them/"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Map of the Rowan Tract, Los Angeles City, Cal. (M.R. 6-39, Sept. 15, 1884)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-039.pdf"
           },
           {
             "title": "Map of O. W. Childs Tract in the city of Los Angeles, Cal. (Apr. 10, 1883)",
@@ -54231,7 +53046,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Earl Street",
             "entityId": "earl-st",
             "formInForce": "Earl Street",
@@ -54240,14 +53055,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR014/MR014-034.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
             "until": null,
             "name": "San Julian Street",
             "entityId": "san-julian-st",
             "formInForce": "San Julian Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "One of the saints' names in the streets east of Main, with San Pedro two blocks over. Who or what it was named for is not documented. The Moran Tract of April 1887 shows the corridor with a seam in it: San Julian Street south of Ninth, Earl Street north of it, both lettered on the same sheet.",
@@ -54256,7 +53071,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -54279,6 +53094,10 @@ const STREET_DATA = {
           {
             "title": "Beck Tract (M.R. 14-34, Dec. 23, 1886; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR014/MR014-034.pdf"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "title": "Map of the Rowan Tract, Los Angeles City, Cal. (M.R. 6-39, Sept. 15, 1884)",
@@ -54318,7 +53137,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1884",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Earl Street",
             "entityId": "earl-st",
             "formInForce": "Earl Street",
@@ -54327,14 +53146,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-039.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
             "until": null,
             "name": "San Julian Street",
             "entityId": "san-julian-st",
             "formInForce": "San Julian Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "One of the saints' names in the streets east of Main, with San Pedro two blocks over. Who or what it was named for is not documented. The Moran Tract of April 1887 shows the corridor with a seam in it: San Julian Street south of Ninth, Earl Street north of it, both lettered on the same sheet.",
@@ -54343,7 +53162,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.01,
+        "knownFraction": 0.81,
         "earliest": {
           "year": 1884,
           "kind": "by"
@@ -54372,6 +53191,10 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR014/MR014-034.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Map of O. W. Childs Tract in the city of Los Angeles, Cal. (Apr. 10, 1883)",
             "url": "https://hdl.huntington.org/digital/collection/p15150coll4/id/12017"
           }
@@ -54392,7 +53215,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Earl St)",
+        "label": "beyond 9th (Earl St)",
         "name": "San Julian Street",
         "entityId": "san-julian-st",
         "namedAfter": "Possibly {{St. Julian the Hospitaller}}, patron of travellers and innkeepers, once this stretch was folded into San Julian Street",
@@ -54405,7 +53228,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Earl Street",
             "entityId": "earl-st",
             "formInForce": "Earl Street",
@@ -54414,19 +53237,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-008.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
             "until": null,
             "name": "San Julian Street",
             "entityId": "san-julian-st",
             "formInForce": "San Julian Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "One of the saints' names in the streets east of Main, with San Pedro two blocks over. Who or what it was named for is not documented. The Moran Tract of April 1887 shows the corridor with a seam in it: San Julian Street south of Ninth, Earl Street north of it, both lettered on the same sheet.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -54450,6 +53273,10 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-008.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Map of the Rowan Tract, Los Angeles City, Cal. (M.R. 6-39, Sept. 15, 1884)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-039.pdf"
           },
@@ -54458,7 +53285,7 @@ const STREET_DATA = {
             "url": "https://hdl.huntington.org/digital/collection/p15150coll4/id/12017"
           }
         ],
-        "minLat": 34.038,
+        "minLat": 34.0381,
         "maxLat": 34.0406,
         "from": {
           "px": [
@@ -54466,15 +53293,10 @@ const STREET_DATA = {
             983
           ]
         },
-        "to": {
-          "px": [
-            234,
-            580
-          ]
-        }
+        "to": "9th Street"
       },
       {
-        "label": "part of",
+        "label": "beyond 9th",
         "name": "San Julian Street",
         "entityId": "san-julian-st",
         "namedAfter": "Possibly {{St. Julian the Hospitaller}}, patron of travellers and innkeepers, extended onto this stretch",
@@ -54526,13 +53348,8 @@ const STREET_DATA = {
           }
         ],
         "minLat": 34.0364,
-        "maxLat": 34.038,
-        "from": {
-          "px": [
-            234,
-            580
-          ]
-        },
+        "maxLat": 34.0381,
+        "from": "9th Street",
         "to": {
           "px": [
             6842,
@@ -56193,7 +55010,7 @@ const STREET_DATA = {
         "to": "Palmetto Street"
       },
       {
-        "label": "beyond Palmetto",
+        "label": "Palmetto to Willow",
         "name": "Santa Fe Avenue",
         "entityId": "santa-fe-ave",
         "namedAfter": "The {{Atchison, Topeka and Santa Fe Railway}}, whose passenger depot opened by the street's junction with 1st Street in May 1887, extended onto this stretch",
@@ -56249,18 +55066,13 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-025.pdf"
           }
         ],
-        "minLat": 34.0395,
+        "minLat": 34.0394,
         "maxLat": 34.0403,
         "from": "Palmetto Street",
-        "to": {
-          "px": [
-            607,
-            652
-          ]
-        }
+        "to": "Willow Street"
       },
       {
-        "label": "beyond Mesquit (Tulip St)",
+        "label": "beyond Willow (Tulip St)",
         "name": "Santa Fe Avenue",
         "entityId": "santa-fe-ave",
         "namedAfter": "The {{Atchison, Topeka and Santa Fe Railway}}, whose passenger depot opened by the street's junction with 1st Street in May 1887, once this stretch was folded into Santa Fe Avenue",
@@ -56273,23 +55085,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Aug. 1896",
             "name": "Tulip Street",
             "entityId": "tulip",
             "formInForce": "Tulip Street",
             "how": "origin",
-            "origin": "labeled “Tulip St” on the 1886 Goodwin Tract {{(source)}} — Probably the tulip tree rather than the tulip itself, since it appears with three other tree names platted together on the Goodwin Tract in Oct. 1886 — Palm, Spruce, Tulip and Willow",
+            "origin": "labeled “Tulip St” and “Tulip St.” on the 1886 Goodwin Tract and the 1887 Wingerter Tract {{(source)}} — Probably the tulip tree rather than the tulip itself, since it appears with three other tree names platted together on the Goodwin Tract in Oct. 1886 — Palm, Spruce, Tulip and Willow",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
           },
           {
-            "from": "by 1948",
+            "from": "Aug. 1896",
             "until": null,
             "name": "Santa Fe Avenue",
             "entityId": "santa-fe-ave",
             "formInForce": "Santa Fe Avenue",
             "how": "renaming",
-            "origin": "labeled “SANTA FE AVENUE” on the 1948 Tract No. 14928 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0319/TR0319-001.pdf"
+            "origin": "renamed, per a newspaper report: the Aug. 1896 renamings (Herald list) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
           }
         ],
         "note": "Named for the railway in May 1887, when its passenger depot opened near 1st Street. The name spread south later: on Aug. 31, 1896 Ordinance No. 3829 changed Tulip Street, from Willow to Seventh, to Santa Fe Avenue (documents/lah-1896-09-03).",
@@ -56298,7 +55110,7 @@ const STREET_DATA = {
           "text": "1849 (Hutton / Ord Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
         },
-        "knownFraction": 0.44,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -56327,6 +55139,18 @@ const STREET_DATA = {
           {
             "title": "Plan of the Goodwin Tract (M.R. 11-42, Oct. 6, 1886; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
+          },
+          {
+            "title": "Wingerter Tract (M.R. 15-52, Mar. 29, 1887; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
+          },
+          {
+            "title": "Los Angeles Herald, “Street Names Changed — The Last Lot Rechristened by the City Council,” Sept. 3, 1896 (the fourteen changes made by Ordinance No. 3829, adopted Aug. 31)",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
+          },
+          {
+            "title": "Tract No. 8772 (Dec. 19, 1928; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0159/TR0159-021.pdf"
           },
           {
             "title": "Tract No. 14928 (Mar. 1, 1948; identified by map alignment, not a lot-level record)",
@@ -56341,193 +55165,9 @@ const STREET_DATA = {
             "url": "https://en.wikipedia.org/wiki/Arts_District,_Los_Angeles"
           }
         ],
-        "minLat": 34.0381,
-        "maxLat": 34.0395,
-        "from": {
-          "px": [
-            607,
-            652
-          ]
-        },
-        "to": "Mesquit Street"
-      },
-      {
-        "label": "beyond Mesquit (Tulip St)",
-        "name": "Santa Fe Avenue",
-        "entityId": "santa-fe-ave",
-        "namedAfter": "The {{Atchison, Topeka and Santa Fe Railway}}, whose passenger depot opened by the street's junction with 1st Street in May 1887, once this stretch was folded into Santa Fe Avenue",
-        "namedAfterLink": "https://en.wikipedia.org/wiki/Atchison,_Topeka_and_Santa_Fe_Railway",
-        "planned": {
-          "text": "by 1886",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1886",
-            "until": "?",
-            "name": "Tulip Street",
-            "entityId": "tulip",
-            "formInForce": "Tulip Street",
-            "how": "origin",
-            "origin": "labeled “Tulip St” on the 1886 Goodwin Tract {{(source)}} — Probably the tulip tree rather than the tulip itself, since it appears with three other tree names platted together on the Goodwin Tract in Oct. 1886 — Palm, Spruce, Tulip and Willow",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
-          },
-          {
-            "from": "?",
-            "until": null,
-            "name": "Santa Fe Avenue",
-            "entityId": "santa-fe-ave",
-            "formInForce": "Santa Fe Avenue",
-            "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
-          }
-        ],
-        "note": "Named for the railway in May 1887, when its passenger depot opened near 1st Street. The name spread south later: on Aug. 31, 1896 Ordinance No. 3829 changed Tulip Street, from Willow to Seventh, to Santa Fe Avenue (documents/lah-1896-09-03).",
-        "attested": true,
-        "absentAsOf": {
-          "text": "1849 (Hutton / Ord Survey)",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-071.pdf"
-        },
-        "knownFraction": 0,
-        "earliest": {
-          "year": 1886,
-          "kind": "by"
-        },
-        "absentYear": 1849,
-        "categories": [
-          "company",
-          "renamed",
-          "basis-attested"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "formerCategories": [
-          "plant"
-        ],
-        "formerAncestors": [
-          "nature"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Santa Fe Avenue (“Named for the Atchison, Topeka & Santa Fe Railway”; May 1887, at the depot by 1st Street)",
-            "url": "https://lastreetnames.com/street/santa-fe-avenue/"
-          },
-          {
-            "title": "Plan of the Goodwin Tract (M.R. 11-42, Oct. 6, 1886; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
-          },
-          {
-            "title": "M. L. Wicks Subdivision of Kiefer Tract (M.R. 18-25, June 11, 1887)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-025.pdf"
-          },
-          {
-            "title": "Wikipedia: Arts District, Los Angeles",
-            "url": "https://en.wikipedia.org/wiki/Arts_District,_Los_Angeles"
-          }
-        ],
-        "minLat": 34.0375,
-        "maxLat": 34.0381,
-        "from": "Mesquit Street",
-        "to": {
-          "px": [
-            514,
-            1357
-          ]
-        }
-      },
-      {
-        "label": "part of (Tulip St)",
-        "name": "Santa Fe Avenue",
-        "entityId": "santa-fe-ave",
-        "namedAfter": "The {{Atchison, Topeka and Santa Fe Railway}}, whose passenger depot opened by the street's junction with 1st Street in May 1887, once this stretch was folded into Santa Fe Avenue",
-        "namedAfterLink": "https://en.wikipedia.org/wiki/Atchison,_Topeka_and_Santa_Fe_Railway",
-        "planned": {
-          "text": "by 1886",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1886",
-            "until": "?",
-            "name": "Tulip Street",
-            "entityId": "tulip",
-            "formInForce": "Tulip Street",
-            "how": "origin",
-            "origin": "labeled “Tulip St” and “Tulip St.” on the 1886 Goodwin Tract and the 1887 Wingerter Tract {{(source)}} — Probably the tulip tree rather than the tulip itself, since it appears with three other tree names platted together on the Goodwin Tract in Oct. 1886 — Palm, Spruce, Tulip and Willow",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
-          },
-          {
-            "from": "by 1928",
-            "until": null,
-            "name": "Santa Fe Avenue",
-            "entityId": "santa-fe-ave",
-            "formInForce": "Santa Fe Avenue",
-            "how": "renaming",
-            "origin": "labeled “Santa Fe Avenue” on the 1928 Tract No. 8772 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0159/TR0159-021.pdf"
-          }
-        ],
-        "note": "Named for the railway in May 1887, when its passenger depot opened near 1st Street. The name spread south later: on Aug. 31, 1896 Ordinance No. 3829 changed Tulip Street, from Willow to Seventh, to Santa Fe Avenue (documents/lah-1896-09-03).",
-        "attested": true,
-        "knownFraction": 0.56,
-        "earliest": {
-          "year": 1886,
-          "kind": "by"
-        },
-        "categories": [
-          "company",
-          "renamed",
-          "basis-attested"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "formerCategories": [
-          "plant"
-        ],
-        "formerAncestors": [
-          "nature"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Santa Fe Avenue (“Named for the Atchison, Topeka & Santa Fe Railway”; May 1887, at the depot by 1st Street)",
-            "url": "https://lastreetnames.com/street/santa-fe-avenue/"
-          },
-          {
-            "title": "Plan of the Goodwin Tract (M.R. 11-42, Oct. 6, 1886; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
-          },
-          {
-            "title": "Wingerter Tract (M.R. 15-52, Mar. 29, 1887; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
-          },
-          {
-            "title": "Tract No. 8772 (Dec. 19, 1928; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0159/TR0159-021.pdf"
-          },
-          {
-            "title": "M. L. Wicks Subdivision of Kiefer Tract (M.R. 18-25, June 11, 1887)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-025.pdf"
-          },
-          {
-            "title": "Wikipedia: Arts District, Los Angeles",
-            "url": "https://en.wikipedia.org/wiki/Arts_District,_Los_Angeles"
-          }
-        ],
         "minLat": 34.0367,
-        "maxLat": 34.0375,
-        "from": {
-          "px": [
-            514,
-            1357
-          ]
-        },
+        "maxLat": 34.0394,
+        "from": "Willow Street",
         "to": {
           "px": [
             584,
@@ -56536,194 +55176,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Tulip St)",
-        "name": "Santa Fe Avenue",
-        "entityId": "santa-fe-ave",
-        "namedAfter": "The {{Atchison, Topeka and Santa Fe Railway}}, whose passenger depot opened by the street's junction with 1st Street in May 1887, once this stretch was folded into Santa Fe Avenue",
-        "namedAfterLink": "https://en.wikipedia.org/wiki/Atchison,_Topeka_and_Santa_Fe_Railway",
-        "planned": {
-          "text": "by 1887",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1887",
-            "until": "?",
-            "name": "Tulip Street",
-            "entityId": "tulip",
-            "formInForce": "Tulip Street",
-            "how": "extension",
-            "origin": "labeled “Tulip St.” on the 1887 Wingerter Tract {{(source)}} — Probably the tulip tree rather than the tulip itself, since it appears with three other tree names platted together on the Goodwin Tract in Oct. 1886 — Palm, Spruce, Tulip and Willow",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
-          },
-          {
-            "from": "by 1928",
-            "until": null,
-            "name": "Santa Fe Avenue",
-            "entityId": "santa-fe-ave",
-            "formInForce": "Santa Fe Avenue",
-            "how": "renaming",
-            "origin": "labeled “Santa Fe Avenue” on the 1928 Tract No. 8772 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0159/TR0159-021.pdf"
-          }
-        ],
-        "note": "Named for the railway in May 1887, when its passenger depot opened near 1st Street. The name spread south later: on Aug. 31, 1896 Ordinance No. 3829 changed Tulip Street, from Willow to Seventh, to Santa Fe Avenue (documents/lah-1896-09-03).",
-        "attested": true,
-        "knownFraction": 0.56,
-        "earliest": {
-          "year": 1887,
-          "kind": "by"
-        },
-        "categories": [
-          "company",
-          "renamed",
-          "basis-attested"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "formerCategories": [
-          "plant"
-        ],
-        "formerAncestors": [
-          "nature"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Santa Fe Avenue (“Named for the Atchison, Topeka & Santa Fe Railway”; May 1887, at the depot by 1st Street)",
-            "url": "https://lastreetnames.com/street/santa-fe-avenue/"
-          },
-          {
-            "title": "Wingerter Tract (M.R. 15-52, Mar. 29, 1887; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
-          },
-          {
-            "title": "Tract No. 8772 (Dec. 19, 1928; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0159/TR0159-021.pdf"
-          },
-          {
-            "title": "Plan of the Goodwin Tract (M.R. 11-42, Oct. 6, 1886)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
-          },
-          {
-            "title": "M. L. Wicks Subdivision of Kiefer Tract (M.R. 18-25, June 11, 1887)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-025.pdf"
-          },
-          {
-            "title": "Wikipedia: Arts District, Los Angeles",
-            "url": "https://en.wikipedia.org/wiki/Arts_District,_Los_Angeles"
-          }
-        ],
-        "minLat": 34.0361,
-        "maxLat": 34.0367,
-        "from": {
-          "px": [
-            584,
-            1296
-          ]
-        },
-        "to": {
-          "px": [
-            310,
-            1740
-          ]
-        }
-      },
-      {
-        "label": "part of (Tulip St)",
-        "name": "Santa Fe Avenue",
-        "entityId": "santa-fe-ave",
-        "namedAfter": "The {{Atchison, Topeka and Santa Fe Railway}}, whose passenger depot opened by the street's junction with 1st Street in May 1887, once this stretch was folded into Santa Fe Avenue",
-        "namedAfterLink": "https://en.wikipedia.org/wiki/Atchison,_Topeka_and_Santa_Fe_Railway",
-        "planned": {
-          "text": "by 1887",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1887",
-            "until": "?",
-            "name": "Tulip Street",
-            "entityId": "tulip",
-            "formInForce": "Tulip Street",
-            "origin": "labeled “Tulip St.” on the 1887 Wingerter Tract {{(source)}} — Probably the tulip tree rather than the tulip itself, since it appears with three other tree names platted together on the Goodwin Tract in Oct. 1886 — Palm, Spruce, Tulip and Willow",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
-          },
-          {
-            "from": "?",
-            "until": null,
-            "name": "Santa Fe Avenue",
-            "entityId": "santa-fe-ave",
-            "formInForce": "Santa Fe Avenue",
-            "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
-          }
-        ],
-        "note": "Named for the railway in May 1887, when its passenger depot opened near 1st Street. The name spread south later: on Aug. 31, 1896 Ordinance No. 3829 changed Tulip Street, from Willow to Seventh, to Santa Fe Avenue (documents/lah-1896-09-03).",
-        "attested": true,
-        "knownFraction": 0,
-        "earliest": {
-          "year": 1887,
-          "kind": "by"
-        },
-        "categories": [
-          "company",
-          "renamed",
-          "basis-attested"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "formerCategories": [
-          "plant"
-        ],
-        "formerAncestors": [
-          "nature"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Santa Fe Avenue (“Named for the Atchison, Topeka & Santa Fe Railway”; May 1887, at the depot by 1st Street)",
-            "url": "https://lastreetnames.com/street/santa-fe-avenue/"
-          },
-          {
-            "title": "Wingerter Tract (M.R. 15-52, Mar. 29, 1887; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
-          },
-          {
-            "title": "Plan of the Goodwin Tract (M.R. 11-42, Oct. 6, 1886)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
-          },
-          {
-            "title": "M. L. Wicks Subdivision of Kiefer Tract (M.R. 18-25, June 11, 1887)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-025.pdf"
-          },
-          {
-            "title": "Wikipedia: Arts District, Los Angeles",
-            "url": "https://en.wikipedia.org/wiki/Arts_District,_Los_Angeles"
-          }
-        ],
-        "minLat": 34.0352,
-        "maxLat": 34.0361,
-        "from": {
-          "px": [
-            310,
-            1740
-          ]
-        },
-        "to": {
-          "px": [
-            992,
-            406
-          ]
-        }
-      },
-      {
-        "label": "part of (Tulip St)",
+        "label": "beyond 7th (Tulip St)",
         "name": "Santa Fe Avenue",
         "entityId": "santa-fe-ave",
         "namedAfter": "The {{Atchison, Topeka and Santa Fe Railway}}, whose passenger depot opened by the street's junction with 1st Street in May 1887",
@@ -56736,22 +55189,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Aug. 1896",
             "name": "Tulip Street",
             "entityId": "tulip",
             "formInForce": "Tulip Street",
+            "how": "extension",
             "origin": "labeled “Tulip St.” on the 1887 Wingerter Tract {{(source)}} — Probably the tulip tree rather than the tulip itself, since it appears with three other tree names platted together on the Goodwin Tract in Oct. 1886 — Palm, Spruce, Tulip and Willow",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR015/MR015-052.pdf"
           },
           {
-            "from": "by 1887",
+            "from": "Aug. 1896",
             "until": null,
             "name": "Santa Fe Avenue",
             "entityId": "santa-fe-ave",
             "formInForce": "Santa Fe Avenue",
             "how": "origin",
-            "origin": "labeled “Santa Fe Avenue.” on the 1887 Wicks' Kiefer Tract Subdivision {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-025.pdf"
+            "origin": "renamed, per a newspaper report: the Aug. 1896 renamings (Herald list) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
           }
         ],
         "note": "Named for the railway in May 1887, when its passenger depot opened near 1st Street. The name spread south later: on Aug. 31, 1896 Ordinance No. 3829 changed Tulip Street, from Willow to Seventh, to Santa Fe Avenue (documents/lah-1896-09-03).",
@@ -56790,6 +55244,14 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-025.pdf"
           },
           {
+            "title": "Los Angeles Herald, “Street Names Changed — The Last Lot Rechristened by the City Council,” Sept. 3, 1896 (the fourteen changes made by Ordinance No. 3829, adopted Aug. 31)",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18960903.1.3"
+          },
+          {
+            "title": "Tract No. 8772 (Dec. 19, 1928; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0159/TR0159-021.pdf"
+          },
+          {
             "title": "Plan of the Goodwin Tract (M.R. 11-42, Oct. 6, 1886)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR011/MR011-042.pdf"
           },
@@ -56798,23 +55260,18 @@ const STREET_DATA = {
             "url": "https://en.wikipedia.org/wiki/Arts_District,_Los_Angeles"
           }
         ],
-        "minLat": 34.0342,
-        "maxLat": 34.0352,
+        "minLat": 34.0346,
+        "maxLat": 34.0367,
         "from": {
           "px": [
-            992,
-            406
+            584,
+            1296
           ]
         },
-        "to": {
-          "px": [
-            613,
-            1261
-          ]
-        }
+        "to": "7th Street"
       },
       {
-        "label": "part of (original Santa Fe Ave)",
+        "label": "beyond 7th (original Santa Fe Ave)",
         "name": "Santa Fe Avenue",
         "entityId": "santa-fe-ave",
         "namedAfter": "The {{Atchison, Topeka and Santa Fe Railway}}, whose passenger depot opened by the street's junction with 1st Street in May 1887",
@@ -56862,13 +55319,8 @@ const STREET_DATA = {
           }
         ],
         "minLat": 34.0311,
-        "maxLat": 34.0342,
-        "from": {
-          "px": [
-            613,
-            1261
-          ]
-        },
+        "maxLat": 34.0346,
+        "from": "7th Street",
         "to": {
           "px": [
             1010,
@@ -57446,7 +55898,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1883",
-            "until": "?",
+            "until": "Jan. 1886",
             "name": "William Street",
             "entityId": "william-santee",
             "formInForce": "William Street",
@@ -57455,19 +55907,19 @@ const STREET_DATA = {
             "originLink": "https://hdl.huntington.org/digital/collection/p15150coll4/id/12017"
           },
           {
-            "from": "?",
+            "from": "Jan. 1886",
             "until": null,
             "name": "Santee Street",
             "entityId": "santee-street",
             "formInForce": "Santee Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 207, the 1886 William Street renamings {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18860115.1.1"
           }
         ],
         "note": "Santee later moved to San Diego County, where in 1893 his second wife had the town of Cowleston renamed Santee in his honour — a name it still keeps.",
         "attested": true,
-        "knownFraction": 0.01,
+        "knownFraction": 0.81,
         "earliest": {
           "year": 1883,
           "kind": "by"
@@ -59830,7 +58282,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (original Temple St)",
+        "label": "beyond Hill (original Temple St)",
         "name": "Temple Street",
         "entityId": "temple",
         "namedAfter": "{{Jonathan Temple}} (1796–1866), the Massachusetts trader who reached the pueblo about 1828, opened its first general store and took Mexican citizenship as Juan Temple",
@@ -59849,6 +58301,76 @@ const STREET_DATA = {
             "formInForce": "Temple Street",
             "how": "origin",
             "origin": "labeled “TEMPLE STREET” and “Temple Street” on the 1869 Mott Tract (Pickel survey), the 1869 Mott Tract building lots and the 1885 Park Tract {{(source)}}",
+            "originLink": "https://hdl.huntington.org/digital/collection/p15150coll4/id/12685"
+          }
+        ],
+        "note": "Christened in 1859, along the one-block lane Temple had laid out himself beside his own downtown property.",
+        "attested": true,
+        "knownFraction": 0.89,
+        "earliest": {
+          "year": 1869,
+          "kind": "by"
+        },
+        "categories": [
+          "person",
+          "basis-attested"
+        ],
+        "ancestors": [
+          "basis"
+        ],
+        "disputed": false,
+        "sources": [
+          {
+            "title": "L.A. Street Names: Temple Street (“christened in 1859”)",
+            "url": "https://lastreetnames.com/street/temple-street/"
+          },
+          {
+            "title": "Wikipedia: Temple Street (Los Angeles)",
+            "url": "https://en.wikipedia.org/wiki/Temple_Street_(Los_Angeles)"
+          },
+          {
+            "title": "Map of the Mott Tract, Subdivided & Surveyed 1868 & 1869 by H. Pickel (identified by map alignment, not a lot-level record)",
+            "url": "https://hdl.huntington.org/digital/collection/p15150coll4/id/12685"
+          },
+          {
+            "title": "Map of a part of Building Lots of the Mott Tract in the City & County of Los Angeles, California (M.R. 1-489, Mar. 2, 1869; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR001/MR001-489.pdf"
+          },
+          {
+            "title": "Map of the Park Tract, Los Angeles City, Cal. (M.R. 7-26, Jan. 1885; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
+          }
+        ],
+        "minLng": -118.2496,
+        "maxLng": -118.2445,
+        "from": {
+          "px": [
+            5229,
+            565
+          ]
+        },
+        "to": "Hill Street"
+      },
+      {
+        "label": "beyond Hill (original Temple St)",
+        "name": "Temple Street",
+        "entityId": "temple",
+        "namedAfter": "{{Jonathan Temple}} (1796–1866), the Massachusetts trader who reached the pueblo about 1828, opened its first general store and took Mexican citizenship as Juan Temple",
+        "namedAfterLink": "https://en.wikipedia.org/wiki/Jonathan_Temple",
+        "planned": {
+          "text": "1873",
+          "url": "https://link.gale.com/apps/doc/DT0106043464/MMLP?u=uclosangeles"
+        },
+        "built": "not yet researched",
+        "nameHistory": [
+          {
+            "from": "by 1869",
+            "until": null,
+            "name": "Temple Street",
+            "entityId": "temple",
+            "formInForce": "Temple Street",
+            "how": "origin",
+            "origin": "labeled “TEMPLE STREET”, “Temple Street” and “Temple street” on the 1869 Mott Tract (Pickel survey), the 1869 Mott Tract building lots and the 1873 McPherson's 1873 compiled ordinances {{(source)}}",
             "originLink": "https://hdl.huntington.org/digital/collection/p15150coll4/id/12685"
           }
         ],
@@ -59890,18 +58412,13 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR001/MR001-489.pdf"
           },
           {
-            "title": "Map of the Park Tract, Los Angeles City, Cal. (M.R. 7-26, Jan. 1885; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-026.pdf"
+            "title": "Charter and Revised Ordinances of the City of Los Angeles, with Three Appendixes, revised by Wm. McPherson, Attorney at Law (Los Angeles: Los Angeles Star Print, 1873)",
+            "url": "https://link.gale.com/apps/doc/DT0106043464/MMLP?u=uclosangeles"
           }
         ],
-        "minLng": -118.2496,
+        "minLng": -118.2445,
         "maxLng": -118.2433,
-        "from": {
-          "px": [
-            5229,
-            565
-          ]
-        },
+        "from": "Hill Street",
         "to": {
           "px": [
             4801,
@@ -59910,7 +58427,78 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "beyond Los Angeles",
+        "label": "beyond Main",
+        "name": "Temple Street",
+        "entityId": "temple",
+        "namedAfter": "{{Jonathan Temple}} (1796–1866), the Massachusetts trader who reached the pueblo about 1828, opened its first general store and took Mexican citizenship as Juan Temple, extended onto this stretch",
+        "namedAfterLink": "https://en.wikipedia.org/wiki/Jonathan_Temple",
+        "planned": {
+          "text": "1873",
+          "url": "https://link.gale.com/apps/doc/DT0106043464/MMLP?u=uclosangeles"
+        },
+        "built": "not yet researched",
+        "nameHistory": [
+          {
+            "from": "1873",
+            "until": null,
+            "name": "Temple Street",
+            "entityId": "temple",
+            "formInForce": "Temple Street",
+            "how": "extension",
+            "origin": "labeled “Temple street” on the 1873 McPherson's 1873 compiled ordinances {{(source)}}",
+            "originLink": "https://link.gale.com/apps/doc/DT0106043464/MMLP?u=uclosangeles"
+          }
+        ],
+        "note": "Christened in 1859, along the one-block lane Temple had laid out himself beside his own downtown property.",
+        "attested": true,
+        "absentAsOf": {
+          "text": "1849 (Hutton / Ord Survey)",
+          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-069.pdf"
+        },
+        "knownFraction": 1,
+        "earliest": {
+          "year": 1873,
+          "kind": "exact"
+        },
+        "absentYear": 1849,
+        "categories": [
+          "person",
+          "basis-attested"
+        ],
+        "ancestors": [
+          "basis"
+        ],
+        "disputed": false,
+        "sources": [
+          {
+            "title": "L.A. Street Names: Temple Street (“christened in 1859”)",
+            "url": "https://lastreetnames.com/street/temple-street/"
+          },
+          {
+            "title": "Wikipedia: Temple Street (Los Angeles)",
+            "url": "https://en.wikipedia.org/wiki/Temple_Street_(Los_Angeles)"
+          },
+          {
+            "title": "Charter and Revised Ordinances of the City of Los Angeles, with Three Appendixes, revised by Wm. McPherson, Attorney at Law (Los Angeles: Los Angeles Star Print, 1873)",
+            "url": "https://link.gale.com/apps/doc/DT0106043464/MMLP?u=uclosangeles"
+          },
+          {
+            "title": "Map of the Mott Tract, Subdivided & Surveyed 1868 & 1869 by H. Pickel",
+            "url": "https://hdl.huntington.org/digital/collection/p15150coll4/id/12685"
+          }
+        ],
+        "minLng": -118.2433,
+        "maxLng": -118.2417,
+        "from": {
+          "px": [
+            4801,
+            3816
+          ]
+        },
+        "to": "Main Street"
+      },
+      {
+        "label": "Main to Los Angeles",
         "name": "Temple Street",
         "entityId": "temple",
         "namedAfter": "{{Jonathan Temple}} (1796–1866), the Massachusetts trader who reached the pueblo about 1828, opened its first general store and took Mexican citizenship as Juan Temple — how and when this stretch joined Temple Street is not yet researched",
@@ -59946,14 +58534,9 @@ const STREET_DATA = {
             "url": "https://hdl.huntington.org/digital/collection/p15150coll4/id/12685"
           }
         ],
-        "minLng": -118.2433,
+        "minLng": -118.2417,
         "maxLng": -118.2409,
-        "from": {
-          "px": [
-            4801,
-            3816
-          ]
-        },
+        "from": "Main Street",
         "to": "Los Angeles Street"
       },
       {
@@ -60307,7 +58890,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1883",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Virginia Street",
             "entityId": "virginia-st-angeleno-hgts",
             "formInForce": "Virginia Street",
@@ -60316,23 +58899,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
             "until": null,
             "name": "Toluca Street",
             "entityId": "toluca-street",
             "formInForce": "Toluca Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "The name Ordinance No. 48 of May 1889 gave Virginia Street, on the east side of Second Street Park, from Diamond Street northeast to Court Street; it is still Toluca Street.",
         "attested": true,
-        "absentAsOf": {
-          "text": "1886 (Los Angeles Improvement Co. Subdivision)",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
-        },
-        "knownFraction": 0.2,
+        "knownFraction": 0.81,
         "earliest": {
           "year": 1883,
           "kind": "by"
@@ -60370,17 +58949,138 @@ const STREET_DATA = {
             "url": "https://lastreetnames.com/street/toluca-street/"
           }
         ],
-        "minLat": 34.0612,
+        "minLat": 34.0618,
         "from": null,
         "to": {
           "px": [
-            517,
-            1161
+            369,
+            208
           ]
         }
       },
       {
-        "label": "beyond Emerald (Brook St)",
+        "label": "beyond 1st (Virginia St)",
+        "name": "Toluca Street",
+        "entityId": "toluca-street",
+        "namedAfter": null,
+        "namedAfterLink": null,
+        "planned": {
+          "text": "by 1883",
+          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
+        },
+        "built": "not yet researched",
+        "nameHistory": [
+          {
+            "from": "by 1883",
+            "until": "?",
+            "name": "Virginia Street",
+            "entityId": "virginia-st-angeleno-hgts",
+            "formInForce": "Virginia Street",
+            "how": "origin",
+            "origin": "labeled “Virginia St” on the 1883 Lot 8, Block 35, Hancock Survey {{(source)}} — Virginia, one of three state names lettered together with State Street on the 1883 Hancock Survey sheet — Alabama, Ohio and Virginia",
+            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
+          },
+          {
+            "from": "by 1886",
+            "until": "?",
+            "name": "Brook Street",
+            "entityId": "brook-st",
+            "formInForce": "Brook Street",
+            "how": "origin",
+            "origin": "labeled “Brook St” on the 1886 Los Angeles Improvement Co. Subdivision {{(source)}} — A brook — the word names one thing, though no watercourse here is documented and nothing says why it was chosen",
+            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
+          },
+          {
+            "from": "?",
+            "until": "Apr. 1889",
+            "name": "Virginia Street",
+            "entityId": "virginia-st-angeleno-hgts",
+            "formInForce": "Virginia Street",
+            "how": "renaming",
+            "origin": "arrival on this stretch not directly documented — {{Virginia}}, one of three state names lettered together with State Street on the 1883 Hancock Survey sheet — Alabama, Ohio and Virginia",
+            "originLink": "https://en.wikipedia.org/wiki/Virginia"
+          },
+          {
+            "from": "Apr. 1889",
+            "until": null,
+            "name": "Toluca Street",
+            "entityId": "toluca-street",
+            "formInForce": "Toluca Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          }
+        ],
+        "note": "The name Ordinance No. 48 of May 1889 gave Virginia Street, on the east side of Second Street Park, from Diamond Street northeast to Court Street; it is still Toluca Street.",
+        "attested": true,
+        "absentAsOf": {
+          "text": "1886 (Los Angeles Improvement Co. Subdivision)",
+          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
+        },
+        "knownFraction": 0.98,
+        "earliest": {
+          "year": 1883,
+          "kind": "by"
+        },
+        "categories": [
+          "renamed",
+          "basis-none",
+          "searched-none"
+        ],
+        "ancestors": [
+          "basis"
+        ],
+        "formerCategories": [
+          "state",
+          "water"
+        ],
+        "formerAncestors": [
+          "place",
+          "nature"
+        ],
+        "disputed": false,
+        "sources": [
+          {
+            "title": "Subdivision Map of Lot 8, Block 35, Hancock Survey (M.R. 5-69, Jan. 25, 1883; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-069.pdf"
+          },
+          {
+            "title": "Map of the Los Angeles Improvement Co's Subdivision of Part of Lot 1, Block 38, Hancock's Survey (M.R. 10-81, after June 30, 1886; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-081.pdf"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
+            "title": "Subdivision Map of 35 Acre Lot 1, Block 38, Hancock's Survey, and Part of Woolen Mill Tract (M.R. 6-115, Nov. 24, 1884)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR006/MR006-115.pdf"
+          },
+          {
+            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Virginia St., in W. part of city, changed to Toluca St.”",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
+          },
+          {
+            "title": "L.A. Street Names: Toluca Street — “this byway, one of several called ‘Virginia’, was given a unique new moniker: Toluca Street”, in the October 1888 cull of duplicate names",
+            "url": "https://lastreetnames.com/street/toluca-street/"
+          },
+          {
+            "title": "George Garrigues, What Ever Became of Those Old L.A. City Streets? — “Brook, south of W. 2nd St. is part of S. Toluca St. (26)”",
+            "url": "https://stevemorse.org/census/changes/LosAngelesChanges2.htm"
+          }
+        ],
+        "minLat": 34.061,
+        "maxLat": 34.0618,
+        "from": {
+          "px": [
+            369,
+            208
+          ]
+        },
+        "to": "1st Street"
+      },
+      {
+        "label": "1st to Emerald (Brook St)",
         "name": "Toluca Street",
         "entityId": "toluca-street",
         "namedAfter": null,
@@ -60457,13 +59157,8 @@ const STREET_DATA = {
             "url": "https://stevemorse.org/census/changes/LosAngelesChanges2.htm"
           }
         ],
-        "maxLat": 34.0612,
-        "from": {
-          "px": [
-            517,
-            1161
-          ]
-        },
+        "maxLat": 34.061,
+        "from": "1st Street",
         "to": null
       }
     ]
@@ -61963,7 +60658,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1884",
-            "until": "?",
+            "until": "Nov. 1889",
             "name": "Rouland Street",
             "entityId": "rouland-street",
             "formInForce": "Rouland Street",
@@ -61972,14 +60667,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-431.pdf"
           },
           {
-            "from": "by 1915",
+            "from": "Nov. 1889",
             "until": "?",
             "name": "16th Street",
             "entityId": "sixteenth-street",
             "formInForce": "16th Street",
             "how": "renaming",
-            "origin": "labeled “16TH STREET” on the 1915 Whiffen Tract {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0030/TR0030-086.pdf"
+            "origin": "renamed, per a newspaper report: the Nov. 1889 numbering list {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           },
           {
             "from": "?",
@@ -61994,7 +60689,7 @@ const STREET_DATA = {
         ],
         "note": "West 16th Street at this end until 1938, when the thirteen-mile Venice Boulevard rebranding championed by Culver City's founder Harry H. Culver finally reached downtown, consolidating Center Street, St. Marks Boulevard, Electric Avenue, Front Street and West 16th under one name — an idea Venice residents had floated in 1912.",
         "attested": true,
-        "knownFraction": 0.01,
+        "knownFraction": 0.18,
         "earliest": {
           "year": 1884,
           "kind": "by"
@@ -62038,12 +60733,12 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-077.pdf"
           },
           {
-            "title": "Map of Whiffen Tract (Oct. 1915; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0030/TR0030-086.pdf"
-          },
-          {
             "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
+          },
+          {
+            "title": "Map of Whiffen Tract (Oct. 1915; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0030/TR0030-086.pdf"
           },
           {
             "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Virginia St., in SW. part of city, changed to Rouland St.”",
@@ -62068,102 +60763,6 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Rouland St)",
-        "name": "Venice Boulevard",
-        "entityId": "venice-boulevard",
-        "namedAfter": "The {{Venice}} beach resort the roadway leads to, itself modeled on Venice, Italy, once this stretch was folded into Venice Boulevard",
-        "namedAfterLink": "https://en.wikipedia.org/wiki/Venice,_Los_Angeles",
-        "planned": {
-          "text": "by 1886",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR009/MR009-052.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1886",
-            "until": "?",
-            "name": "Rouland Street",
-            "entityId": "rouland-street",
-            "formInForce": "Rouland Street",
-            "how": "extension",
-            "origin": "labeled “Rowland Street” and “Rowland St” on the 1886 Collins Subdivision and the 1886 Harvey Tract {{(source)}} — lettered “ROULAND STREET” on Wright's Subdivision of January 1884 (documents/mr005-431) and “Rowland St” on the Harvey Tract of 1886 (documents/mr010-077). The numbering ordinance read to the Council on Nov. 5, 1889 and adopted a week later folded “Pine and Rowland” into Sixteenth Street. Nothing found says who he was. In October 1888 the city council’s street-name committee proposed extending the name over a neighbouring Virginia Street in the south-west of the city",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR009/MR009-052.pdf"
-          },
-          {
-            "from": "?",
-            "until": null,
-            "name": "Venice Boulevard",
-            "entityId": "venice-boulevard",
-            "formInForce": "Venice Boulevard",
-            "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
-          }
-        ],
-        "note": "West 16th Street at this end until 1938, when the thirteen-mile Venice Boulevard rebranding championed by Culver City's founder Harry H. Culver finally reached downtown, consolidating Center Street, St. Marks Boulevard, Electric Avenue, Front Street and West 16th under one name — an idea Venice residents had floated in 1912.",
-        "attested": true,
-        "knownFraction": 0,
-        "earliest": {
-          "year": 1886,
-          "kind": "by"
-        },
-        "categories": [
-          "place",
-          "destination",
-          "borrowed",
-          "renamed",
-          "basis-attested"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Venice Boulevard",
-            "url": "https://lastreetnames.com/street/venice-boulevard/"
-          },
-          {
-            "title": "Los Angeles Herald, Feb. 26, 1927 (a business at Figueroa and Venice Blvd., “formerly Sixteenth street”)",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH19270226.1.9"
-          },
-          {
-            "title": "Map of Collins Subdivision of Block 1, Bell's Addition to Los Angeles, Cal. (M.R. 9-52, Jan. 1886; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR009/MR009-052.pdf"
-          },
-          {
-            "title": "Map of the Harvey Tract, Los Angeles, Cal., the Property of Henry W. O'Melveny (M.R. 10-77, Aug. 1886; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-077.pdf"
-          },
-          {
-            "title": "Wright's Subdivision of the Sisters of Charity Tract (M.R. 5-431, Jan. 1884)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-431.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Virginia St., in SW. part of city, changed to Rouland St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          },
-          {
-            "title": "Los Angeles Herald, Nov. 13, 1889 — the same ordinance “was read and adopted” at the Council meeting of Nov. 12",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891113.1.2"
-          }
-        ],
-        "minLng": -118.2718,
-        "maxLng": -118.271,
-        "from": {
-          "px": [
-            302,
-            404
-          ]
-        },
-        "to": {
-          "px": [
-            530,
-            319
-          ]
-        }
-      },
-      {
         "label": "part of (16th St)",
         "name": "Venice Boulevard",
         "entityId": "venice-boulevard",
@@ -62177,22 +60776,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1886",
-            "until": "?",
+            "until": "Nov. 1889",
             "name": "Rouland Street",
             "entityId": "rouland-street",
             "formInForce": "Rouland Street",
+            "how": "extension",
             "origin": "labeled “Rowland Street” and “Rowland St” on the 1886 Collins Subdivision and the 1886 Harvey Tract {{(source)}} — lettered “ROULAND STREET” on Wright's Subdivision of January 1884 (documents/mr005-431) and “Rowland St” on the Harvey Tract of 1886 (documents/mr010-077). The numbering ordinance read to the Council on Nov. 5, 1889 and adopted a week later folded “Pine and Rowland” into Sixteenth Street. Nothing found says who he was. In October 1888 the city council’s street-name committee proposed extending the name over a neighbouring Virginia Street in the south-west of the city",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR009/MR009-052.pdf"
           },
           {
-            "from": "by 1917",
+            "from": "Nov. 1889",
             "until": "?",
             "name": "16th Street",
             "entityId": "sixteenth-street",
             "formInForce": "16th Street",
             "how": "renaming",
-            "origin": "labeled “16th STREET” on the 1917 Tract No. 2713 {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0034/TR0034-004.pdf"
+            "origin": "renamed, per a newspaper report: the Nov. 1889 numbering list {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           },
           {
             "from": "?",
@@ -62207,7 +60807,7 @@ const STREET_DATA = {
         ],
         "note": "West 16th Street at this end until 1938, when the thirteen-mile Venice Boulevard rebranding championed by Culver City's founder Harry H. Culver finally reached downtown, consolidating Center Street, St. Marks Boulevard, Electric Avenue, Front Street and West 16th under one name — an idea Venice residents had floated in 1912.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.18,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -62247,16 +60847,16 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR010/MR010-077.pdf"
           },
           {
+            "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
+          },
+          {
             "title": "Tract No. 2713 (Aug. 14, 1917; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0034/TR0034-004.pdf"
           },
           {
             "title": "Wright's Subdivision of the Sisters of Charity Tract (M.R. 5-431, Jan. 1884)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-431.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           },
           {
             "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Virginia St., in SW. part of city, changed to Rouland St.”",
@@ -62271,12 +60871,12 @@ const STREET_DATA = {
             "url": "https://lastreetnames.com/street/0001st-street/"
           }
         ],
-        "minLng": -118.271,
+        "minLng": -118.2718,
         "maxLng": -118.2705,
         "from": {
           "px": [
-            530,
-            319
+            302,
+            404
           ]
         },
         "to": {
@@ -62309,7 +60909,7 @@ const STREET_DATA = {
           },
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Nov. 1889",
             "name": "Pine Street",
             "entityId": "pine-street-venice",
             "formInForce": "Pine Street",
@@ -62318,14 +60918,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR021/MR021-032.pdf"
           },
           {
-            "from": "by 1917",
+            "from": "Nov. 1889",
             "until": "?",
             "name": "16th Street",
             "entityId": "sixteenth-street",
             "formInForce": "16th Street",
             "how": "renaming",
-            "origin": "labeled “16th STREET” on the 1917 Tract No. 2713 {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0034/TR0034-004.pdf"
+            "origin": "renamed, per a newspaper report: the Nov. 1889 numbering list {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           },
           {
             "from": "?",
@@ -62340,7 +60940,7 @@ const STREET_DATA = {
         ],
         "note": "West 16th Street at this end until 1938, when the thirteen-mile Venice Boulevard rebranding championed by Culver City's founder Harry H. Culver finally reached downtown, consolidating Center Street, St. Marks Boulevard, Electric Avenue, Front Street and West 16th under one name — an idea Venice residents had floated in 1912.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.17,
         "earliest": {
           "year": 1886,
           "kind": "by"
@@ -62386,6 +60986,10 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR021/MR021-032.pdf"
           },
           {
+            "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
+          },
+          {
             "title": "Tract No. 2713 (Aug. 14, 1917; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0034/TR0034-004.pdf"
           },
@@ -62396,10 +61000,6 @@ const STREET_DATA = {
           {
             "title": "Vineyard Subdivision, Los Angeles Cal., for Sale by Wiley & Berry (M.R. 3-38, May 4, 1875)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           },
           {
             "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee’s street-name list: “Virginia St., in SW. part of city, changed to Rouland St.”",
@@ -62430,7 +61030,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Pine St)",
+        "label": "part of (16th St)",
         "name": "Venice Boulevard",
         "entityId": "venice-boulevard",
         "namedAfter": "The {{Venice}} beach resort the roadway leads to, itself modeled on Venice, Italy, once this stretch was folded into Venice Boulevard",
@@ -62443,12 +61043,22 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Nov. 1889",
             "name": "Pine Street",
             "entityId": "pine-street-venice",
             "formInForce": "Pine Street",
             "origin": "labeled “Pine Street.” on the 1887 Bryan's Figueroa Street Subdivision {{(source)}} — The pine, one of four tree names lettered together on the Morris Plan — Elm, Laurel, Palm and Pine",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR021/MR021-032.pdf"
+          },
+          {
+            "from": "Nov. 1889",
+            "until": "?",
+            "name": "16th Street",
+            "entityId": "sixteenth-street",
+            "formInForce": "16th Street",
+            "how": "renaming",
+            "origin": "renamed, per a newspaper report: the Nov. 1889 numbering list {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           },
           {
             "from": "?",
@@ -62463,7 +61073,7 @@ const STREET_DATA = {
         ],
         "note": "West 16th Street at this end until 1938, when the thirteen-mile Venice Boulevard rebranding championed by Culver City's founder Harry H. Culver finally reached downtown, consolidating Center Street, St. Marks Boulevard, Electric Avenue, Front Street and West 16th under one name — an idea Venice residents had floated in 1912.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.01,
         "earliest": {
           "year": 1887,
           "kind": "by"
@@ -62479,10 +61089,12 @@ const STREET_DATA = {
           "basis"
         ],
         "formerCategories": [
-          "tree"
+          "tree",
+          "number"
         ],
         "formerAncestors": [
-          "nature"
+          "nature",
+          "abstract"
         ],
         "disputed": false,
         "sources": [
@@ -62499,12 +61111,20 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR021/MR021-032.pdf"
           },
           {
+            "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
+          },
+          {
             "title": "Vineyard Subdivision, Los Angeles Cal., for Sale by Wiley & Berry (M.R. 3-38, May 4, 1875)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
           },
           {
             "title": "Los Angeles Herald, Nov. 13, 1889 — the same ordinance “was read and adopted” at the Council meeting of Nov. 12",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891113.1.2"
+          },
+          {
+            "title": "L.A. Street Names: 1st Street (on the numbering system)",
+            "url": "https://lastreetnames.com/street/0001st-street/"
           }
         ],
         "minLng": -118.2698,
@@ -62568,7 +61188,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Pine St)",
+        "label": "part of (16th St)",
         "name": "Venice Boulevard",
         "entityId": "venice-boulevard",
         "namedAfter": "The {{Venice}} beach resort the roadway leads to, itself modeled on Venice, Italy, once this stretch was folded into Venice Boulevard",
@@ -62581,13 +61201,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1875",
-            "until": "?",
+            "until": "Nov. 1889",
             "name": "Pine Street",
             "entityId": "pine-street-venice",
             "formInForce": "Pine Street",
             "how": "extension",
             "origin": "labeled “PINE STREET” on the 1875 Morris Plan {{(source)}} — The pine, one of four tree names lettered together on the Morris Plan — Elm, Laurel, Palm and Pine",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
+          },
+          {
+            "from": "Nov. 1889",
+            "until": "?",
+            "name": "16th Street",
+            "entityId": "sixteenth-street",
+            "formInForce": "16th Street",
+            "how": "renaming",
+            "origin": "renamed, per a newspaper report: the Nov. 1889 numbering list {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           },
           {
             "from": "?",
@@ -62602,7 +61232,7 @@ const STREET_DATA = {
         ],
         "note": "West 16th Street at this end until 1938, when the thirteen-mile Venice Boulevard rebranding championed by Culver City's founder Harry H. Culver finally reached downtown, consolidating Center Street, St. Marks Boulevard, Electric Avenue, Front Street and West 16th under one name — an idea Venice residents had floated in 1912.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.08,
         "earliest": {
           "year": 1875,
           "kind": "by"
@@ -62618,10 +61248,12 @@ const STREET_DATA = {
           "basis"
         ],
         "formerCategories": [
-          "tree"
+          "tree",
+          "number"
         ],
         "formerAncestors": [
-          "nature"
+          "nature",
+          "abstract"
         ],
         "disputed": false,
         "sources": [
@@ -62638,8 +61270,16 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
           },
           {
+            "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
+          },
+          {
             "title": "Los Angeles Herald, Nov. 13, 1889 — the same ordinance “was read and adopted” at the Council meeting of Nov. 12",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891113.1.2"
+          },
+          {
+            "title": "L.A. Street Names: 1st Street (on the numbering system)",
+            "url": "https://lastreetnames.com/street/0001st-street/"
           }
         ],
         "minLng": -118.2665,
@@ -62658,96 +61298,6 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Pine St)",
-        "name": "Venice Boulevard",
-        "entityId": "venice-boulevard",
-        "namedAfter": "The {{Venice}} beach resort the roadway leads to, itself modeled on Venice, Italy, once this stretch was folded into Venice Boulevard",
-        "namedAfterLink": "https://en.wikipedia.org/wiki/Venice,_Los_Angeles",
-        "planned": {
-          "text": "by 1875",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1875",
-            "until": "?",
-            "name": "Pine Street",
-            "entityId": "pine-street-venice",
-            "formInForce": "Pine Street",
-            "how": "origin",
-            "origin": "labeled “PINE STREET” on the 1875 Vineyard Subdivision and the 1875 Morris Plan {{(source)}} — The pine, one of four tree names lettered together on the Morris Plan — Elm, Laurel, Palm and Pine",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
-          },
-          {
-            "from": "?",
-            "until": null,
-            "name": "Venice Boulevard",
-            "entityId": "venice-boulevard",
-            "formInForce": "Venice Boulevard",
-            "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
-          }
-        ],
-        "note": "West 16th Street at this end until 1938, when the thirteen-mile Venice Boulevard rebranding championed by Culver City's founder Harry H. Culver finally reached downtown, consolidating Center Street, St. Marks Boulevard, Electric Avenue, Front Street and West 16th under one name — an idea Venice residents had floated in 1912.",
-        "attested": true,
-        "knownFraction": 0,
-        "earliest": {
-          "year": 1875,
-          "kind": "by"
-        },
-        "categories": [
-          "place",
-          "destination",
-          "borrowed",
-          "renamed",
-          "basis-attested"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "formerCategories": [
-          "tree"
-        ],
-        "formerAncestors": [
-          "nature"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "L.A. Street Names: Venice Boulevard",
-            "url": "https://lastreetnames.com/street/venice-boulevard/"
-          },
-          {
-            "title": "Los Angeles Herald, Feb. 26, 1927 (a business at Figueroa and Venice Blvd., “formerly Sixteenth street”)",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH19270226.1.9"
-          },
-          {
-            "title": "Vineyard Subdivision, Los Angeles Cal., for Sale by Wiley & Berry (M.R. 3-38, May 4, 1875; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, Nov. 13, 1889 — the same ordinance “was read and adopted” at the Council meeting of Nov. 12",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891113.1.2"
-          }
-        ],
-        "minLng": -118.2648,
-        "maxLng": -118.263,
-        "from": {
-          "px": [
-            121,
-            1484
-          ]
-        },
-        "to": {
-          "px": [
-            212,
-            958
-          ]
-        }
-      },
-      {
         "label": "part of (16th St)",
         "name": "Venice Boulevard",
         "entityId": "venice-boulevard",
@@ -62761,23 +61311,23 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1875",
-            "until": "?",
+            "until": "Nov. 1889",
             "name": "Pine Street",
             "entityId": "pine-street-venice",
             "formInForce": "Pine Street",
             "how": "origin",
-            "origin": "labeled “PINE STREET” on the 1875 Vineyard Subdivision {{(source)}} — The pine, one of four tree names lettered together on the Morris Plan — Elm, Laurel, Palm and Pine",
+            "origin": "labeled “PINE STREET” on the 1875 Vineyard Subdivision and the 1875 Morris Plan {{(source)}} — The pine, one of four tree names lettered together on the Morris Plan — Elm, Laurel, Palm and Pine",
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
           },
           {
-            "from": "by 1893",
+            "from": "Nov. 1889",
             "until": "?",
             "name": "16th Street",
             "entityId": "sixteenth-street",
             "formInForce": "16th Street",
             "how": "renaming",
-            "origin": "labeled “16th ST.” and “(formerly Pine St)” on the 1893 Miguel Subdivision {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-016.pdf"
+            "origin": "renamed, per a newspaper report: the Nov. 1889 numbering list {{(source)}} — Its ordinal position in the downtown grid — the numbering system was in place by 1849",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
           },
           {
             "from": "?",
@@ -62792,7 +61342,7 @@ const STREET_DATA = {
         ],
         "note": "West 16th Street at this end until 1938, when the thirteen-mile Venice Boulevard rebranding championed by Culver City's founder Harry H. Culver finally reached downtown, consolidating Center Street, St. Marks Boulevard, Electric Avenue, Front Street and West 16th under one name — an idea Venice residents had floated in 1912.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.1,
         "earliest": {
           "year": 1875,
           "kind": "by"
@@ -62830,12 +61380,12 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-038.pdf"
           },
           {
-            "title": "Miguel Subdivision, part of the Celis Vineyard Tract in Los Angeles City, Cal. (M.R. 53-16, Mar. 25, 1893; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-016.pdf"
-          },
-          {
             "title": "Los Angeles Herald, Nov. 6, 1889, p. 2 — an ordinance changing the names of a number of streets to numbers is read and laid over one week, with the full list printed",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18891106.1.2"
+          },
+          {
+            "title": "Miguel Subdivision, part of the Celis Vineyard Tract in Los Angeles City, Cal. (M.R. 53-16, Mar. 25, 1893; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR053/MR053-016.pdf"
           },
           {
             "title": "Los Angeles Herald, Nov. 13, 1889 — the same ordinance “was read and adopted” at the Council meeting of Nov. 12",
@@ -62846,11 +61396,11 @@ const STREET_DATA = {
             "url": "https://lastreetnames.com/street/0001st-street/"
           }
         ],
-        "minLng": -118.263,
+        "minLng": -118.2648,
         "from": {
           "px": [
-            212,
-            958
+            121,
+            1484
           ]
         },
         "to": null
@@ -64462,19 +63012,41 @@ const STREET_DATA = {
     "orientation": "EW",
     "segments": [
       {
-        "label": "part of",
+        "label": "part of (Orange St)",
         "name": "Wilshire Boulevard",
         "entityId": "wilshire",
-        "namedAfter": "{{H. Gaylord Wilshire}} (1861–1927), developer, publisher and socialist candidate, who subdivided the tract the first stretch ran through — how and when this stretch joined Wilshire Boulevard is not yet researched",
+        "namedAfter": "{{H. Gaylord Wilshire}} (1861–1927), developer, publisher and socialist candidate, who subdivided the tract the first stretch ran through, once this stretch was folded into Wilshire Boulevard",
         "namedAfterLink": "https://en.wikipedia.org/wiki/H._Gaylord_Wilshire",
         "planned": "not yet researched",
         "built": "not yet researched",
+        "nameHistory": [
+          {
+            "from": "?",
+            "until": "Apr. 1924",
+            "name": "Orange Street",
+            "entityId": "orange-st-wilshire",
+            "formInForce": "Orange Street",
+            "origin": "arrival on this stretch not directly documented — the street that became the downtown end of Wilshire Boulevard, lettered here on the 1878 Nichols Addition (documents/mr003-569). It took two attempts. In about June 1908 the council renamed it Wilshire Boulevard and sign posts went up, and in December the ordinance was repealed after Wilshire Boulevard's own residents protested — “Orange street is still Orange street” (documents/lah-1908-07-14, documents/lah-1908-12-05). On Apr. 1, 1924 the council passed the change again, unanimously, and Mayor George E. Cryer signed it on Apr. 11 (documents/laevex-1924-04-01, documents/lae-1924-04-12)",
+            "originLink": null
+          },
+          {
+            "from": "Apr. 1924",
+            "until": null,
+            "name": "Wilshire Boulevard",
+            "entityId": "wilshire",
+            "formInForce": "Wilshire Boulevard",
+            "how": "renaming",
+            "origin": "renamed, per a newspaper report: Orange street becomes Wilshire boulevard {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAE19240412.1.18"
+          }
+        ],
         "note": "Named in Dec. 1897, when Sixth Street from Hoover Street to the west city boundary was changed to Wilshire Boulevard — fifteen months after H. G. Wilshire petitioned the council about that street. The name then travelled east in stages: Orange Street, between Figueroa and Alvarado, was folded into it in April 1924 after a first attempt in 1908 had been repealed (documents/laevex-1924-04-01, documents/lae-1924-04-12). The council's stated aim in 1924 was “a continuous thoroughfare from the heart of the business district of the city to the ocean”.",
         "attested": false,
         "categories": [
           "person",
           "alive",
           "landowner",
+          "renamed",
           "basis-eponymous"
         ],
         "ancestors": [
@@ -64493,6 +63065,14 @@ const STREET_DATA = {
           {
             "title": "Los Angeles Examiner, Apr. 12, 1924 — Mayor Cryer signs the ordinance changing Orange street between Alvarado and Figueroa to Wilshire boulevard",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAE19240412.1.18"
+          },
+          {
+            "title": "Map of Nichols Addition to West Los Angeles (M.R. 3-569, May 4, 1878)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
+          },
+          {
+            "title": "L.A. Street Names: Orange Street (the old Orange Street ran between Figueroa and Alvarado and “became part of Wilshire in April 1924”)",
+            "url": "https://lastreetnames.com/street/orange-street/"
           }
         ],
         "maxLng": -118.2689,
@@ -64518,7 +63098,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Apr. 1924",
             "name": "Orange Street",
             "entityId": "orange-st-wilshire",
             "formInForce": "Orange Street",
@@ -64526,19 +63106,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-063.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1924",
             "until": null,
             "name": "Wilshire Boulevard",
             "entityId": "wilshire",
             "formInForce": "Wilshire Boulevard",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed, per a newspaper report: Orange street becomes Wilshire boulevard {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAE19240412.1.18"
           }
         ],
         "note": "Named in Dec. 1897, when Sixth Street from Hoover Street to the west city boundary was changed to Wilshire Boulevard — fifteen months after H. G. Wilshire petitioned the council about that street. The name then travelled east in stages: Orange Street, between Figueroa and Alvarado, was folded into it in April 1924 after a first attempt in 1908 had been repealed (documents/laevex-1924-04-01, documents/lae-1924-04-12). The council's stated aim in 1924 was “a continuous thoroughfare from the heart of the business district of the city to the ocean”.",
         "attested": true,
-        "knownFraction": 0.03,
+        "knownFraction": 0.79,
         "earliest": {
           "year": 1887,
           "kind": "by"
@@ -64580,12 +63160,12 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR055/MR055-014.pdf"
           },
           {
-            "title": "Map of Nichols Addition to West Los Angeles (M.R. 3-569, May 4, 1878)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
-          },
-          {
             "title": "Los Angeles Examiner, Apr. 12, 1924 — Mayor Cryer signs the ordinance changing Orange street between Alvarado and Figueroa to Wilshire boulevard",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAE19240412.1.18"
+          },
+          {
+            "title": "Map of Nichols Addition to West Los Angeles (M.R. 3-569, May 4, 1878)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
           },
           {
             "title": "L.A. Street Names: Orange Street (the old Orange Street ran between Figueroa and Alvarado and “became part of Wilshire in April 1924”)",
@@ -64621,7 +63201,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1888",
-            "until": "?",
+            "until": "Apr. 1924",
             "name": "Orange Street",
             "entityId": "orange-st-wilshire",
             "formInForce": "Orange Street",
@@ -64630,19 +63210,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR009/MR009-095.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1924",
             "until": null,
             "name": "Wilshire Boulevard",
             "entityId": "wilshire",
             "formInForce": "Wilshire Boulevard",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed, per a newspaper report: Orange street becomes Wilshire boulevard {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAE19240412.1.18"
           }
         ],
         "note": "Named in Dec. 1897, when Sixth Street from Hoover Street to the west city boundary was changed to Wilshire Boulevard — fifteen months after H. G. Wilshire petitioned the council about that street. The name then travelled east in stages: Orange Street, between Figueroa and Alvarado, was folded into it in April 1924 after a first attempt in 1908 had been repealed (documents/laevex-1924-04-01, documents/lae-1924-04-12). The council's stated aim in 1924 was “a continuous thoroughfare from the heart of the business district of the city to the ocean”.",
         "attested": true,
-        "knownFraction": 0.03,
+        "knownFraction": 0.78,
         "earliest": {
           "year": 1888,
           "kind": "by"
@@ -64680,12 +63260,12 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR052/MR052-085.pdf"
           },
           {
-            "title": "Map of Nichols Addition to West Los Angeles (M.R. 3-569, May 4, 1878)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
-          },
-          {
             "title": "Los Angeles Examiner, Apr. 12, 1924 — Mayor Cryer signs the ordinance changing Orange street between Alvarado and Figueroa to Wilshire boulevard",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAE19240412.1.18"
+          },
+          {
+            "title": "Map of Nichols Addition to West Los Angeles (M.R. 3-569, May 4, 1878)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
           },
           {
             "title": "L.A. Street Names: Orange Street (the old Orange Street ran between Figueroa and Alvarado and “became part of Wilshire in April 1924”)",
@@ -64721,7 +63301,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1889",
-            "until": "?",
+            "until": "Apr. 1924",
             "name": "Orange Street",
             "entityId": "orange-st-wilshire",
             "formInForce": "Orange Street",
@@ -64730,19 +63310,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-566.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1924",
             "until": null,
             "name": "Wilshire Boulevard",
             "entityId": "wilshire",
             "formInForce": "Wilshire Boulevard",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed, per a newspaper report: Orange street becomes Wilshire boulevard {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAE19240412.1.18"
           }
         ],
         "note": "Named in Dec. 1897, when Sixth Street from Hoover Street to the west city boundary was changed to Wilshire Boulevard — fifteen months after H. G. Wilshire petitioned the council about that street. The name then travelled east in stages: Orange Street, between Figueroa and Alvarado, was folded into it in April 1924 after a first attempt in 1908 had been repealed (documents/laevex-1924-04-01, documents/lae-1924-04-12). The council's stated aim in 1924 was “a continuous thoroughfare from the heart of the business district of the city to the ocean”.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.78,
         "earliest": {
           "year": 1889,
           "kind": "by"
@@ -64772,12 +63352,12 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-566.pdf"
           },
           {
-            "title": "Map of Nichols Addition to West Los Angeles (M.R. 3-569, May 4, 1878)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
-          },
-          {
             "title": "Los Angeles Examiner, Apr. 12, 1924 — Mayor Cryer signs the ordinance changing Orange street between Alvarado and Figueroa to Wilshire boulevard",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAE19240412.1.18"
+          },
+          {
+            "title": "Map of Nichols Addition to West Los Angeles (M.R. 3-569, May 4, 1878)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
           },
           {
             "title": "L.A. Street Names: Orange Street (the old Orange Street ran between Figueroa and Alvarado and “became part of Wilshire in April 1924”)",
@@ -64800,99 +63380,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Orange St)",
-        "name": "Wilshire Boulevard",
-        "entityId": "wilshire",
-        "namedAfter": "{{H. Gaylord Wilshire}} (1861–1927), developer, publisher and socialist candidate, who subdivided the tract the first stretch ran through, once this stretch was folded into Wilshire Boulevard",
-        "namedAfterLink": "https://en.wikipedia.org/wiki/H._Gaylord_Wilshire",
-        "planned": {
-          "text": "by 1878",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1878",
-            "until": "?",
-            "name": "Orange Street",
-            "entityId": "orange-st-wilshire",
-            "formInForce": "Orange Street",
-            "how": "origin",
-            "origin": "labeled “ORANGE ST”, “ORANGE ST.” and “Wilshire Blvd” on the 1878 Nichols Addition and the 1889 St. Paul's P.E. Church Subdivision {{(source)}} — the street that became the downtown end of Wilshire Boulevard, lettered here on the 1878 Nichols Addition (documents/mr003-569). It took two attempts. In about June 1908 the council renamed it Wilshire Boulevard and sign posts went up, and in December the ordinance was repealed after Wilshire Boulevard's own residents protested — “Orange street is still Orange street” (documents/lah-1908-07-14, documents/lah-1908-12-05). On Apr. 1, 1924 the council passed the change again, unanimously, and Mayor George E. Cryer signed it on Apr. 11 (documents/laevex-1924-04-01, documents/lae-1924-04-12)",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
-          },
-          {
-            "from": "?",
-            "until": null,
-            "name": "Wilshire Boulevard",
-            "entityId": "wilshire",
-            "formInForce": "Wilshire Boulevard",
-            "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
-          }
-        ],
-        "note": "Named in Dec. 1897, when Sixth Street from Hoover Street to the west city boundary was changed to Wilshire Boulevard — fifteen months after H. G. Wilshire petitioned the council about that street. The name then travelled east in stages: Orange Street, between Figueroa and Alvarado, was folded into it in April 1924 after a first attempt in 1908 had been repealed (documents/laevex-1924-04-01, documents/lae-1924-04-12). The council's stated aim in 1924 was “a continuous thoroughfare from the heart of the business district of the city to the ocean”.",
-        "attested": true,
-        "knownFraction": 0.06,
-        "earliest": {
-          "year": 1878,
-          "kind": "by"
-        },
-        "categories": [
-          "person",
-          "alive",
-          "landowner",
-          "renamed",
-          "basis-eponymous"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "Council minutes, Sept. 21, 1896 — H. G. Wilshire's petition about Sixth Street (documents/min-1896-09-21)",
-            "url": "https://clerkapps.lacity.org/oldcfidocs/"
-          },
-          {
-            "title": "Los Angeles Herald, Dec. 7, 1897 — “Sixth street, Hoover street to west city boundary, changed to Wilshire boulevard” (documents/lah-1897-12-07)",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18971207.1.11"
-          },
-          {
-            "title": "Map of Nichols Addition to West Los Angeles (M.R. 3-569, May 4, 1878; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
-          },
-          {
-            "title": "Plat of Subdivision of a Portion of Lot 1, Block 37, Hancock's Survey, Los Angeles City, Made at the Request of the Vestry of St. Paul's P.E. Church (M.R. 5-566, May 9, 1889; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-566.pdf"
-          },
-          {
-            "title": "Los Angeles Examiner, Apr. 12, 1924 — Mayor Cryer signs the ordinance changing Orange street between Alvarado and Figueroa to Wilshire boulevard",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAE19240412.1.18"
-          },
-          {
-            "title": "L.A. Street Names: Orange Street (the old Orange Street ran between Figueroa and Alvarado and “became part of Wilshire in April 1924”)",
-            "url": "https://lastreetnames.com/street/orange-street/"
-          }
-        ],
-        "minLng": -118.262,
-        "maxLng": -118.2616,
-        "from": {
-          "px": [
-            1213,
-            464
-          ]
-        },
-        "to": {
-          "px": [
-            167,
-            251
-          ]
-        }
-      },
-      {
-        "label": "part of (Orange St)",
+        "label": "beyond Figueroa (Orange St)",
         "name": "Wilshire Boulevard",
         "entityId": "wilshire",
         "namedAfter": "{{H. Gaylord Wilshire}} (1861–1927), developer, publisher and socialist candidate, who subdivided the tract the first stretch ran through",
@@ -64905,7 +63393,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1878",
-            "until": "?",
+            "until": "Apr. 1924",
             "name": "Orange Street",
             "entityId": "orange-st-wilshire",
             "formInForce": "Orange Street",
@@ -64914,110 +63402,14 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
           },
           {
-            "from": "by 1964",
+            "from": "Apr. 1924",
             "until": null,
             "name": "Wilshire Boulevard",
             "entityId": "wilshire",
             "formInForce": "Wilshire Boulevard",
             "how": "origin",
-            "origin": "labeled “WILSHIRE BOULEVARD” on the 1964 Tract No. 25510 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0718/TR0718-007.pdf"
-          }
-        ],
-        "note": "Named in Dec. 1897, when Sixth Street from Hoover Street to the west city boundary was changed to Wilshire Boulevard — fifteen months after H. G. Wilshire petitioned the council about that street. The name then travelled east in stages: Orange Street, between Figueroa and Alvarado, was folded into it in April 1924 after a first attempt in 1908 had been repealed (documents/laevex-1924-04-01, documents/lae-1924-04-12). The council's stated aim in 1924 was “a continuous thoroughfare from the heart of the business district of the city to the ocean”.",
-        "attested": true,
-        "knownFraction": 0.41,
-        "earliest": {
-          "year": 1878,
-          "kind": "by"
-        },
-        "categories": [
-          "person",
-          "alive",
-          "landowner",
-          "renamed",
-          "basis-eponymous"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "Council minutes, Sept. 21, 1896 — H. G. Wilshire's petition about Sixth Street (documents/min-1896-09-21)",
-            "url": "https://clerkapps.lacity.org/oldcfidocs/"
-          },
-          {
-            "title": "Los Angeles Herald, Dec. 7, 1897 — “Sixth street, Hoover street to west city boundary, changed to Wilshire boulevard” (documents/lah-1897-12-07)",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18971207.1.11"
-          },
-          {
-            "title": "Map of Nichols Addition to West Los Angeles (M.R. 3-569, May 4, 1878; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
-          },
-          {
-            "title": "Plat of Subdivision of a Portion of Lot 1, Block 37, Hancock's Survey, Los Angeles City, Made at the Request of the Vestry of St. Paul's P.E. Church (M.R. 5-566, May 9, 1889; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-566.pdf"
-          },
-          {
-            "title": "Tract No. 25510 in the City of Los Angeles (Feb. 26, 1964; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0718/TR0718-007.pdf"
-          },
-          {
-            "title": "Los Angeles Examiner, Apr. 12, 1924 — Mayor Cryer signs the ordinance changing Orange street between Alvarado and Figueroa to Wilshire boulevard",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAE19240412.1.18"
-          },
-          {
-            "title": "L.A. Street Names: Orange Street (the old Orange Street ran between Figueroa and Alvarado and “became part of Wilshire in April 1924”)",
-            "url": "https://lastreetnames.com/street/orange-street/"
-          }
-        ],
-        "minLng": -118.2616,
-        "maxLng": -118.2605,
-        "from": {
-          "px": [
-            167,
-            251
-          ]
-        },
-        "to": {
-          "px": [
-            1181,
-            358
-          ]
-        }
-      },
-      {
-        "label": "part of (Orange St)",
-        "name": "Wilshire Boulevard",
-        "entityId": "wilshire",
-        "namedAfter": "{{H. Gaylord Wilshire}} (1861–1927), developer, publisher and socialist candidate, who subdivided the tract the first stretch ran through, once this stretch was folded into Wilshire Boulevard",
-        "namedAfterLink": "https://en.wikipedia.org/wiki/H._Gaylord_Wilshire",
-        "planned": {
-          "text": "by 1878",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1878",
-            "until": "?",
-            "name": "Orange Street",
-            "entityId": "orange-st-wilshire",
-            "formInForce": "Orange Street",
-            "how": "origin",
-            "origin": "labeled “ORANGE ST” on the 1878 Nichols Addition {{(source)}} — the street that became the downtown end of Wilshire Boulevard, lettered here on the 1878 Nichols Addition (documents/mr003-569). It took two attempts. In about June 1908 the council renamed it Wilshire Boulevard and sign posts went up, and in December the ordinance was repealed after Wilshire Boulevard's own residents protested — “Orange street is still Orange street” (documents/lah-1908-07-14, documents/lah-1908-12-05). On Apr. 1, 1924 the council passed the change again, unanimously, and Mayor George E. Cryer signed it on Apr. 11 (documents/laevex-1924-04-01, documents/lae-1924-04-12)",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
-          },
-          {
-            "from": "by 2017",
-            "until": null,
-            "name": "Wilshire Boulevard",
-            "entityId": "wilshire",
-            "formInForce": "Wilshire Boulevard",
-            "how": "renaming",
-            "origin": "labeled “WILSHIRE BOULEVARD” on the 2017 Tract No. 71141 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB1397/TR1397-017.pdf"
+            "origin": "renamed, per a newspaper report: Orange street becomes Wilshire boulevard {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAE19240412.1.18"
           }
         ],
         "note": "Named in Dec. 1897, when Sixth Street from Hoover Street to the west city boundary was changed to Wilshire Boulevard — fifteen months after H. G. Wilshire petitioned the council about that street. The name then travelled east in stages: Orange Street, between Figueroa and Alvarado, was folded into it in April 1924 after a first attempt in 1908 had been repealed (documents/laevex-1924-04-01, documents/lae-1924-04-12). The council's stated aim in 1924 was “a continuous thoroughfare from the heart of the business district of the city to the ocean”.",
@@ -65026,7 +63418,7 @@ const STREET_DATA = {
           "text": "1875 (Block 22 1/2, Hancock's Survey)",
           "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-016.pdf"
         },
-        "knownFraction": 0.19,
+        "knownFraction": 0.98,
         "earliest": {
           "year": 1878,
           "kind": "by"
@@ -65057,35 +63449,38 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR003/MR003-569.pdf"
           },
           {
-            "title": "Tract No. 71141 in the City of Los Angeles (May 4, 2017; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB1397/TR1397-017.pdf"
+            "title": "Plat of Subdivision of a Portion of Lot 1, Block 37, Hancock's Survey, Los Angeles City, Made at the Request of the Vestry of St. Paul's P.E. Church (M.R. 5-566, May 9, 1889; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR005/MR005-566.pdf"
           },
           {
             "title": "Los Angeles Examiner, Apr. 12, 1924 — Mayor Cryer signs the ordinance changing Orange street between Alvarado and Figueroa to Wilshire boulevard",
             "url": "https://cdnc.ucr.edu/?a=d&d=LAE19240412.1.18"
           },
           {
+            "title": "Tract No. 25510 in the City of Los Angeles (Feb. 26, 1964; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0718/TR0718-007.pdf"
+          },
+          {
+            "title": "Tract No. 71141 in the City of Los Angeles (May 4, 2017; identified by map alignment, not a lot-level record)",
+            "url": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB1397/TR1397-017.pdf"
+          },
+          {
             "title": "L.A. Street Names: Orange Street (the old Orange Street ran between Figueroa and Alvarado and “became part of Wilshire in April 1924”)",
             "url": "https://lastreetnames.com/street/orange-street/"
           }
         ],
-        "minLng": -118.2605,
-        "maxLng": -118.259,
+        "minLng": -118.262,
+        "maxLng": -118.2593,
         "from": {
           "px": [
-            1181,
-            358
+            1213,
+            464
           ]
         },
-        "to": {
-          "px": [
-            1234,
-            1016
-          ]
-        }
+        "to": "Figueroa Street"
       },
       {
-        "label": "part of",
+        "label": "beyond Figueroa",
         "name": "Wilshire Boulevard",
         "entityId": "wilshire",
         "namedAfter": "{{H. Gaylord Wilshire}} (1861–1927), developer, publisher and socialist candidate, who subdivided the tract the first stretch ran through — how and when this stretch joined Wilshire Boulevard is not yet researched",
@@ -65123,13 +63518,8 @@ const STREET_DATA = {
             "url": "https://cdnc.ucr.edu/?a=d&d=LAE19240412.1.18"
           }
         ],
-        "minLng": -118.259,
-        "from": {
-          "px": [
-            1234,
-            1016
-          ]
-        },
+        "minLng": -118.2593,
+        "from": "Figueroa Street",
         "to": null
       }
     ]
@@ -65388,7 +63778,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (original Winston St)",
+        "label": "beyond Wall (original Winston St)",
         "name": "Winston Street",
         "entityId": "winston-st",
         "namedAfter": "{{James Brown Winston}} (1820–1884), the city's first health officer, Common Council member, county supervisor and who with his wife operated the Bella Union Hotel, and who had lived on the street",
@@ -65441,28 +63831,44 @@ const STREET_DATA = {
           }
         ],
         "minLng": -118.2462,
-        "maxLng": -118.2449,
+        "maxLng": -118.2452,
         "from": {
           "px": [
             303,
             94
           ]
         },
-        "to": {
-          "px": [
-            259,
-            1471
-          ]
-        }
+        "to": "Wall Street"
       },
       {
-        "label": "part of",
+        "label": "Wall to San Pedro (Shaw St)",
         "name": "Winston Street",
         "entityId": "winston-st",
-        "namedAfter": "{{James Brown Winston}} (1820–1884), the city's first health officer, Common Council member, county supervisor and who with his wife operated the Bella Union Hotel, and who had lived on the street — how and when this stretch joined Winston Street is not yet researched",
+        "namedAfter": "{{James Brown Winston}} (1820–1884), the city's first health officer, Common Council member, county supervisor and who with his wife operated the Bella Union Hotel, and who had lived on the street, once this stretch was folded into Winston Street",
         "namedAfterLink": "https://en.wikipedia.org/wiki/James_Brown_Winston",
         "planned": "not yet researched",
         "built": "not yet researched",
+        "nameHistory": [
+          {
+            "from": "?",
+            "until": "Apr. 1889",
+            "name": "Shaw Street",
+            "entityId": "shaw-winston",
+            "formInForce": "Shaw Street",
+            "origin": "arrival on this stretch not directly documented — the name of the block of today's Winston Street between Wall and San Pedro, until Ordinance No. 48 of May 1889 changed it to Winston Street",
+            "originLink": null
+          },
+          {
+            "from": "Apr. 1889",
+            "until": null,
+            "name": "Winston Street",
+            "entityId": "winston-st",
+            "formInForce": "Winston Street",
+            "how": "renaming",
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          }
+        ],
         "note": "Given to Ozier Lane in 1887, three years after Winston's death, for a man who had lived on it. The council's first attempt was postponed in June (documents/lah-1887-06-14).",
         "attested": false,
         "absentAsOf": {
@@ -65472,6 +63878,7 @@ const STREET_DATA = {
         "absentYear": 1849,
         "categories": [
           "person",
+          "renamed",
           "basis-attested"
         ],
         "ancestors": [
@@ -65484,17 +63891,16 @@ const STREET_DATA = {
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18870614.1.2"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Map of the Mills' Tract in the City of Los Angeles (M.R. 12-26, Nov. 1886)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR012/MR012-026.pdf"
           }
         ],
-        "minLng": -118.2449,
-        "from": {
-          "px": [
-            259,
-            1471
-          ]
-        },
+        "minLng": -118.2452,
+        "from": "Wall Street",
         "to": null
       }
     ]
@@ -65644,7 +64050,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Nichols Ave)",
+        "label": "beyond 6th (Nichols Ave)",
         "name": "Witmer Street",
         "entityId": "witmer-street",
         "namedAfter": "{{Henry Clayton Witmer}} (1856–1909), banker and real-estate developer, whose family's land was Crown Hill, once this stretch was folded into Witmer Street",
@@ -65657,7 +64063,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1885",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Nichols Avenue",
             "entityId": "nichols-ave",
             "formInForce": "Nichols Avenue",
@@ -65666,19 +64072,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-036.pdf"
           },
           {
-            "from": "by 1909",
+            "from": "Apr. 1889",
             "until": null,
             "name": "Witmer Street",
             "entityId": "witmer-street",
             "formInForce": "Witmer Street",
             "how": "renaming",
-            "origin": "labeled “WITMER” and “WITMER STREET” on the 1909 Crownwood (sheets 1, 2) and the 1923 Tract No. 5941 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0015/TR0015-166a.pdf"
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "Witmer reached Los Angeles in November 1884 and had founded the Los Angeles Improvement Company two months later; the California Bank followed in 1887, with Moses L. Wicks and a son of Henry Mayo Newhall among his partners. Of everything the Witmers owned they were most associated with their 650 acres on Crown Hill, which this street climbs. Named January 1886.",
         "attested": true,
-        "knownFraction": 0.69,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1885,
           "kind": "by"
@@ -65712,6 +64118,10 @@ const STREET_DATA = {
           {
             "title": "Map of Bentley & Crippens Subdivision of the East Half of Lot 7, Block 38, Hancock's Survey, Los Angeles, California (M.R. 7-96, Apr. 1, 1886; identified by map alignment, not a lot-level record)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-096.pdf"
+          },
+          {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "title": "Map of Day, Hinton and Mathes Resubdivision of Lots 1, 2, 3, 4, 5 and 6 and Included Alley of Block N, Colina Park (M.R. 37-78, Oct. 18, 1889; identified by map alignment, not a lot-level record)",
@@ -65742,7 +64152,7 @@ const STREET_DATA = {
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
           }
         ],
-        "minLat": 34.0588,
+        "minLat": 34.0555,
         "maxLat": 34.0602,
         "from": {
           "px": [
@@ -65750,121 +64160,10 @@ const STREET_DATA = {
             585
           ]
         },
-        "to": {
-          "px": [
-            594,
-            1793
-          ]
-        }
+        "to": "6th Street"
       },
       {
-        "label": "part of (Nichols Ave)",
-        "name": "Witmer Street",
-        "entityId": "witmer-street",
-        "namedAfter": "{{Henry Clayton Witmer}} (1856–1909), banker and real-estate developer, whose family's land was Crown Hill, once this stretch was folded into Witmer Street",
-        "namedAfterLink": "https://lastreetnames.com/street/witmer-street/",
-        "planned": {
-          "text": "by 1885",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-036.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1885",
-            "until": "?",
-            "name": "Nichols Avenue",
-            "entityId": "nichols-ave",
-            "formInForce": "Nichols Avenue",
-            "how": "origin",
-            "origin": "labeled “Nichols Avenue” and “Nichols Ave” on the 1885 Colina Park, the 1886 Bentley & Crippens Subdivision and the 1889 Day, Hinton and Mathes Resubdivision {{(source)}} — John Gregg Nichols (1812–1898), mayor of Los Angeles, or his son John Jr. (1851–1916) — the family that owned this ground before it was subdivided",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-036.pdf"
-          },
-          {
-            "from": "?",
-            "until": null,
-            "name": "Witmer Street",
-            "entityId": "witmer-street",
-            "formInForce": "Witmer Street",
-            "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
-          }
-        ],
-        "note": "Witmer reached Los Angeles in November 1884 and had founded the Los Angeles Improvement Company two months later; the California Bank followed in 1887, with Moses L. Wicks and a son of Henry Mayo Newhall among his partners. Of everything the Witmers owned they were most associated with their 650 acres on Crown Hill, which this street climbs. Named January 1886.",
-        "attested": true,
-        "knownFraction": 0.02,
-        "earliest": {
-          "year": 1885,
-          "kind": "by"
-        },
-        "categories": [
-          "person",
-          "alive",
-          "landowner",
-          "renamed",
-          "basis-eponymous"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "formerCategories": [
-          "person",
-          "politician",
-          "mayor",
-          "landowner"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "Recorded map: “Crownwood” (Witmer’s Subdivision of parts of Lots 2 and 7, Block 38, Hancock Survey; surveyed Nov. 1909 by Chas. Forman Jr.), M.B. 15-166",
-            "url": "https://pw.lacounty.gov/smpm/landrecords/pdf/TR0015-166a.pdf"
-          },
-          {
-            "title": "Map of Colina Park, Los Angeles City, California (M.R. 7-36, Nov. 28, 1885; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-036.pdf"
-          },
-          {
-            "title": "Map of Bentley & Crippens Subdivision of the East Half of Lot 7, Block 38, Hancock's Survey, Los Angeles, California (M.R. 7-96, Apr. 1, 1886; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-096.pdf"
-          },
-          {
-            "title": "Map of Day, Hinton and Mathes Resubdivision of Lots 1, 2, 3, 4, 5 and 6 and Included Alley of Block N, Colina Park (M.R. 37-78, Oct. 18, 1889; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR037/MR037-078.pdf"
-          },
-          {
-            "title": "Map of the Los Angeles Improvement Co.'s Subdivision of Part of Lot 2, Block 38, Hancock's Survey (M.R. 7-56, Jan. 26, 1886)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-056.pdf"
-          },
-          {
-            "title": "L.A. Street Names: Union Avenue — of the adjoining Crown Hill land, “The land's previous owners were mayors Prudent Beaudry and John G. Nichols.”",
-            "url": "https://lastreetnames.com/street/union-avenue/"
-          },
-          {
-            "title": "L.A. Street Names: Nichols Canyon Road — “Named for John Gregg Nichols (1812-1898) and/or his son John Jr. (1851-1916). The elder Nichols… wagoned out to California in 1849 and settled in Los Angeles the following year… wound up serving three terms as mayor.”",
-            "url": "https://lastreetnames.com/street/nichols-canyon-road/"
-          },
-          {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee's street-name list: “Witmer St., Nichols St. and Logan Ave., changed to Nichols St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          }
-        ],
-        "minLat": 34.0558,
-        "maxLat": 34.0588,
-        "from": {
-          "px": [
-            594,
-            1793
-          ]
-        },
-        "to": {
-          "px": [
-            589,
-            388
-          ]
-        }
-      },
-      {
-        "label": "part of (Logan Ave)",
+        "label": "beyond 6th (Logan Ave)",
         "name": "Witmer Street",
         "entityId": "witmer-street",
         "namedAfter": "{{Henry Clayton Witmer}} (1856–1909), banker and real-estate developer, whose family's land was Crown Hill, once this stretch was folded into Witmer Street",
@@ -65887,7 +64186,7 @@ const STREET_DATA = {
           },
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Logan Avenue",
             "entityId": "logan-ave",
             "formInForce": "Logan Avenue",
@@ -65896,19 +64195,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-063.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
             "until": null,
             "name": "Witmer Street",
             "entityId": "witmer-street",
             "formInForce": "Witmer Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "Witmer reached Los Angeles in November 1884 and had founded the Los Angeles Improvement Company two months later; the California Bank followed in 1887, with Moses L. Wicks and a son of Henry Mayo Newhall among his partners. Of everything the Witmers owned they were most associated with their 650 acres on Crown Hill, which this street climbs. Named January 1886.",
         "attested": true,
-        "knownFraction": 0.01,
+        "knownFraction": 0.8,
         "earliest": {
           "year": 1885,
           "kind": "by"
@@ -65948,6 +64247,10 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-063.pdf"
           },
           {
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
+          },
+          {
             "title": "Map of the Los Angeles Improvement Co.'s Subdivision of Part of Lot 2, Block 38, Hancock's Survey (M.R. 7-56, Jan. 26, 1886)",
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-056.pdf"
           },
@@ -65965,13 +64268,8 @@ const STREET_DATA = {
           }
         ],
         "minLat": 34.0551,
-        "maxLat": 34.0558,
-        "from": {
-          "px": [
-            589,
-            388
-          ]
-        },
+        "maxLat": 34.0555,
+        "from": "6th Street",
         "to": {
           "px": [
             1032,
@@ -65980,7 +64278,7 @@ const STREET_DATA = {
         }
       },
       {
-        "label": "part of (Logan Ave)",
+        "label": "beyond 7th (Logan Ave)",
         "name": "Witmer Street",
         "entityId": "witmer-street",
         "namedAfter": "{{Henry Clayton Witmer}} (1856–1909), banker and real-estate developer, whose family's land was Crown Hill, once this stretch was folded into Witmer Street",
@@ -65993,7 +64291,7 @@ const STREET_DATA = {
         "nameHistory": [
           {
             "from": "by 1887",
-            "until": "?",
+            "until": "Apr. 1889",
             "name": "Logan Avenue",
             "entityId": "logan-ave",
             "formInForce": "Logan Avenue",
@@ -66002,19 +64300,19 @@ const STREET_DATA = {
             "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-063.pdf"
           },
           {
-            "from": "?",
+            "from": "Apr. 1889",
             "until": null,
             "name": "Witmer Street",
             "entityId": "witmer-street",
             "formInForce": "Witmer Street",
             "how": "renaming",
-            "origin": "arrival on this stretch not directly documented",
-            "originLink": null
+            "origin": "renamed per Ord. 48, the 1889 omnibus (212 changes) {{(source)}}",
+            "originLink": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           }
         ],
         "note": "Witmer reached Los Angeles in November 1884 and had founded the Los Angeles Improvement Company two months later; the California Bank followed in 1887, with Moses L. Wicks and a son of Henry Mayo Newhall among his partners. Of everything the Witmers owned they were most associated with their 650 acres on Crown Hill, which this street climbs. Named January 1886.",
         "attested": true,
-        "knownFraction": 0,
+        "knownFraction": 0.79,
         "earliest": {
           "year": 1887,
           "kind": "by"
@@ -66040,92 +64338,8 @@ const STREET_DATA = {
             "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-063.pdf"
           },
           {
-            "title": "Map of the Wright & Lynch Tract, Being a Part of Lot 2, Block 37, Hancock's Survey, of the 35 Acre Tract, City of Los Angeles, California (M.R. 55-14, Aug. 9, 1893)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR055/MR055-014.pdf"
-          },
-          {
-            "title": "Map of the Los Angeles Improvement Co.'s Subdivision of Part of Lot 2, Block 38, Hancock's Survey (M.R. 7-56, Jan. 26, 1886)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR007/MR007-056.pdf"
-          },
-          {
-            "title": "Los Angeles Herald, Oct. 11, 1888 — the special committee's street-name list: “Witmer St., Nichols St. and Logan Ave., changed to Nichols St.”",
-            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
-          }
-        ],
-        "minLat": 34.0533,
-        "maxLat": 34.0551,
-        "from": {
-          "px": [
-            1032,
-            1604
-          ]
-        },
-        "to": {
-          "px": [
-            768,
-            381
-          ]
-        }
-      },
-      {
-        "label": "part of (Logan Ave)",
-        "name": "Witmer Street",
-        "entityId": "witmer-street",
-        "namedAfter": "{{Henry Clayton Witmer}} (1856–1909), banker and real-estate developer, whose family's land was Crown Hill, once this stretch was folded into Witmer Street",
-        "namedAfterLink": "https://lastreetnames.com/street/witmer-street/",
-        "planned": {
-          "text": "by 1887",
-          "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-063.pdf"
-        },
-        "built": "not yet researched",
-        "nameHistory": [
-          {
-            "from": "by 1887",
-            "until": "?",
-            "name": "Logan Avenue",
-            "entityId": "logan-ave",
-            "formInForce": "Logan Avenue",
-            "how": "origin",
-            "origin": "labeled “Logan Ave” on the 1887 Orange Heights {{(source)}} — lettered on Orange Heights in June 1887 (documents/mr018-063), George R. Shatto's tract, along what is now Witmer Street. In Oct. 1888 the city council's street-name committee proposed folding it, with Witmer Street, into Nichols Street. Nothing found says who Logan was",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-063.pdf"
-          },
-          {
-            "from": "by 1915",
-            "until": null,
-            "name": "Witmer Street",
-            "entityId": "witmer-street",
-            "formInForce": "Witmer Street",
-            "how": "renaming",
-            "origin": "labeled “WITMER STREET” on the 1915 Tract No. 2905 {{(source)}}",
-            "originLink": "https://pw.lacounty.gov/sur/nas/landrecords/tract/MB0030/TR0030-069.pdf"
-          }
-        ],
-        "note": "Witmer reached Los Angeles in November 1884 and had founded the Los Angeles Improvement Company two months later; the California Bank followed in 1887, with Moses L. Wicks and a son of Henry Mayo Newhall among his partners. Of everything the Witmers owned they were most associated with their 650 acres on Crown Hill, which this street climbs. Named January 1886.",
-        "attested": true,
-        "knownFraction": 0.63,
-        "earliest": {
-          "year": 1887,
-          "kind": "by"
-        },
-        "categories": [
-          "person",
-          "alive",
-          "landowner",
-          "renamed",
-          "basis-eponymous"
-        ],
-        "ancestors": [
-          "basis"
-        ],
-        "disputed": false,
-        "sources": [
-          {
-            "title": "Recorded map: “Crownwood” (Witmer’s Subdivision of parts of Lots 2 and 7, Block 38, Hancock Survey; surveyed Nov. 1909 by Chas. Forman Jr.), M.B. 15-166",
-            "url": "https://pw.lacounty.gov/smpm/landrecords/pdf/TR0015-166a.pdf"
-          },
-          {
-            "title": "Map of Orange Heights, Los Angeles, California (M.R. 18-63, June 21, 1887; identified by map alignment, not a lot-level record)",
-            "url": "https://pw.lacounty.gov/sur/nas/landrecords/misc/MR018/MR018-063.pdf"
+            "title": "Ordinance No. 48 (New Series), “An ordinance changing the names of certain streets and avenues in the city of Los Angeles, which, while forming one practically continuous street, have different names” — adopted Apr. 22, 1889, approved May 8, published (and in force) May 10, 1889",
+            "url": "https://cdnc.ucr.edu/?a=d&d=LAH18890510.1.7"
           },
           {
             "title": "Map of the Wright & Lynch Tract, Being a Part of Lot 2, Block 37, Hancock's Survey, of the 35 Acre Tract, City of Los Angeles, California (M.R. 55-14, Aug. 9, 1893)",
@@ -66144,23 +64358,18 @@ const STREET_DATA = {
             "url": "https://cdnc.ucr.edu/?a=d&d=LAH18881011.1.3"
           }
         ],
-        "minLat": 34.0521,
-        "maxLat": 34.0533,
+        "minLat": 34.0523,
+        "maxLat": 34.0551,
         "from": {
           "px": [
-            768,
-            381
+            1032,
+            1604
           ]
         },
-        "to": {
-          "px": [
-            572,
-            1356
-          ]
-        }
+        "to": "7th Street"
       },
       {
-        "label": "part of",
+        "label": "beyond 7th",
         "name": "Witmer Street",
         "entityId": "witmer-street",
         "namedAfter": "{{Henry Clayton Witmer}} (1856–1909), banker and real-estate developer, whose family's land was Crown Hill — how and when this stretch joined Witmer Street is not yet researched",
@@ -66190,13 +64399,8 @@ const STREET_DATA = {
           }
         ],
         "minLat": 34.0502,
-        "maxLat": 34.0521,
-        "from": {
-          "px": [
-            572,
-            1356
-          ]
-        },
+        "maxLat": 34.0523,
+        "from": "7th Street",
         "to": {
           "px": [
             282,

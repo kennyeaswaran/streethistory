@@ -212,7 +212,8 @@ console.log("giving a change row its stretch");
      re.confirmed === false && re.confirmedOn === undefined && re.street === "4th Street");
   ok("a whole-name row is refused: its document states no stretch",
      throwsWith(() => T.setStretch(HAND, 0, S), /whole name/) === true);
-  ok("a row that is not a change is refused", throwsWith(() => T.setStretch(HAND, 2, S), /only a change row/) === true);
+  ok("a row that is neither a renaming nor a name on a street is refused",
+     throwsWith(() => T.setStretch(HAND.replace('{ kind: "state", name: "fifth"', '{ kind: "absent", name: "fifth"'), 2, S), /only a renaming, or a row that puts a name/) === true);
   ok("a stretch with no street is refused", throwsWith(() => T.setStretch(U, 1, { street: "", fromCross: "A", toCross: "B" }), /needs its street/) === true);
   ok("a stretch whose two ends are the same is refused",
      throwsWith(() => T.setStretch(U, 1, { street: "X", fromCross: "A", toCross: "A" }), /must differ/) === true);
@@ -282,6 +283,39 @@ console.log("adding a row, and removing one");
      throwsWith(() => T.addRow(HAND, Object.assign({}, NEW, { says: ["nope"] })), /cites at least one excerpt/) === true);
   ok("…and one whose two names are the same", throwsWith(() => T.addRow(HAND, Object.assign({}, NEW, { to: "sixth" })), /respelling/) === true);
   ok("…and one that brings a stretch with it", throwsWith(() => T.addRow(HAND, Object.assign({}, NEW, { scope: "extent" })), /still to be chosen/) === true);
+}
+
+console.log("a row that puts a name on a street");
+{
+  // The document dedicates, opens or names a street: a state row. It is added
+  // with no street, given its stretch next, and only then can be confirmed.
+  const NEW = { kind: "state", name: "sixth", asWritten: "First street", attests: "planned-on", says: ["a"] };
+  const out = T.addRow(HAND, NEW), r = T.evalDocument(out).rows[3];
+  ok("it is added at the end, with the name as written and what it attests, and no street",
+     T.stable(r) === T.stable({ kind: "state", name: "sixth", asWritten: "First street", attests: "planned-on", says: ["a"], confirmed: false }), JSON.stringify(r));
+  ok("…written as a person would write it",
+     out.includes(`    { kind: "state", name: "sixth", asWritten: "First street",\n      attests: "planned-on",\n      says: ["a"],\n      confirmed: false }\n  ]`), out.split("\n").slice(-7).join("|"));
+  ok("…and what it attests is left out where it is the document's own",
+     !("attests" in T.evalDocument(T.addRow(HAND, { kind: "state", name: "sixth", asWritten: "First street", says: ["a"] })).rows[3]));
+  ok("it needs the name as the document writes it", throwsWith(() => T.addRow(HAND, { kind: "state", name: "sixth", asWritten: " ", says: ["a"] }), /as the document writes it/) === true);
+  ok("…and a kind of attesting the model has", throwsWith(() => T.addRow(HAND, Object.assign({}, NEW, { attests: "imagined" })), /not one of the things/) === true);
+  ok("with no street it cannot be confirmed", throwsWith(() => T.setConfirmed(out, 3, true, "2026-12-04"), /choose its stretch first/) === true);
+  const d0 = T.describeRow(r, T.evalDocument(out), id => id);
+  ok("…and says so in words", d0.draws === false && /does not yet say which/.test(d0.claim) && /cannot be confirmed until/.test(d0.puts), d0.claim);
+  const placed = T.setStretch(out, 3, { street: "6th Street", fromCross: "A Street", toCross: { ll: [34.05, -118.25] } }), pr = T.evalDocument(placed).rows[3];
+  ok("its stretch is written with the ends a state row has, from and to",
+     pr.street === "6th Street" && pr.from === "A Street" && pr.to.ll.join() === "34.05,-118.25" && !("fromCross" in pr) && !("scope" in pr) && pr.confirmed === false);
+  ok("…on a line of its own after the name",
+     placed.includes(`asWritten: "First street",\n      street: "6th Street", from: "A Street", to: { ll: [34.05, -118.25] },\n      attests:`), placed.split("\n").slice(-8).join("|"));
+  ok("…and then it can be confirmed", T.evalDocument(T.setConfirmed(placed, 3, true, "2026-12-04")).rows[3].confirmed === true);
+  ok("taking the stretch away again restores the file byte for byte", T.setStretch(placed, 3, null) === out);
+  ok("an end that is not known is refused: a name on a street has its whole stretch or none",
+     throwsWith(() => T.setStretch(out, 3, { street: "6th Street", fromCross: "A Street", toCross: { unknown: true } }), /needs both ends/) === true);
+  // row 3 of HAND is a state row written directly, with its stretch
+  const moved = T.setStretch(HAND, 2, { street: "5th Street", fromCross: "A Street", toCross: "C Street" }), mr = T.evalDocument(moved).rows[2];
+  ok("an existing row's stretch can be changed, and the row is then a proposal",
+     mr.to === "C Street" && mr.from === "A Street" && mr.confirmed === false &&
+     moved.split("\n").filter((l, i) => l !== HAND.split("\n")[i]).length === 1, JSON.stringify(mr));
 }
 
 console.log("excerpts that will have no row");
@@ -367,9 +401,12 @@ console.log("rows worth looking for");
      f({ kind: "change", scope: "extent-unresolved", street: "A", fromCross: "B", toCross: { unknown: true } }) === "partial");
   ok("a stretch that ends at a point is not open-ended",
      f({ kind: "change", scope: "extent", street: "A", fromCross: "B", toCross: { ll: [34, -118] } }) === null);
-  ok("a stretch between two cross streets, a whole-name change and a row that is not a change are not flagged",
+  ok("a stretch between two cross streets, a whole-name change and a row of another kind are not flagged",
      f({ kind: "change", scope: "extent", street: "A", fromCross: "B", toCross: "C" }) === null &&
-     f({ kind: "change", scope: "whole-name" }) === null && f({ kind: "state", street: "A", from: null, to: null }) === null);
+     f({ kind: "change", scope: "whole-name" }) === null && f({ kind: "absent", street: "A", from: null, to: null }) === null);
+  ok("a name on a street is flagged the same way, by its own ends: no street yet, an open end, the whole street, or nothing",
+     f({ kind: "state", name: "x" }) === "missing" && f({ kind: "state", street: "A", from: "B", to: null }) === "open" &&
+     f({ kind: "state", street: "A", from: null, to: null }) === "whole" && f({ kind: "state", street: "A", from: "B", to: "C" }) === null);
 }
 
 console.log("where a stretch is on the ground");
@@ -473,6 +510,7 @@ console.log("every textual document in documents/");
     .map(e => e.name).filter(id => fs.existsSync(path.join(DOCS, id, id + ".js"))).sort();
   let textual = 0, rows = 0, waiting = 0;
   const unreadable = [], miscounted = [], unaddressable = [], notExact = [], notAddable = [], notMarkable = [];
+  const confirmedStreetless = []; let streetless = 0;
   let unusedTotal = 0;
   for (const id of ids) {
     const text = fs.readFileSync(path.join(DOCS, id, id + ".js"), "utf8");
@@ -503,13 +541,22 @@ console.log("every textual document in documents/");
     doc.rows.forEach((r, i) => {
       if (r.confirmed !== false) return;
       waiting++;
+      // A row that puts a name on a street and has no street yet is the one
+      // kind of waiting row that must NOT be confirmable (MODEL-SPEC §5.5).
+      // The corpus has them whenever one is half made, so this is not a fault.
+      if (r.kind === "state" && r.street == null) {
+        streetless++;
+        if (throwsWith(() => T.setConfirmed(text, i, true, "2000-01-01"), /choose its stretch first/) !== true) confirmedStreetless.push(`${id}.rows[${i}]`);
+        return;
+      }
       try {
         const out = T.setConfirmed(text, i, true, "2000-01-01");
         if (T.setConfirmed(out, i, false) !== text) notExact.push(`${id}.rows[${i}]`);
       } catch (e) { unaddressable.push(`${id}.rows[${i}]: ${e.message}`); }
     });
   }
-  console.log(`  --  ${textual} textual documents, ${rows} rows, ${waiting} waiting to be confirmed`);
+  console.log(`  --  ${textual} textual documents, ${rows} rows, ${waiting} waiting to be confirmed` +
+              (streetless ? ` (${streetless} of them a name on a street with no street chosen yet)` : ""));
 
   // THE STRETCHES, against the real streets. The documents tool offers a
   // street's crossings and writes the chosen ones into a row; tools/check-model.js
@@ -526,6 +573,21 @@ console.log("every textual document in documents/");
     let doc; try { doc = T.evalDocument(text); } catch (e) { continue; }
     if (!T.isTextual(doc)) continue;
     doc.rows.forEach((r, i) => {
+      // A name on a street: its stretch resolves on the real streets, and can be rewritten and taken away.
+      if (r.kind === "state") {
+        settable++;
+        if (typeof r.street === "string") {
+          stretches++;
+          const st = G.stretch(real, r.street, r.from == null ? null : r.from, r.to == null ? null : r.to);
+          if (st.problems.length || !st.lines.length) unresolved.push(`${id}.rows[${i}]: ${st.problems.join("; ") || "no pavement"}`);
+        }
+        try {
+          const out = T.setStretch(text, i, { street: "Main Street", fromCross: "1st Street", toCross: "2nd Street" });
+          const back = T.evalDocument(T.setStretch(out, i, null)).rows[i];
+          if ("street" in back || "from" in back || "to" in back) notSettable.push(`${id}.rows[${i}]: did not clear`);
+        } catch (e) { notSettable.push(`${id}.rows[${i}]: ${e.message}`); }
+        return;
+      }
       if (r.kind !== "change") return;
       if (r.scope === "extent") {
         stretches++;
@@ -561,6 +623,7 @@ console.log("every textual document in documents/");
   ok("every document file can be read by the tool", unreadable.length === 0, unreadable.slice(0, 5).join(" | "));
   ok("every textual document's rows can be told apart in its source", miscounted.length === 0, miscounted.slice(0, 5).join(" | "));
   ok("every unconfirmed row can be confirmed, and the edit proves itself", unaddressable.length === 0, unaddressable.slice(0, 5).join(" | "));
+  ok("…except a name on a street that has no street yet, which is refused", confirmedStreetless.length === 0, confirmedStreetless.join(", "));
   ok("…and taken back, leaving the file byte for byte as it was", notExact.length === 0, notExact.slice(0, 8).join(", "));
 }
 

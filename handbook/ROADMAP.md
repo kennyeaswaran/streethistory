@@ -393,7 +393,14 @@ excerpt still to be dealt with (758 excerpts that day, 176 of them Ordinance
 corpus** lists those, to come back to as coverage grows; it is the WANTED
 list the "lines with no row" idea below was after. A row still waiting to be confirmed can
 be removed (`removeRow()`), which is also how a wrong proposal is rejected;
-a confirmed row has its confirmation taken back first.
+a confirmed row has its confirmation taken back first. The new row can also
+be one that **puts a name on a street** (a `state` row: the excerpt dedicates,
+opens or names it, or shows it in use): the form asks for the name, the name
+as the excerpt writes it, and what it attests, and the street and its two
+ends are then chosen on the map in the row's card, as for a renaming.
+Until they are, the row has no street and cannot be confirmed (MODEL-SPEC
+§5.5). The map's form now changes the stretch of any such row, the two that
+were already in the corpus included.
 **Find narrows the rows too.** Words in the Find box choose the documents,
 and inside the open one only the rows that have them (in a name, a street, the
 wording, or an excerpt the row cites and its neighbours do not all cite), and

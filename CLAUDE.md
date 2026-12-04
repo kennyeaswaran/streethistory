@@ -446,7 +446,11 @@ keeps every one of its entries subsumed or accepted.
   runs to the street's own end, which is sometimes the document and
   sometimes an over-claim). **Excerpts** (2026-12-04): each says which rows
   cite it; from one that no row cites, the tool can add a renaming row
-  (`addRow()`: existing name entities only, `confirmed: false`), or mark it
+  (`addRow()`: existing name entities only, `confirmed: false`) or a row
+  that puts a name on a street (a `state` row, added with no street, which
+  the map in its card then supplies; an unconfirmed state row on a textual
+  document may lack its street, MODEL-SPEC §5.5, and cannot be confirmed
+  until it has one), or mark it
   `noRow` with a reason from the closed list `NO_ROW` in `data/doc-text.js`
   (MODEL-SPEC §5.7; the checker reads the same list, and a row citing a
   marked excerpt is an error). "No row yet" filters for documents with an

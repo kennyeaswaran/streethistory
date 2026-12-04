@@ -166,6 +166,9 @@
                       `the document has ${(before.rows || []).length}) — edit it by hand`);
     const span = spans.rows[index];
     if (!span) throw new Error(`no row ${index} in this document`);
+    const asked = (before.rows || [])[index];
+    if (value && asked && asked.kind === "state" && asked.street == null)
+      throw new Error("this row puts a name on a street and does not yet say which street — choose its stretch first");
     const c = findProp(text, spans, span, "confirmed");
     if (!c) throw new Error("this row has no `confirmed` flag — it was authored directly, not proposed (MODEL-SPEC §5.5)");
     if (value && c.raw !== "false") throw new Error("this row is already confirmed");
@@ -295,10 +298,14 @@
       throw new Error(`this file's rows could not be told apart in its source — edit it by hand`);
     const span = spans.rows[index], row = (before.rows || [])[index];
     if (!span || !row) throw new Error(`no row ${index} in this document`);
-    if (row.kind !== "change") throw new Error("only a change row's stretch can be chosen here");
-    if (row.scope !== "extent" && row.scope !== "extent-unresolved")
+    // A STATE ROW (a name on a street) keeps its ends in `from` and `to`, has
+    // no scope, and has no way to say an end is not known: it has its whole
+    // stretch or none. With none it is a proposal waiting for its ground.
+    const isState = row.kind === "state";
+    if (!isState && row.kind !== "change") throw new Error("only a renaming, or a row that puts a name on a street, has a stretch to choose");
+    if (!isState && row.scope !== "extent" && row.scope !== "extent-unresolved")
       throw new Error("this row is about a whole name: the document states no stretch, so none can be written (MODEL-SPEC §5.6)");
-    const scope = findProp(text, spans, span, "scope");
+    const scope = findProp(text, spans, span, isState ? "kind" : "scope");
     const q = scope.quotedKey ? '"' : "";
     const K = k => `${q}${k}${q}`;
     let clean = null;                  // the stretch as it will be written
@@ -315,9 +322,11 @@
         else throw new Error("each end is a cross street's name, null for the street's own end, a point { ll: [lat, lng] }, or { unknown: true }");
       }
       if (typeof clean.fromCross === "string" && clean.fromCross === clean.toCross) throw new Error("the two ends of a stretch must differ");
+      if (isState && (isUnknownEnd(clean.fromCross) || isUnknownEnd(clean.toCross)))
+        throw new Error("a row that puts a name on a street needs both ends of its stretch: it has no way to say one is not known");
     }
     const newScope = clean && !isUnknownEnd(clean.fromCross) && !isUnknownEnd(clean.toCross) ? "extent" : "extent-unresolved";
-    const unconfirm = row.scope === "extent" || newScope === "extent";
+    const unconfirm = isState || row.scope === "extent" || newScope === "extent";
     // An end as it is written in the file, in the file's own style of key.
     const V = v => v === null ? "null" : typeof v === "string" ? JSON.stringify(v)
       : v.unknown ? `{ ${K("unknown")}: true }`
@@ -325,17 +334,21 @@
     const has = (t, k) => !!propOf(t, index, k);
     stretch = clean;
 
-    let out = setValue(text, index, "scope", JSON.stringify(newScope));
-    const fields = ["street", "fromCross", "toCross"];
+    // The row's own names for the three things, and the property a new line
+    // of them goes after.
+    const fields = isState ? ["street", "from", "to"] : ["street", "fromCross", "toCross"];
+    const given = stretch ? [stretch.street, stretch.fromCross, stretch.toCross] : null;
+    let out = isState ? text : setValue(text, index, "scope", JSON.stringify(newScope));
+    const anchor = isState ? ["asWritten", "name", "kind"].find(k => has(out, k)) : "scope";
     if (stretch) {
       const missing = [];
-      for (const k of fields) {
-        if (has(out, k)) out = setValue(out, index, k, V(stretch[k]));
-        else missing.push(`${K(k)}: ${V(stretch[k])}`);
-      }
+      fields.forEach((k, n) => {
+        if (has(out, k)) out = setValue(out, index, k, V(given[n]));
+        else missing.push(`${K(k)}: ${V(given[n])}`);
+      });
       if (missing.length) {
-        const at = propOf(out, index, "scope");
-        out = insertAfter(out, index, "scope", ",\n" + indentOf(out, at.keyStart) + missing.join(", "));
+        const at = propOf(out, index, anchor);
+        out = insertAfter(out, index, anchor, ",\n" + indentOf(out, at.keyStart) + missing.join(", "));
       }
     } else {
       for (const k of fields) if (has(out, k)) out = removeProp(out, index, k);
@@ -346,7 +359,7 @@
         if (c.raw !== "false") out = setValue(out, index, "confirmed", "false");
         if (has(out, "confirmedOn")) out = removeProp(out, index, "confirmedOn");
       } else {
-        out = insertAfter(out, index, stretch ? "toCross" : "scope", `, ${K("confirmed")}: false`);
+        out = insertAfter(out, index, stretch ? fields[2] : anchor, `, ${K("confirmed")}: false`);
       }
     }
 
@@ -357,8 +370,8 @@
     try { after = evalDocument(out); }
     catch (e) { throw new Error("the edited file no longer evaluates — nothing written (" + e.message + ")"); }
     const want = JSON.parse(JSON.stringify(before)), w = want.rows[index];
-    w.scope = newScope;
-    for (const k of fields) { if (stretch) w[k] = stretch[k]; else delete w[k]; }
+    if (!isState) w.scope = newScope;
+    fields.forEach((k, n) => { if (stretch) w[k] = given[n]; else delete w[k]; });
     if (unconfirm) { w.confirmed = false; delete w.confirmedOn; }
     if (stable(JSON.parse(JSON.stringify(after))) !== stable(want))
       throw new Error("the edited file says something other than the stretch asked for — nothing written");
@@ -427,8 +440,19 @@
     return out;
   }
 
-  // A new change row at the end of `rows`, waiting to be confirmed.
+  // What a row can attest (MODEL-SPEC §4.2), in the words the tool offers. A
+  // row says it only where it differs from its document.
+  const ATTESTS = {
+    "planned-on": "it is the act itself: the street is laid out, dedicated or named on this date",
+    "planned-by": "the street was planned or named by this date",
+    "built-on": "the street was opened or accepted on this date",
+    "built-by": "the street was in use by this date"
+  };
+
+  // A new row at the end of `rows`, waiting to be confirmed. A renaming:
   //   row = { from, to, scope: "whole-name" | "extent-unresolved", says: [excerpt id, …], wording? }
+  // or a name on a street:
+  //   row = { kind: "state", name, asWritten, says: […], attests? }
   // It is written the way the files are written by hand, in the file's own
   // style of key. A stretch is chosen afterwards (setStretch): a new row on
   // part of a street starts with none.
@@ -437,16 +461,31 @@
     if (spans.rows.length !== (before.rows || []).length)
       throw new Error("this file's rows could not be told apart in its source — edit it by hand");
     const ids = new Set((before.excerpts || []).map(x => x.id));
-    if (!row || typeof row.from !== "string" || !row.from || typeof row.to !== "string" || !row.to)
-      throw new Error("a new row needs the old name and the new name");
-    if (row.from === row.to) throw new Error("the old name and the new name are the same: a respelling is written by hand, with toForm");
-    if (row.scope !== "whole-name" && row.scope !== "extent-unresolved")
-      throw new Error("a new row is about the whole name, or about a stretch still to be chosen");
-    if (!Array.isArray(row.says) || !row.says.length || !row.says.every(id => ids.has(id)))
+    if (!row || !Array.isArray(row.says) || !row.says.length || !row.says.every(id => ids.has(id)))
       throw new Error("a new row cites at least one excerpt of this document");
-    const made = { kind: "change", from: row.from, to: row.to, scope: row.scope };
-    if (typeof row.wording === "string" && row.wording.trim()) made.wording = row.wording.trim();
-    made.says = row.says.slice(); made.mechanism = "renaming"; made.confirmed = false;
+    const state = row.kind === "state";
+    let made;
+    if (state) {
+      // A NAME ON A STREET: the document dedicates, opens or names it, or
+      // shows it in use. The row starts with no street; its ground is chosen
+      // next (setStretch), and until then it cannot be confirmed.
+      if (typeof row.name !== "string" || !row.name) throw new Error("a new row needs the street's name");
+      if (typeof row.asWritten !== "string" || !row.asWritten.trim())
+        throw new Error("a row that puts a name on a street needs the name as the document writes it");
+      if (row.attests != null && !Object.prototype.hasOwnProperty.call(ATTESTS, row.attests)) throw new Error("that is not one of the things a row can attest");
+      made = { kind: "state", name: row.name, asWritten: row.asWritten.trim() };
+      if (row.attests) made.attests = row.attests;
+      made.says = row.says.slice(); made.confirmed = false;
+    } else {
+      if (typeof row.from !== "string" || !row.from || typeof row.to !== "string" || !row.to)
+        throw new Error("a new row needs the old name and the new name");
+      if (row.from === row.to) throw new Error("the old name and the new name are the same: a respelling is written by hand, with toForm");
+      if (row.scope !== "whole-name" && row.scope !== "extent-unresolved")
+        throw new Error("a new row is about the whole name, or about a stretch still to be chosen");
+      made = { kind: "change", from: row.from, to: row.to, scope: row.scope };
+      if (typeof row.wording === "string" && row.wording.trim()) made.wording = row.wording.trim();
+      made.says = row.says.slice(); made.mechanism = "renaming"; made.confirmed = false;
+    }
 
     const q = spans.quoted ? '"' : "", K = k => `${q}${k}${q}`, S = JSON.stringify;
     const last = spans.rows[spans.rows.length - 1];
@@ -460,9 +499,14 @@
       indent = lead + "  "; at = spans.arrayOpen + 1; pre = "\n" + indent;
       post = /^\s*\]/.test(text.slice(at)) && !/^[ \t]*\n/.test(text.slice(at)) ? "\n" + lead : "";
     }
-    const lines = [`{ ${K("kind")}: "change", ${K("from")}: ${S(made.from)}, ${K("to")}: ${S(made.to)},`, `${K("scope")}: ${S(made.scope)},`];
+    const lines = state
+      ? [`{ ${K("kind")}: "state", ${K("name")}: ${S(made.name)}, ${K("asWritten")}: ${S(made.asWritten)},`]
+      : [`{ ${K("kind")}: "change", ${K("from")}: ${S(made.from)}, ${K("to")}: ${S(made.to)},`, `${K("scope")}: ${S(made.scope)},`];
+    if (made.attests) lines.push(`${K("attests")}: ${S(made.attests)},`);
     if (made.wording) lines.push(`${K("wording")}: ${S(made.wording)},`);
-    lines.push(`${K("says")}: [${made.says.map(S).join(", ")}],`, `${K("mechanism")}: "renaming",`, `${K("confirmed")}: false }`);
+    lines.push(`${K("says")}: [${made.says.map(S).join(", ")}],`);
+    if (!state) lines.push(`${K("mechanism")}: "renaming",`);
+    lines.push(`${K("confirmed")}: false }`);
     const out = text.slice(0, at) + pre + lines.join("\n" + indent + "  ") + post + text.slice(at);
     const want = JSON.parse(JSON.stringify(before));
     (want.rows = want.rows || []).push(made);
@@ -680,6 +724,10 @@
       } else {
         claim = `${what} (scope: ${row.scope || "not given"}).`;
       }
+    } else if (row.kind === "state" && row.street == null) {
+      claim = `${N(row.name)} is the name of a street, and the row does not yet say which.`;
+      puts = "Nothing is drawn. Its stretch has not been chosen, and it cannot be confirmed until it is.";
+      draws = false;
     } else if (row.kind === "state") {
       claim = `${N(row.name)} is the name in use.`;
       puts = `today's ${row.street}, from ${end(row.from, "west or north")} to ${end(row.to, "east or south")}`;
@@ -712,13 +760,17 @@
   // than its document does (MODEL-SPEC §5.6, Boylston Street), so it is worth
   // being able to list them. null: nothing to look for.
   function stretchFlag(row) {
-    if (!row || row.kind !== "change") return null;
-    if (row.scope === "extent-unresolved") return row.street ? "partial" : "missing";
-    if (row.scope !== "extent") return null;
-    const open = (row.fromCross == null) + (row.toCross == null);
+    if (!row || (row.kind !== "change" && row.kind !== "state")) return null;
+    // A name on a street (in a textual document: a sheet's rows are not looked
+    // at with this) has its stretch or has none, and its ends are from / to.
+    const state = row.kind === "state";
+    if (state && row.street == null) return "missing";
+    if (!state && row.scope === "extent-unresolved") return row.street ? "partial" : "missing";
+    if (!state && row.scope !== "extent") return null;
+    const open = state ? (row.from == null) + (row.to == null) : (row.fromCross == null) + (row.toCross == null);
     return open === 2 ? "whole" : open === 1 ? "open" : null;
   }
 
   return { evalDocument, rowSpans, arraySpans, setConfirmed, setStretch, setWholeName, addRow, removeRow,
-           setExcerptMark, unusedExcerpts, laterExcerpts, NO_ROW, nameIndex, namesIn, stretchFlag, isPointEnd, isUnknownEnd, isTextual, unconfirmedCount, dateText, describeRow, stable };
+           setExcerptMark, unusedExcerpts, laterExcerpts, NO_ROW, ATTESTS, nameIndex, namesIn, stretchFlag, isPointEnd, isUnknownEnd, isTextual, unconfirmedCount, dateText, describeRow, stable };
 });

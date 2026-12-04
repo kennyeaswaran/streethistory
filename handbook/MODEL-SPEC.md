@@ -1170,6 +1170,25 @@ the map tool can round-trip a file without eating anything: a caveat
 that matters belongs in data the tool preserves, not in a JS comment it would
 regenerate away.
 
+**A proposal on a textual document may also lack its street** (2026-12-04).
+A sentence that dedicates, opens or names a street, or shows it in use, is a
+`state` row, and the documents tool adds one from an excerpt in two steps:
+first the name, the words as written and what it attests, then the street and
+its two ends on the map. Between the two the row has no `street`, `from` or
+`to`:
+
+```js
+{ kind: "state", name: "high-street-chinatown", asWritten: "High street",
+  attests: "planned-on", says: ["sec-2-name"], confirmed: false }
+```
+
+That is allowed only while `confirmed: false` and only where the document
+has no sheet, the same allowance a sheet's proposal has for a missing name
+id. The generator skips every proposal, so nothing reaches the map; the tool
+will not confirm such a row, and the checker makes a confirmed one an error.
+Unlike a renaming (§5.6) a state row has no way to say one end is not known:
+it has its whole stretch or none.
+
 ### 5.6 Change rows: what a renaming does and does not say
 
 *Settled and built 2026-09-04; formerly handbook/change-rows-amendment.md,

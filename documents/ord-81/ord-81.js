@@ -93,14 +93,14 @@ module.exports = {
             "shall be known and designated as Jackson street.",
       note: "\u201Clying between Requena and First streets\u201D describes the block the street sits in, " +
             "not its ends; its ends are Wilmington and Alameda." },
-    { id: "certification",
+    { id: "certification", noRow: "context",
       text: "I hereby certify that the foregoing ordinance was adopted by the Council of the City of " +
             "Los Angeles, at its meeting of May 12th, A. D. 1883. W. W. ROBINSON, Clerk of the " +
             "Council of the City of Los Angeles. Approved this 14th day of May, A. D. 1883. " +
             "JOHN P. MORAN, Mayor pro tem. Published May 17th, 1883.",
       note: "Moran signs as Mayor pro tem.; C. E. Thom signs every other ordinance in this part of " +
             "the volume." },
-    { id: "res-157-turner-still-turner",
+    { id: "res-157-turner-still-turner", noRow: "not-a-renaming",
       text: "RESOLUTION No. 157. Resolution of the Mayor and Council of the City of Los Angeles, to " +
             "establish the grade of Turner street, from Alameda street to Vignes street.",
       note: "Robinson 1884 p. 266, LATER in the volume than this ordinance. Not part of Ordinance " +
@@ -117,7 +117,7 @@ module.exports = {
       scope: "extent-unresolved",
       says: ["sec-1", "title"],
       mechanism: "renaming",
-      confirmed: true, confirmedOn: "2026-12-03",
+      confirmed: false,
       note: "The document\u2019s own words for the extent: \u201Cextending from Wilmington street to " +
             "Alameda street, lying between Requena and First streets\u201D. In modern terms that is " +
             "Judge John Aiso Street east to Alameda Street, between Temple Street and 1st Street \u2014 " +

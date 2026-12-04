@@ -129,7 +129,7 @@ module.exports = {
   readBy: "instance",
 
   excerpts: [
-    { id: "jail-to-franklin",
+    { id: "jail-to-franklin", noRow: "not-in-corpus",
       text: "Sec. 305. That the name of the street heretofore known by the name of Jail street, " +
             "shall be and the same hereby is changed to Franklin street. This ordinance shall " +
             "take effect from its passage. Approved April 3d, 1872.",
@@ -143,7 +143,7 @@ module.exports = {
             "fire limits (see `fire-limits-first-district`): it ran east from Fort street to " +
             "New High street, past the jail-yard." },
 
-    { id: "numbering-1857",
+    { id: "numbering-1857", noRow: "not-a-renaming",
       text: "An Ordinance Numbering Certain Streets and Blocks. Be it ordained by the Mayor and " +
             "Common Council of the City of Los Angeles as follows: That on the map of the city, " +
             "Ord’s survey, the streets parallel to, and south of Eighth street, be numbered " +
@@ -168,7 +168,7 @@ module.exports = {
             "unresolved question in handbook/COMPILED-ORDINANCES.md about whether Teed Ord. 286 " +
             "renamed the whole of Charity or only its downtown stretch." },
 
-    { id: "ords-survey-cited-not-printed",
+    { id: "ords-survey-cited-not-printed", noRow: "not-a-renaming",
       text: "That on the map of the city, Ord’s survey, the streets parallel to, and south " +
             "of Eighth street, be numbered in succession …",
       note: "⚠ The book cites “Ord’s survey” four times — pp. 62 and 67 " +
@@ -181,7 +181,7 @@ module.exports = {
             "is that Ord’s survey was still the operative city map in 1857–69, and that " +
             "its blocks were numbered to 49 before the 1857 ordinance extended them to 89." },
 
-    { id: "lines-and-names-1854",
+    { id: "lines-and-names-1854", noRow: "not-a-renaming",
       text: "An Ordinance permanently establishing the lines and names of certain streets in the " +
             "city of Los Angeles. The Mayor, Recorder and Common Council of the City of Los " +
             "Angeles do ordain as follows: The western line of Main street in said city shall " +
@@ -211,7 +211,7 @@ module.exports = {
             "is Turner Street by 1873 (see `bridge-now-turner`). New High is the seventy-foot " +
             "street behind Main, ending at the churchyard’s adobe wall." },
 
-    { id: "los-angeles-street-lines-1854",
+    { id: "los-angeles-street-lines-1854", noRow: "not-a-renaming",
       text: "The lines of Los Angeles street are hereby established as follows, viz: Its western " +
             "line shall run on a direct line from the corner of William Nordhold’s house, " +
             "with the porch of the house on the west side of the house of Thomas Sanchez to " +
@@ -233,7 +233,7 @@ module.exports = {
             "street in 1854 runs past Requena’s and Coronel’s houses — that is " +
             "the ground of Calle de los Negros, which the book never names." },
 
-    { id: "bridge-now-turner",
+    { id: "bridge-now-turner", noRow: "not-in-corpus",
       text: "Bridge street, now Turner street — 327 — 137",
       note: "★★ Index to Ordinances, folio XII (PDF 211). The index asserting a renaming the " +
             "text does not. ⚠ AN INDEX GLOSS IS NOT AN INSTRUMENT — no date, no enacting " +
@@ -256,7 +256,7 @@ module.exports = {
             "alley between two of the town’s biggest landowners in 1858 and is Arcadia by " +
             "1873. ⚠ A gloss, not an act." },
 
-    { id: "fire-limits-general",
+    { id: "fire-limits-general", noRow: "not-a-renaming",
       text: "Sec. 55. The general fire limits of the city shall commence at the corner of Fourth " +
             "and Fort streets; thence, running easterly along Fourth street, and its " +
             "prolongation, to San Pedro street; thence, northerly along San Pedro street to " +
@@ -281,7 +281,7 @@ module.exports = {
             "“Lovers’ Lane” by the Sisters of Charity are two more names the " +
             "corpus is thin on." },
 
-    { id: "fire-limits-first-district",
+    { id: "fire-limits-first-district", noRow: "not-a-renaming",
       text: "Sec. 57. The First fire District shall commence at the corner of Short and New High " +
             "streets; thence, northerly along New High street to High street; thence, easterly " +
             "along High street to Alameda street; thence, southerly along Alameda street to the " +
@@ -303,7 +303,7 @@ module.exports = {
             "“Zanja No. 5” is used as a boundary exactly as a street is, which is how " +
             "the zanja system shows up in street work throughout this book." },
 
-    { id: "short-street-canal",
+    { id: "short-street-canal", noRow: "not-a-renaming",
       text: "No. sixty-two (62) of New High street; No. sixty-three (63) of Aliso street; No. " +
             "sixty-four (64) of Sixth street; No. sixty-five (65) of the east side of Los " +
             "Angeles street, from First street to Requena street; No. sixty-six (66) of the " +
@@ -328,7 +328,7 @@ module.exports = {
             "are not in the book — numbers 62–69 in the City Surveyor’s series are " +
             "a concrete archive request." },
 
-    { id: "teed-on-buenavista",
+    { id: "teed-on-buenavista", noRow: "not-a-renaming",
       text: "… also, all that certain piece or parcel, tract or lot of land in the City of " +
             "Los Angeles, commencing on the west side of Buenavista street, at the northeast " +
             "corner of said Brundige property hereinbefore mentioned, and running westerly along " +
@@ -416,7 +416,7 @@ module.exports = {
             "and regraded in Appendix No. 1 No. 15. A street’s line in this period was " +
             "argued over for eighteen years." },
 
-    { id: "preface-dating-rule",
+    { id: "preface-dating-rule", noRow: "context",
       text: "Whenever the phrase, “Approved June 1st, 1869,” occurs, it means that the " +
             "sections preceding it, up to the commencement of the chapter, or to the next " +
             "preceding date of approval, are taken from the pamphlet, “Revised Ordinances " +
@@ -435,5 +435,10 @@ module.exports = {
             "date. Anyone entering rows off this volume must read this paragraph first." }
   ],
 
-  rows: []
+  rows: [
+    { kind: "state", name: "temple", asWritten: "Temple street",
+      street: "Temple Street", from: "Hill Street", to: "Main Street",
+      says: ["temple-street-named"],
+      confirmed: true, confirmedOn: "2026-12-04" }
+  ]
 };

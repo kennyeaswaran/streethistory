@@ -149,6 +149,13 @@ const SEARCH_INDEX = [
     "street": "2nd Street"
   },
   {
+    "form": "Arnold Street",
+    "key": "arnold street",
+    "entity": "arnold",
+    "label": "Arnold Street",
+    "street": "2nd Street"
+  },
+  {
     "form": "Silver Street",
     "key": "silver street",
     "entity": "silver-st",
@@ -170,6 +177,13 @@ const SEARCH_INDEX = [
     "street": "2nd Street"
   },
   {
+    "form": "Davies Street",
+    "key": "davies street",
+    "entity": "davies-2nd",
+    "label": "Davies Street",
+    "street": "2nd Street"
+  },
+  {
     "form": "Topeka Street",
     "key": "topeka street",
     "entity": "topeka-st",
@@ -188,13 +202,6 @@ const SEARCH_INDEX = [
     "key": "3rd street",
     "entity": "third-street",
     "label": "3rd Street",
-    "street": "3rd Street"
-  },
-  {
-    "form": "Arnold Street",
-    "key": "arnold street",
-    "entity": "arnold",
-    "label": "Arnold Street",
     "street": "3rd Street"
   },
   {
@@ -317,6 +324,13 @@ const SEARCH_INDEX = [
     "street": "8th Place"
   },
   {
+    "form": "8th Street",
+    "key": "8th street",
+    "entity": "eighth-street",
+    "label": "8th Street",
+    "street": "8th Place"
+  },
+  {
     "form": "8th Place",
     "key": "8th place",
     "entity": "8th-place",
@@ -343,13 +357,6 @@ const SEARCH_INDEX = [
     "entity": "lincoln-street",
     "label": "Lincoln Street",
     "street": "8th Place"
-  },
-  {
-    "form": "8th Street",
-    "key": "8th street",
-    "entity": "eighth-street",
-    "label": "8th Street",
-    "street": "8th Street"
   },
   {
     "form": "9th Place",
@@ -660,6 +667,13 @@ const SEARCH_INDEX = [
     "street": "Santee Street"
   },
   {
+    "form": "Farragut Street",
+    "key": "farragut street",
+    "entity": "farragut-bixel",
+    "label": "Farragut Street",
+    "street": "Bixel Street"
+  },
+  {
     "form": "Lafayette Street",
     "key": "lafayette street",
     "entity": "lafayette-bixel",
@@ -727,6 +741,13 @@ const SEARCH_INDEX = [
     "key": "cummings avenue",
     "entity": "cummings-ave",
     "label": "Cummings Avenue",
+    "street": "Boston Street"
+  },
+  {
+    "form": "Ionia Street",
+    "key": "ionia street",
+    "entity": "ionia-boston",
+    "label": "Ionia Street",
     "street": "Boston Street"
   },
   {
@@ -905,6 +926,13 @@ const SEARCH_INDEX = [
     "street": "Ceres Avenue"
   },
   {
+    "form": "Sunset Boulevard",
+    "key": "sunset boulevard",
+    "entity": "sunset-boulevard",
+    "label": "Sunset Boulevard",
+    "street": "Cesar E Chavez Avenue"
+  },
+  {
     "form": "Cesar E Chavez Avenue",
     "key": "cesar e chavez avenue",
     "entity": "cesar-e-chavez-avenue",
@@ -986,6 +1014,13 @@ const SEARCH_INDEX = [
     "key": "state street",
     "entity": "state-colton",
     "label": "State Street",
+    "street": "Colton Street"
+  },
+  {
+    "form": "Pink Street",
+    "key": "pink street",
+    "entity": "pink-st",
+    "label": "Pink Street",
     "street": "Colton Street"
   },
   {
@@ -1654,17 +1689,17 @@ const SEARCH_INDEX = [
     "street": "Margo Street"
   },
   {
-    "form": "Imperial Street",
-    "key": "imperial street",
-    "entity": "imperial-street",
-    "label": "Imperial Street",
-    "street": "Imperial Street"
-  },
-  {
     "form": "Mimosa Street",
     "key": "mimosa street",
     "entity": "mimosa-st",
     "label": "Mimosa Street",
+    "street": "Imperial Street"
+  },
+  {
+    "form": "Imperial Street",
+    "key": "imperial street",
+    "entity": "imperial-street",
+    "label": "Imperial Street",
     "street": "Imperial Street"
   },
   {
@@ -1703,6 +1738,13 @@ const SEARCH_INDEX = [
     "street": "Jackson Street"
   },
   {
+    "form": "Sepulveda Street",
+    "key": "sepulveda street",
+    "entity": "sepulveda-jackson",
+    "label": "Sepulveda Street",
+    "street": "Jackson Street"
+  },
+  {
     "form": "Turner Street",
     "key": "turner street",
     "entity": "turner-street",
@@ -1736,6 +1778,13 @@ const SEARCH_INDEX = [
     "entity": "jerry-moss-plaza",
     "label": "Jerry Moss Plaza",
     "street": "Jerry Moss Plaza"
+  },
+  {
+    "form": "Cincinnati Street",
+    "key": "cincinnati street",
+    "entity": "cincinnati",
+    "label": "Cincinnati Street",
+    "street": "Jesse Street"
   },
   {
     "form": "Jesse Street",
@@ -2487,13 +2536,6 @@ const SEARCH_INDEX = [
     "street": "Sunbury Street"
   },
   {
-    "form": "Sunset Boulevard",
-    "key": "sunset boulevard",
-    "entity": "sunset-boulevard",
-    "label": "Sunset Boulevard",
-    "street": "Sunset Boulevard"
-  },
-  {
     "form": "Sunvue Place",
     "key": "sunvue place",
     "entity": "sunvue-place",
@@ -2739,17 +2781,17 @@ const SEARCH_INDEX = [
     "street": "Wilhardt Street"
   },
   {
-    "form": "Wilshire Boulevard",
-    "key": "wilshire boulevard",
-    "entity": "wilshire",
-    "label": "Wilshire Boulevard",
-    "street": "Wilshire Boulevard"
-  },
-  {
     "form": "Orange Street",
     "key": "orange street",
     "entity": "orange-st-wilshire",
     "label": "Orange Street",
+    "street": "Wilshire Boulevard"
+  },
+  {
+    "form": "Wilshire Boulevard",
+    "key": "wilshire boulevard",
+    "entity": "wilshire",
+    "label": "Wilshire Boulevard",
     "street": "Wilshire Boulevard"
   },
   {
@@ -2778,6 +2820,13 @@ const SEARCH_INDEX = [
     "key": "winston street",
     "entity": "winston-st",
     "label": "Winston Street",
+    "street": "Winston Street"
+  },
+  {
+    "form": "Shaw Street",
+    "key": "shaw street",
+    "entity": "shaw-winston",
+    "label": "Shaw Street",
     "street": "Winston Street"
   },
   {
