@@ -17,17 +17,30 @@
   document has a clip and quoted excerpts instead, and until 2026-12-03 nothing
   could review one: clearing `confirmed: false` meant editing the file by hand.
 
-  WHAT IT DOES (the first version, ROADMAP §2): lists the textual documents
-  that have unconfirmed rows; shows one document's clip beside its rows, each
+  WHAT IT DOES (the first version, ROADMAP §2): lists every textual document
+  (all of them, those with rows, or those with a row waiting; and a Find box
+  over titles, excerpts and the names in rows), and can instead pick out the
+  ROWS that have no stretch chosen or whose stretch runs to a street's own end; shows one document's clip beside its rows, each
   with the excerpt it cites, what it claims in plain words and which checks
   apply; and confirms a row by changing that row in the document file and
   nothing else. The file surgery, and the proof that it changed only what was
   asked, is data/doc-text.js, which tests/test-documents-tool.js runs over
   every textual document in the corpus.
 
+  ON THE MAP (2026-12-03). Each row can show where it lands on the modern
+  streets: its own stretch, and every stretch of the generated map that
+  already carries its names. A change that names part of a street can be
+  given that part here (a street and its two ends), or have it changed or
+  cleared. An end is a cross street, the street's own end, a point clicked on
+  the map (put onto the street, never typed), or "not known yet", which keeps
+  what has been worked out and leaves the row drawing nothing: data/doc-text.js setStretch() writes it, under the same proof as a
+  confirmation, and the row is a proposal again afterwards. The geometry is
+  data/street-ground.js, held to the generator's rules by the same test file.
+
   WHAT IT LEAVES ROOM FOR. ROADMAP §2 lists the features wanted later
-  (proceedings, stage and date, the ground, editing, lines with no row,
-  reject and notes, all documents, the effect on the map). Each has its place
+  (proceedings, stage and date, the sheets behind each name, editing, lines
+  with no row, reject and notes, which names cite a document, the effect on
+  the map). Each has its place
   in this layout already: an element with class "later", hidden until the
   "Show planned" box is ticked. Building one means filling its element, not
   rearranging the page. The list is rendered as GROUPS of documents for the
@@ -87,6 +100,17 @@
   .doc .meta { color:#6b5f4a; font-size:11px; }
   .doc .wait { color:#8a5c00; }
   .doc .done { color:#1f5c3c; }
+  #listBar { padding:6px 8px 8px; border-bottom:1px solid #d9cda8; position:sticky; top:-6px; background:#fdfbf2; z-index:2; }
+  #find { width:100%; box-sizing:border-box; font:inherit; font-size:12px; padding:3px 6px; border:1px solid #b8a97c; border-radius:4px; background:#fff; }
+  #chips, #rowChips { display:flex; margin-top:6px; align-items:center; }
+  #rowChips span { font-size:11px; color:#6b5f4a; margin-right:6px; white-space:nowrap; }
+  #chips button, #rowChips button { flex:1 1 auto; border-radius:0; margin-right:-1px; padding:3px 4px; font-size:11.5px; white-space:nowrap; }
+  #chips button.on, #rowChips button.on { background:#3c5f8a; color:#fff; border-color:#2e4a6d; }
+  .flag { text-transform:none; letter-spacing:0; margin-left:8px; padding:0 6px; border-radius:8px; font-size:10.5px;
+          background:#fbeed0; color:#8a5c00; border:1px solid #e6cf96; }
+  .flag.whole { background:#f8dcd2; color:#8a3c1e; border-color:#e2b3a2; }
+  #rowsNote { font-size:12px; color:#4a4034; margin:2px 0 8px; line-height:1.5; }
+  .doc .none { color:#8a7a52; }
   #listEmpty { padding:14px 12px; color:#6b5f4a; font-size:12.5px; line-height:1.5; }
 
   /* ---- the document and its clip ---- */
@@ -129,6 +153,27 @@
   ol.checks b { font-weight:600; }
   .acts { display:flex; gap:6px; align-items:center; margin-top:6px; flex-wrap:wrap; }
   .acts .said { font-size:11px; color:#6b5f4a; }
+  /* ---- on the map: one box, moved into the card that asked for it ---- */
+  #groundBox { border:1px solid #d9cda8; border-radius:4px; background:#fffdf5; padding:6px 8px 8px; margin:6px 0; }
+  #gmap { height:300px; border:1px solid #c9b98a; background:#ece6d4; }
+  #gmap .none { padding:16px; color:#6b5f4a; font-size:12.5px; line-height:1.5; }
+  #gText { max-height:11.5em; overflow-y:auto; position:relative; }
+  #gText:not(:empty) { margin-top:6px; }
+  #gText blockquote { margin:0 0 4px; }
+  #gText mark { background:#ffe7a3; color:inherit; }
+  #gText .warn { font-size:12px; margin-bottom:4px; }
+  #gLegend { font-size:11px; line-height:1.45; margin-top:8px; color:#6b5f4a; border-top:1px solid #efe8d4; padding-top:5px; }
+  #gLegend b { font-weight:normal; color:#4a4034; }
+  #gLegend .gkey { margin-bottom:3px; }
+  #gLegend .sw { display:inline-block; width:18px; height:5px; border-radius:2px; vertical-align:middle; margin:0 5px 0 0; }
+  #gLegend .gkey .sw:not(:first-child) { margin-left:10px; }
+  #gChoose:not(:empty) { margin-top:6px; font-size:12px; line-height:1.45; }
+  #gChoose .gf { display:grid; grid-template-columns:auto 1fr; gap:4px 8px; align-items:center; margin:6px 0; }
+  #gChoose input, #gChoose select { font:inherit; font-size:12px; padding:2px 4px; min-width:0; }
+  #gChoose .gpt { display:flex; gap:6px; }
+  #gChoose .gpt input { flex:1 1 auto; }
+  #gChoose .gpt button { white-space:nowrap; }
+  #gSay { min-height:1.2em; margin:2px 0 4px; }
   details#allExcerpts { margin-top:16px; font-size:12.5px; }
   details#allExcerpts summary { cursor:pointer; color:#4a4034; }
   .cited { font-size:10.5px; color:#8a7a52; }
@@ -146,14 +191,19 @@
     </div>
     <div id="dirState"></div>
     <div id="status"></div>
-    <div class="later" id="laterFilters"><b>Search and filters.</b> All textual documents, not only those with
-      rows waiting: the reports with no rows at all, by type, and a search across excerpts.</div>
   </div>
 
   <div id="panes">
     <div id="listPane">
       <div class="later" id="laterSelection"><b>Selection.</b> Link the selected documents into one proceeding,
         split one out of a group it was wrongly put in, export reviewers' notes for the next AI pass.</div>
+      <div id="listBar">
+        <input id="find" type="search" placeholder="Find: a title, a street name, words in an excerpt" autocomplete="off">
+        <div id="chips"><button data-f="all">All</button><button data-f="rows">With rows</button><button data-f="waiting">Waiting</button></div>
+        <div id="rowChips"><span>Rows with</span><button data-f="missing"
+          title="Changes on part of a street whose part has not been chosen, or has an end still not known">No stretch</button><button data-f="open"
+          title="Changes whose stretch runs to the modern street's own end, on one side or both">An open end</button></div>
+      </div>
       <div id="list"></div>
     </div>
 
@@ -188,6 +238,8 @@
 </div>
 
 <script src="data/doc-text.js"></script>
+<script src="data/site-config.js"></script>   <!-- normalizeName and isStreetWay, for the map section -->
+<script src="data/street-ground.js"></script>
 <script src="data/names.js"></script>
 <script src="data/names-new.js"></script>
 <script>
@@ -219,9 +271,49 @@ function nameOf(id) {
 // the file's TEXT as well as the document, because a confirmation is an edit
 // to the text.
 const ALL = new Map();          // id -> { id, text, doc }
-// A document stays in the list for the session once it has been shown there,
-// so confirming its last row does not make it vanish from under the cursor.
+// The list shows every textual document, or those with rows, or those with a
+// row waiting; and of those, the ones the Find box matches.
+let listFilter = "all", listQuery = "";
+// Under "Waiting", a document that had a row waiting when the page loaded
+// stays for the session, so confirming its last row does not make it vanish
+// from under the cursor.
 const LISTED = new Set();
+// What Find searches: the document's id, titles, type and date, the text of
+// its excerpts, and every name its rows mention, as an id and as a street
+// name. So "adele" finds the report that renames Adele Street.
+function haystack(e) {
+  if (e.hayOf !== e.doc) {
+    const d = e.doc;
+    e.hayOf = d;
+    e.hay = [e.id, d.title, d.shortTitle, d.type, T.dateText(d)]
+      .concat((d.excerpts || []).map(x => x.text))
+      .concat((d.rows || []).flatMap(r => [r.from, r.to, r.name, r.asWritten, r.wording, r.street, r.fromCross, r.toCross]
+        .filter(x => typeof x === "string").flatMap(x => [x, nameOf(x) || ""])))
+      .filter(Boolean).join("\n").toLowerCase();
+  }
+  return e.hay;
+}
+// Two of the filters are about ROWS: changes with no stretch chosen, and
+// changes whose stretch runs to the street's own end (T.stretchFlag says
+// which is which). Under one of them the list shows the documents that have
+// such a row and the right-hand column shows only those rows.
+const ROWFLAG = {
+  missing: { is: r => ["missing", "partial"].includes(T.stretchFlag(r)), words: "no stretch", none: "No change is waiting for its stretch." },
+  open: { is: r => ["open", "whole"].includes(T.stretchFlag(r)), words: "an open end", none: "No stretch runs to a street’s own end." }
+};
+const flagged = (e, f) => (e.doc.rows || []).filter(ROWFLAG[f].is).length;
+// What was showing under the filter that is on, documents ("id") and rows
+// ("id#index") alike, so that a row does not vanish, with the map open in it,
+// the moment it is given its stretch. Emptied when a filter button is pressed.
+const held = new Set();
+let allRows = false;            // under a row filter: show the document's other rows too
+const passes = {
+  all: () => true,
+  rows: e => (e.doc.rows || []).length > 0,
+  waiting: e => T.unconfirmedCount(e.doc) > 0 || LISTED.has(e.id),
+  missing: e => flagged(e, "missing") > 0 || held.has(e.id),
+  open: e => flagged(e, "open") > 0 || held.has(e.id)
+};
 let selected = null;            // id
 let images = [];                // project-relative paths, the document's own scan first
 let imageOn = 0;
@@ -231,7 +323,8 @@ let zoom = { fit: true, scale: 1 };
 // alone in its own, and a group of one draws no heading.
 function groups() {
   const key = d => { const x = d.date || {}; return x.on || x.before || x.after || "9999"; };
-  return [...LISTED].map(id => ALL.get(id)).filter(Boolean)
+  const q = listQuery.trim().toLowerCase();
+  return [...ALL.values()].filter(e => passes[listFilter](e) && (!q || haystack(e).includes(q)))
     .sort((a, b) => key(a.doc) < key(b.doc) ? -1 : key(a.doc) > key(b.doc) ? 1 : a.id < b.id ? -1 : 1)
     .map(e => ({ proceeding: null, docs: [e] }));
 }
@@ -284,7 +377,7 @@ async function loadAll() {
   renderCounts(sheetsWaiting);
   renderList();
   const want = decodeURIComponent((location.hash.match(/doc=([^&]+)/) || [])[1] || "");
-  if (want && ALL.has(want)) { LISTED.add(want); renderList(); select(want); }
+  if (want && ALL.has(want)) select(want);
 }
 let sheetsWaitingShown = 0;
 function renderCounts(sheetsWaiting) {
@@ -306,14 +399,37 @@ function renderList() {
       // The heading a proceeding will have. A group of one has none.
       (g.proceeding ? `<div class="grphead">${esc(g.proceeding)}</div>` : "") +
       g.docs.map(e => {
-        const n = T.unconfirmedCount(e.doc);
+        const n = T.unconfirmedCount(e.doc), rows = (e.doc.rows || []).length;
+        const rf = ROWFLAG[listFilter], k = rf ? flagged(e, listFilter) : 0;
+        if (rf && k) held.add(e.id);
         return `<div class="doc${e.id === selected ? " on" : ""}" data-id="${esc(e.id)}">` +
           `<div>${esc(e.doc.shortTitle || e.doc.title || e.id)}</div>` +
           `<div class="meta"><code>${esc(e.id)}</code> · ` +
-          (n ? `<span class="wait">${n} waiting</span>` : `<span class="done">all confirmed</span>`) + `</div></div>`;
+          (rf ? (k ? `<span class="wait">${k} with ${rf.words}</span>` : `<span class="done">none with ${rf.words} now</span>`)
+             : n ? `<span class="wait">${n} waiting</span>`
+             : rows ? `<span class="done">${rows} row${rows === 1 ? "" : "s"}, none waiting</span>`
+             : `<span class="none">no rows</span>`) + `</div></div>`;
       }).join("") + `</div>`).join("") ||
-    `<div id="listEmpty">No textual document has a row waiting to be confirmed.</div>`;
+    `<div id="listEmpty">${listQuery.trim() ? "No textual document matches that" + (listFilter === "all" ? "." : " under this filter.")
+       : listFilter === "waiting" ? "No textual document has a row waiting to be confirmed."
+       : ROWFLAG[listFilter] ? "No textual document has such a row. " + ROWFLAG[listFilter].none
+       : "No textual document here."}</div>`;
+  // The three document filters count documents; the two row filters count rows.
+  const all = [...ALL.values()];
+  for (const b of document.querySelectorAll("#chips button, #rowChips button")) {
+    const f = b.dataset.f;
+    b.classList.toggle("on", f === listFilter);
+    b.textContent = { all: "All", rows: "With rows", waiting: "Waiting", missing: "No stretch", open: "An open end" }[f] + " " +
+      (ROWFLAG[f] ? all.reduce((sum, e) => sum + flagged(e, f), 0) : all.filter(passes[f]).length);
+  }
 }
+$("listBar").onclick = ev => {
+  const b = ev.target.closest("button[data-f]"); if (!b) return;
+  listFilter = b.dataset.f; held.clear(); allRows = false;
+  renderList();
+  if (selected) renderRows();
+};
+$("find").oninput = ev => { listQuery = ev.target.value; renderList(); };
 $("list").onclick = ev => { const d = ev.target.closest(".doc"); if (d) select(d.dataset.id); };
 
 // ===========================================================================
@@ -321,6 +437,7 @@ $("list").onclick = ev => { const d = ev.target.closest(".doc"); if (d) select(d
 // ===========================================================================
 async function select(id) {
   const e = ALL.get(id); if (!e) return;
+  if (selected !== id) { mapOpen = null; allRows = false; }
   selected = id;
   // The page's own path, spelled out: with <base href="../"> a bare "#doc=…"
   // resolves against the PROJECT ROOT, and a reload would open the folder
@@ -405,7 +522,18 @@ function renderRows() {
   const citedBy = new Map();
   rows.forEach((r, i) => (r.says || []).forEach(s => citedBy.set(s, (citedBy.get(s) || []).concat(i + 1))));
 
-  $("rows").innerHTML = (rows.length ? "" : `<p class="hint">This document has no rows.</p>`) + rows.map((row, i) => {
+  groundBox.remove();           // the cards are rebuilt below; mountGround() puts the map back
+  // Under a row filter, only the rows it is about (and those it was showing a
+  // moment ago: see `held`), unless the reviewer asked for all of them.
+  const rf = ROWFLAG[listFilter];
+  if (rf) rows.forEach((r, i) => { if (rf.is(r)) held.add(selected + "#" + i); });
+  const some = rf ? rows.map((r, i) => i).filter(i => held.has(selected + "#" + i)) : [];
+  const only = some.length && !allRows ? new Set(some) : null;
+  const rowsNote = !some.length || some.length === rows.length ? ""
+    : only ? `<p id="rowsNote">Showing ${some.length} of ${rows.length} rows: those with ${rf.words}. <button data-act="allrows">Show all ${rows.length} rows</button></p>`
+    : `<p id="rowsNote">Showing all ${rows.length} rows. <button data-act="somerows">Only the ${some.length} with ${rf.words}</button></p>`;
+  $("rows").innerHTML = (rows.length ? rowsNote : `<p class="hint">This document has no rows.</p>`) + rows.map((row, i) => {
+    if (only && !only.has(i)) return "";
     const d = T.describeRow(row, doc, nameOf);
     const state = row.confirmed === false ? "waiting" : row.confirmed === true ? "confirmed" : "authored";
     const stateText = state === "waiting" ? "waiting to be confirmed"
@@ -418,7 +546,8 @@ function renderRows() {
                : `<blockquote class="missing"><span class="exid">excerpt ${esc(s)}</span>Not quoted yet: the file has no excerpt with this id.</blockquote>`;
     }).join("") || `<blockquote class="missing">This row cites no excerpt.</blockquote>`;
     return `<div class="rowcard ${state}" data-i="${i}">
-      <div class="rh"><span>row ${i + 1} of ${rows.length}</span><span class="st ${state}">${stateText}</span></div>
+      <div class="rh"><span>row ${i + 1} of ${rows.length}${(f => f ? `<span class="flag ${f}">${
+        { missing: "no stretch chosen", partial: "an end not known", open: "runs to the street’s own end", whole: "the whole of today’s street" }[f]}</span>` : "")(T.stretchFlag(row))}</span><span class="st ${state}">${stateText}</span></div>
       <p class="claim">${esc(d.claim)}</p>
       <div class="ids">${idLine(row)}${row.mechanism ? ` · ${esc(row.mechanism)}` : ""}</div>
       <table class="facts">
@@ -430,11 +559,14 @@ function renderRows() {
       ${row.note ? `<div class="rnote"><b>Note in the file:</b> ${esc(row.note)}</div>` : ""}
       <ol class="checks">${d.checks.map(c =>
         `<li class="${c.applies ? "" : "na"}"><b>${esc(c.label)}.</b> ${esc(c.detail)}</li>`).join("")}</ol>
-      <div class="later"><b>The ground.</b> The sheets that letter each name in this row, and where.</div>
+      <div class="gslot"></div>
+      <div class="later"><b>The sheets.</b> Which sheets letter each name in this row, with a way to open them.</div>
       <div class="later"><b>Reviewer's note.</b> Kept with the row, and exported for the next AI pass.</div>
       <div class="acts">
         ${state === "waiting" ? `<button class="primary" data-act="confirm">Confirm this row</button>` : ""}
         ${state === "confirmed" && row.confirmedOn ? `<button data-act="unconfirm">Take the confirmation back</button>` : ""}
+        <button data-act="map">${mapOpen && mapOpen.id === selected && mapOpen.i === i ? "Hide the map"
+          : row.kind === "change" && row.scope === "extent-unresolved" ? "Choose its stretch on the map" : "Show on the map"}</button>
         <button class="later" disabled>Reject</button><button class="later" disabled>Edit</button>
         <span class="said"></span>
       </div>
@@ -448,25 +580,428 @@ function renderRows() {
     `<blockquote><span class="exid">excerpt ${esc(x.id)} <span class="cited">${
        citedBy.has(x.id) ? "· cited by row " + citedBy.get(x.id).join(", ") : "· cited by no row"}</span></span>${esc(x.text)}` +
     (x.note ? `<span class="exnote">${esc(x.note)}</span>` : "") + `</blockquote>`).join("");
+  mountGround();
 }
 
 $("rows").onclick = async ev => {
   const b = ev.target.closest("button[data-act]"); if (!b) return;
+  if (b.dataset.act === "allrows" || b.dataset.act === "somerows") { allRows = b.dataset.act === "allrows"; return renderRows(); }
   const card = b.closest(".rowcard");
+  if (b.dataset.act === "map") return toggleGround(+card.dataset.i);
   b.disabled = true;
   const done = await setRow(selected, +card.dataset.i, b.dataset.act === "confirm");
   if (!done) b.disabled = false;      // the card was not redrawn, so the button is still this one
 };
 
 // ===========================================================================
-// Confirming: read the file as it is on disk NOW, change one row, prove the
-// change, write. Nothing is held in memory waiting for a Save.
+// On the map: where a row lands on the modern streets, and choosing the
+// stretch of a change that names one. The geometry and its rules are
+// data/street-ground.js; this is the drawing and the form.
+//
+// ONE map for the page, moved into whichever card asked for it. renderRows()
+// rebuilds every card, so the box is taken out first and put back after.
+// The two big files (the street geometry and the generated map) and Leaflet
+// are fetched the first time a map is asked for: confirming needs none of
+// them, and the words under the map are worked out without Leaflet.
+//
+// WHAT IS DRAWN. In orange, the row's own stretch, if it has one. Under it,
+// wide and pale, every stretch of the GENERATED map whose history includes
+// the row's names: purple for the old name, blue for the new. That is the map
+// as last built, so it leaves out rows not yet confirmed. Nothing here is
+// derived the way the generator derives a whole-name change; it shows where
+// the names already are, which is what a reviewer needs beside the clip.
+// ===========================================================================
+const G = typeof StreetGround === "undefined" ? null : StreetGround;
+const LEAFLET = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min";
+const COL = { own: "#d9480f", old: "#7b3fa0", new: "#2e6fb0", name: "#2e6fb0", context: "#8f8774" };
+const WIDE = { old: 12, new: 7, name: 9 };
+let STREETS = null, groundReady = null;
+let mapOpen = null;            // { id, i }: the row whose map is showing
+let gmap = null, gContext = null, gLayers = null, gPreview = null, gAll = null;
+// The form as it stands. "" for an end is the street's own end on that side.
+let pick = { street: "", from: "", to: "" }, pickKey = null;
+const groundBox = document.createElement("div");
+groundBox.id = "groundBox";
+groundBox.innerHTML = `<div id="gmap"></div><div id="gText"></div><div id="gChoose"></div><div id="gLegend"></div><datalist id="gStreetList"></datalist>`;
+const g$ = sel => groundBox.querySelector(sel);
+const rowOpen = () => { const e = mapOpen && ALL.get(mapOpen.id); return (e && (e.doc.rows || [])[mapOpen.i]) || null; };
+const canChoose = row => row.kind === "change" && (row.scope === "extent" || row.scope === "extent-unresolved");
+
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = res; s.onerror = () => rej(new Error("could not load " + src));
+    document.head.appendChild(s);
+  });
+}
+function ensureGround() {
+  if (!groundReady) groundReady = (async () => {
+    if (!G || typeof normalizeName === "undefined")
+      throw new Error("data/street-ground.js or data/site-config.js did not load");
+    await Promise.all([
+      typeof STREET_GEOMETRY === "undefined" ? loadScript("data/streets-geometry.js") : null,
+      typeof STREET_DATA === "undefined" ? loadScript("generated/streets-data.js") : null ]);
+    STREETS = G.buildStreets(STREET_GEOMETRY.data.elements, normalizeName, isStreetWay);
+    g$("#gStreetList").innerHTML = [...STREETS.keys()].sort().map(n => `<option value="${esc(n)}">`).join("");
+    if (!window.L) {
+      const css = document.createElement("link");
+      css.rel = "stylesheet"; css.href = LEAFLET + ".css"; document.head.appendChild(css);
+      await loadScript(LEAFLET + ".js").catch(() => {});      // no network, no map: the words still stand
+    }
+  })().catch(e => { groundReady = null; throw e; });
+  return groundReady;
+}
+
+function stretchWords(street, a, b) {
+  const st = STREETS.get(street), ends = st ? G.endNames(st) : ["first", "far"];
+  const end = (c, own) => c == null ? `its ${own} end` : typeof c === "string" ? c
+    : c.unknown ? "an end not yet known" : `a point on it${c.note ? ` (${c.note})` : ""}`;
+  return `${street} from ${end(a, ends[0])} to ${end(b, ends[1])}`;
+}
+const real = id => ENTITIES[id] ? id : ALIAS[id] || id;
+
+// Everything the map and the words under it show for one row.
+function groundOf(row) {
+  const change = row.kind === "change";
+  const g = { scope: change ? row.scope : null, own: null, carried: [] };
+  // A change on a stretch writes its ends as fromCross / toCross (and may
+  // record them before both are known); a state row in a textual document
+  // writes them as from / to.
+  const [street, a, b] = change ? (row.scope !== "whole-name" ? [row.street, row.fromCross, row.toCross] : [])
+                                : [row.street, row.from, row.to];
+  if (typeof street === "string" && [a, b].every(c => c == null || typeof c === "string" || G.isPoint(c) || G.isUnknown(c))) {
+    const A = a == null ? null : a, B = b == null ? null : b;
+    g.own = Object.assign(G.stretch(STREETS, street, A, B), { street, words: stretchWords(street, A, B) });
+  }
+  const roles = change ? [["old", row.from, "the old name"], ["new", row.to, "the new name"]]
+                       : [["name", row.name, "the name"]];
+  const vanished = typeof VANISHED_STREETS === "undefined" ? [] : VANISHED_STREETS;
+  for (const [role, id, words] of roles) {
+    if (!id) continue;
+    g.carried.push({ role, words, id: real(id), name: nameOf(id) || id,
+      parts: G.carrying(STREETS, STREET_DATA, real(id), real),
+      vanished: vanished.filter(v => real(v.entity) === real(id)) });
+  }
+  return g;
+}
+
+// Between the map and the form goes only what is about THIS row: the words
+// of the document it cites, with the row's own wording marked, so the two
+// ends can be read off them while they are being picked. An excerpt that
+// every row of the document cites (a lede, a certification) says nothing
+// about one row's ground and stays in the card above, unless it is all the
+// row cites. A stretch that does not resolve is said here too.
+function groundText(row, doc, g) {
+  const rows = doc.rows || [], ex = new Map((doc.excerpts || []).map(x => [x.id, x]));
+  const shared = id => rows.length > 1 && rows.every(r => (r.says || []).includes(id));
+  let ids = (row.says || []).filter(id => ex.has(id));
+  if (ids.some(id => !shared(id))) ids = ids.filter(id => !shared(id));
+  const w = typeof row.wording === "string" ? row.wording : "";
+  // (An excerpt that IS the wording is not marked: all of it would be.)
+  const marked = t => { const i = w && w.length < t.trim().length ? t.indexOf(w) : -1;
+    return i < 0 ? esc(t) : esc(t.slice(0, i)) + "<mark>" + esc(w) + "</mark>" + esc(t.slice(i + w.length)); };
+  const quoted = w && ids.some(id => ex.get(id).text.includes(w));
+  return (g.own && g.own.problems.length ? `<div class="warn">${esc(g.own.problems.join("; "))}.</div>` : "") +
+    (w && !quoted ? `<blockquote><span class="exid">the document says</span>“${esc(w)}”</blockquote>` : "") +
+    ids.map(id => `<blockquote><span class="exid">excerpt ${esc(id)}</span>${marked(ex.get(id).text)}</blockquote>`).join("");
+}
+
+// Under the form, small: the key to the colours, which is the same on every
+// row, and where the row's names already are on the map.
+function legendHtml(g) {
+  const sw = (c, dotted) => `<span class="sw" style="${dotted ? `height:0;border-top:2px dotted ${c};background:none` : `background:${c}`}"></span>`;
+  const out = [`<div class="gkey">${sw(COL.own)}this row’s stretch ` +
+    (g.scope ? `${sw(COL.old)}the old name on the map ${sw(COL.new)}the new name on the map ` : `${sw(COL.name)}the name on the map `) +
+    `${sw(COL.context, true)}a vanished street</div>`];
+  if (g.scope === "extent-unresolved" && g.own)
+    out.push(`<div><b>Partly known.</b> The row records ${esc(g.own.words)}, and draws nothing until both ends are known.</div>`);
+  else if (g.scope === "extent-unresolved")
+    out.push(`<div><b>No stretch yet.</b> The document renames part of a street and the row does not say which part, ` +
+      `so it draws nothing. If the document says which, choose it above.</div>`);
+  else if (g.scope === "whole-name")
+    out.push(`<div><b>The whole name.</b> The row has no stretch of its own: it applies wherever the old name held ` +
+      `just before this document’s date. Shown is every stretch whose history on the map includes the old name.</div>`);
+  for (const c of g.carried) {
+    const by = new Map();
+    for (const p of c.parts) by.set(p.street, (by.get(p.street) || 0) + 1);
+    const places = [...by].map(([s, n]) => esc(s) + (n > 1 ? ` (${n} stretches)` : ""));
+    const docs = [...new Set(c.vanished.map(v => v.doc))];
+    out.push(`<div class="gc" data-role="${c.role}"><b>${esc(c.name)}</b> (${c.words}) ` +
+      (places.length ? `is on the map along ${places.join("; ")}.` : `is on no stretch of the map.`) +
+      (docs.length ? ` Drawn as a vanished street (dotted) from ${docs.map(d => `<code>${esc(d)}</code>`).join(", ")}.` : "") + `</div>`);
+  }
+  out.push(`<div>The pale stretches are the map as last generated, which leaves out rows not yet confirmed. ` +
+           `Hover a grey street for its name.</div>`);
+  return out.join("");
+}
+
+function makeMap() {
+  // Wheel zoom is off: the map sits in a pane that scrolls, and would catch
+  // every scroll past it. The + and − buttons and a double click zoom.
+  gmap = L.map(g$("#gmap"), { renderer: L.canvas({ tolerance: 6 }), zoomSnap: 0.25, scrollWheelZoom: false });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, opacity: 0.5,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(gmap);
+  gContext = L.layerGroup().addTo(gmap);
+  const all = [];
+  for (const s of STREETS.values()) {
+    L.polyline(s.ways.map(w => w.map(p => [p.lat, p.lon])), { color: COL.context, weight: 2, opacity: 0.6 })
+      .bindTooltip(s.name, { sticky: true }).on("click", () => pickStreet(s.name)).addTo(gContext);   // (not while a point is being placed)
+    for (const p of s.points) all.push([p.lat, p.lon]);
+  }
+  gAll = L.latLngBounds(all);
+  gLayers = L.layerGroup().addTo(gmap);
+  gPreview = L.layerGroup().addTo(gmap);
+  // A click anywhere on the map, a street included, while an end waits for its point.
+  gmap.on("click", ev => placePoint(ev.latlng));
+}
+
+function mountGround() {
+  groundBox.remove();
+  if (!mapOpen) return;
+  const slot = mapOpen.id === selected && document.querySelector(`#rows .rowcard[data-i="${mapOpen.i}"] .gslot`);
+  if (!slot || !rowOpen()) { mapOpen = null; return; }
+  slot.appendChild(groundBox);
+  drawGround();
+}
+function toggleGround(i) {
+  placing = null;
+  mapOpen = mapOpen && mapOpen.id === selected && mapOpen.i === i ? null : { id: selected, i };
+  renderRows();
+}
+
+async function drawGround() {
+  const at = mapOpen;
+  if (!STREETS) g$("#gLegend").innerHTML = `<span class="hint">Reading the street geometry and the generated map…</span>`;
+  try { await ensureGround(); }
+  catch (e) { g$("#gLegend").innerHTML = `<span class="warn">The map could not be prepared: ${esc(e.message)}.</span>`; return; }
+  if (mapOpen !== at || !groundBox.isConnected) return;
+  const row = rowOpen(); if (!row) return;
+  const g = groundOf(row);
+  // The form starts from the row, and starts again when the row's stretch
+  // changes under it; confirming a row leaves what was being chosen alone.
+  const key = at.id + "#" + at.i + "#" + JSON.stringify([row.scope, row.street, row.fromCross, row.toCross]);
+  if (key !== pickKey) { pickKey = key; pick = startingPick(row, g); placing = null; }
+  g$("#gLegend").innerHTML = legendHtml(g);
+  const words = g$("#gText");
+  words.innerHTML = groundText(row, ALL.get(at.id).doc, g);
+  const m = words.querySelector("mark");            // a long list: bring the row's own words into view
+  if (m) words.scrollTop = Math.max(0, m.offsetTop - 30);
+  if (!window.L) {
+    g$("#gmap").innerHTML = `<div class="none">The map itself could not be loaded (no network?). ` +
+                            `What is written below does not need it.</div>`;
+    return renderChooser(row);
+  }
+  if (!gmap) makeMap();
+  gmap.invalidateSize();
+  gLayers.clearLayers(); gPreview.clearLayers();
+  const pts = [];
+  const line = (lines, style) => {
+    if (!lines || !lines.length) return;
+    L.polyline(lines, Object.assign({ interactive: false }, style)).addTo(gLayers);   // clicks go through to the street under it
+    for (const l of lines) for (const p of l) pts.push(p);
+  };
+  for (const c of g.carried) {
+    for (const p of c.parts) line(p.lines, { color: COL[c.role], weight: WIDE[c.role], opacity: 0.45, role: c.role });
+    for (const v of c.vanished) line([v.path], { color: COL[c.role], weight: 4, opacity: 0.9, dashArray: "2 7", role: c.role + "-vanished" });
+  }
+  if (g.own) {
+    line(g.own.lines, { color: COL.own, weight: 4, opacity: 1, role: "own" });
+    for (const e of g.own.ends) if (e) { endMarker(e).addTo(gLayers); pts.push([e.lat, e.lon]); }
+  }
+  gmap.fitBounds(pts.length ? L.latLngBounds(pts).pad(0.3) : gAll, { maxZoom: 17 });
+  renderChooser(row);
+}
+
+// ---- choosing a stretch ---------------------------------------------------
+// An end in the form is "" (the street's own end), a cross street's name,
+// { ll, note } (a point on the street; ll is null while it waits for a click
+// on the map) or { unknown: true }. A row writes "" as null and the others as
+// they are (data/doc-text.js setStretch, MODEL-SPEC §5.4 and §5.6).
+const fromRow = v => v == null ? "" : typeof v === "object" ? Object.assign({}, v) : v;
+const toRow = v => typeof v === "string" ? (v || null) : v.unknown ? { unknown: true }
+  : v.note && v.note.trim() ? { ll: v.ll, note: v.note.trim() } : { ll: v.ll };
+const endKind = v => typeof v === "string" ? v : v.unknown ? "@unknown" : "@point";
+let placing = null;            // "from" or "to": the next click on the map puts that end there
+
+function startingPick(row, g) {
+  if (row.street) return { street: row.street, from: fromRow(row.fromCross), to: fromRow(row.toCross) };
+  // Nothing chosen yet. If the map gives the NEW name to exactly one modern
+  // street today, the form starts on it. That is a place to start reading
+  // from, not a finding: nothing is previewed and nothing can be written
+  // until the reviewer picks an end, or picks the street themselves.
+  const now = g.carried.find(c => c.role === "new");
+  const on = now ? [...new Set(now.parts.filter(p => p.current).map(p => p.street))] : [];
+  return on.length === 1 ? { street: on[0], from: "", to: "", suggested: true } : { street: "", from: "", to: "" };
+}
+// The form as a stretch a row could carry, or the reasons it is not one yet.
+// `partial`: an end is not known, so it can be recorded but draws nothing.
+function currentPick() {
+  const none = problems => ({ stretch: null, lines: [], ends: [], problems, partial: false });
+  if (!STREETS.has(pick.street)) return none([pick.street ? `“${pick.street}” is not a street on today’s map` : ""]);
+  if ([pick.from, pick.to].some(v => typeof v === "object" && !v.unknown && !v.ll)) return none([]);   // a point not placed yet
+  const [a, b] = G.ordered(STREETS, pick.street, toRow(pick.from), toRow(pick.to));
+  const s = G.stretch(STREETS, pick.street, a, b);
+  return { stretch: { street: pick.street, fromCross: a, toCross: b }, lines: s.lines, ends: s.ends, problems: s.problems, partial: s.partial };
+}
+function renderChooser(row) {
+  const box = g$("#gChoose");
+  if (!canChoose(row)) { box.innerHTML = ""; return; }
+  const st = STREETS.get(pick.street);
+  const xs = st ? G.crossings(STREETS, pick.street) : [];
+  for (const k of ["from", "to"])
+    if (typeof pick[k] === "string" && pick[k] && !xs.some(x => x.name === pick[k])) pick[k] = "";
+  if (!st) placing = null;
+  const ends = st ? G.endNames(st) : ["first", "far"];
+  const opts = (v, end) => { const k = endKind(v); return `<option value=""${k === "" ? " selected" : ""}>the street’s own ${end} end</option>` +
+    xs.map(x => `<option value="${esc(x.name)}"${x.name === k ? " selected" : ""}>${esc(x.name)}</option>`).join("") +
+    `<option value="@point"${k === "@point" ? " selected" : ""}${window.L ? "" : " disabled"}>a point on the street (click the map)</option>` +
+    `<option value="@unknown"${k === "@unknown" ? " selected" : ""}>not known yet</option>`; };
+  // An end that is a point gets a line of its own: what the point is, in
+  // words, and a way to put it somewhere else.
+  const pointLine = (k, end) => typeof pick[k] === "object" && !pick[k].unknown
+    ? `<label for="gNote-${k}">The ${end} point</label><span class="gpt">` +
+      `<input id="gNote-${k}" data-note="${k}" value="${esc(pick[k].note || "")}" placeholder="what it is, e.g. the bend east of Toluca Street" autocomplete="off">` +
+      `<button data-g="place-${k}">${pick[k].ll ? "Place it again" : "Click the map"}</button></span>` : "";
+  box.innerHTML = `<b>${row.street ? "Change the stretch" : "Choose the stretch"}</b>
+    <span class="hint">Type a street of today’s map, or click one on the map; then its two ends.</span>
+    <div class="gf">
+      <label for="gStreet">Street</label>
+      <input id="gStreet" list="gStreetList" value="${esc(pick.street)}" placeholder="a street on today’s map" autocomplete="off">
+      <label for="gFrom">From, the ${ends[0]} end</label><select id="gFrom"${st ? "" : " disabled"}>${opts(pick.from, ends[0])}</select>
+      ${pointLine("from", ends[0])}
+      <label for="gTo">To, the ${ends[1]} end</label><select id="gTo"${st ? "" : " disabled"}>${opts(pick.to, ends[1])}</select>
+      ${pointLine("to", ends[1])}
+    </div>
+    <div id="gSay"></div>
+    <div class="acts">
+      <button class="primary" data-g="write">Write this stretch into the row</button>
+      ${row.street ? `<button data-g="clear">Clear it (leave the row unresolved)</button>` : ""}
+    </div>
+    <div class="hint">Writing changes <code>scope</code>, <code>street</code>, <code>fromCross</code> and
+      <code>toCross</code> in this row and nothing else in the file. ${row.confirmed === true
+        ? "The row is confirmed now. Recording an end as not known keeps that, since the row still draws nothing; " +
+          "a stretch with both ends puts it on the map, so the row is a proposal again and will need confirming."
+        : "The row stays a proposal until it is confirmed."}</div>`;
+  previewPick(row);
+}
+function previewPick(row) {
+  const p = currentPick(), s = p.stretch;
+  const has = row.street ? { street: row.street, fromCross: row.fromCross == null ? null : row.fromCross,
+                             toCross: row.toCross == null ? null : row.toCross } : null;
+  const same = !!s && !!has && T.stable(s) === T.stable(has);
+  const problems = p.problems.filter(Boolean), untouched = !!pick.suggested;
+  const write = g$('button[data-g="write"]');
+  write.disabled = !s || problems.length > 0 || same || untouched;
+  write.textContent = p.partial ? "Record what is known in the row" : "Write this stretch into the row";
+  const st = STREETS.get(pick.street);
+  const asking = placing && st ? `<b>Click the map where the ${G.endNames(st)[placing === "from" ? 0 : 1]} end is.</b> ` +
+    `The point is put on ${esc(pick.street)}, at the nearest place to the click. ` : "";
+  g$("#gSay").innerHTML = asking + (
+    problems.length ? `<span class="warn">${esc(problems.join("; "))}.</span>`
+    : !s ? ""
+    : untouched ? `<span class="hint">The form starts on ${esc(s.street)}, the only street the map gives the new name today. ` +
+                  `Check that against the document, then pick the two ends it gives.</span>`
+    : same ? `<span class="hint">This is what the row has now.</span>`
+    : p.partial ? `Would record: <b>${esc(stretchWords(s.street, s.fromCross, s.toCross))}</b>. ` +
+                  `The row will still draw nothing, because an end is not known.`
+    : `Would write: <b>${esc(stretchWords(s.street, s.fromCross, s.toCross))}</b> (dashed on the map).` +
+      (s.fromCross === null && s.toCross === null
+        ? ` <span class="warn">That is the whole of today’s ${esc(s.street)}: write it only if the document renames all of it.</span>` : ""));
+  if (!gPreview) return;
+  gmap.getContainer().style.cursor = placing ? "crosshair" : "";
+  gPreview.clearLayers();
+  if (!s || same || untouched) return;
+  const pts = p.lines.flat();
+  if (p.lines.length)
+    L.polyline(p.lines, { color: COL.own, weight: 5, opacity: 1, dashArray: "8 7", interactive: false, role: "preview" }).addTo(gPreview);
+  for (const e of p.ends) if (e) {
+    endMarker(e, "preview-").addTo(gPreview);
+    pts.push([e.lat, e.lon]);
+  }
+  if (pts.length && !placing) gmap.fitBounds(L.latLngBounds(pts).pad(0.3), { maxZoom: 17 });
+}
+// An end with a place of its own: a ring at a cross street, a solid dot at a point.
+const endMarker = (e, prefix) => L.circleMarker([e.lat, e.lon], { radius: e.point ? 6 : 5, color: COL.own, weight: 2,
+  fillColor: e.point ? COL.own : "#fff", fillOpacity: 1, interactive: false, role: (prefix || "") + (e.point ? "point" : "end") });
+// A click on the map, while an end is waiting for its point.
+function placePoint(latlng) {
+  const row = rowOpen(), st = STREETS.get(pick.street);
+  if (!placing || !row || !st) return;
+  const at = G.snap(st, latlng.lat, latlng.lng);
+  if (!at) return;
+  pick[placing] = { ll: [at.lat, at.lon], note: (pick[placing] && pick[placing].note) || "" };
+  placing = null; delete pick.suggested;
+  renderChooser(row);
+}
+const ABBR = { st: "street", ave: "avenue", av: "avenue", blvd: "boulevard", pl: "place", dr: "drive", ct: "court", rd: "road", ln: "lane" };
+const loose = n => normalizeName(String(n).trim().replace(/\.$/, "")).toLowerCase().replace(/[a-z]+$/, w => ABBR[w] || w);
+function pickStreet(name) {
+  const row = rowOpen();
+  if (placing || !row || !g$("#gStreet")) return;   // a point is being placed, or this row's stretch is not chosen here
+  pick = { street: name, from: "", to: "" };
+  renderChooser(row);
+}
+groundBox.addEventListener("change", ev => {
+  const row = rowOpen(); if (!row) return;
+  if (ev.target.id === "gStreet") {
+    // What was typed, as the map spells it: "s main st" finds "Main Street".
+    const typed = ev.target.value.trim();
+    const hit = STREETS.has(typed) ? typed : [...STREETS.keys()].find(n => loose(n) === loose(typed)) || typed;
+    pick = { street: hit, from: "", to: "" }; placing = null;
+    renderChooser(row);
+  } else if (ev.target.id === "gFrom" || ev.target.id === "gTo") {
+    const k = ev.target.id === "gFrom" ? "from" : "to", v = ev.target.value;
+    if (placing === k) placing = null;
+    if (v === "@unknown") pick[k] = { unknown: true };
+    else if (v === "@point") { pick[k] = { ll: null, note: "" }; placing = k; }
+    else pick[k] = v;
+    delete pick.suggested;
+    renderChooser(row);
+  }
+});
+// The note on a point is typed, not chosen: follow it without redrawing the
+// form, which would take the cursor out of the box.
+groundBox.addEventListener("input", ev => {
+  const k = ev.target.dataset && ev.target.dataset.note, row = rowOpen();
+  if (!k || !row || typeof pick[k] !== "object") return;
+  pick[k].note = ev.target.value;
+  previewPick(row);
+});
+groundBox.addEventListener("click", async ev => {
+  const b = ev.target.closest("button[data-g]"), at = mapOpen;
+  if (!b || !at || !rowOpen()) return;
+  if (b.dataset.g.startsWith("place-")) { placing = b.dataset.g.slice(6); return renderChooser(rowOpen()); }
+  let stretch = null, partial = false;
+  if (b.dataset.g === "write") {
+    const p = currentPick();
+    if (!p.stretch || p.problems.filter(Boolean).length) return;
+    stretch = p.stretch; partial = p.partial;
+  }
+  b.disabled = true;
+  placing = null;
+  const words = stretch ? esc(stretchWords(stretch.street, stretch.fromCross, stretch.toCross)) : "";
+  const done = await editRow(at.id, at.i, text => T.setStretch(text, at.i, stretch),
+    !stretch ? `Cleared the stretch of row ${at.i + 1}`
+      : partial ? `Recorded what is known of the stretch of row ${at.i + 1} (${words})`
+      : `Wrote the stretch of row ${at.i + 1} (${words})`,
+    !stretch ? " The row draws nothing now." : partial ? " The row still draws nothing."
+      : " The row is a proposal: read it against the document and confirm it.");
+  if (!done) b.disabled = false;
+});
+
+// ===========================================================================
+// Changing a row (confirming it, or giving it a stretch): read the file as it
+// is on disk NOW, change one row, prove the change, write. Nothing is held in
+// memory waiting for a Save.
 // ===========================================================================
 const today = () => { const d = new Date(), p = n => String(n).padStart(2, "0");
                       return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 function say(text, kind) { $("status").className = kind || ""; $("status").innerHTML = text; }
 
-async function setRow(id, index, value) {
+const setRow = (id, index, value) => editRow(id, index,
+  text => T.setConfirmed(text, index, value, today()), `${value ? "Confirmed" : "Took back"} row ${index + 1}`, "");
+// edit: the file's text -> its new text (throws, with the reason, to refuse).
+async function editRow(id, index, edit, what, after) {
   const e = ALL.get(id); if (!e) return false;
   const st = await useProjectDir(true);
   if (st !== "ok") {
@@ -495,13 +1030,13 @@ async function setRow(id, index, value) {
     }
   }
   let out;
-  try { out = T.setConfirmed(current, index, value, today()); }
+  try { out = edit(current); }
   catch (err) { say(`Nothing was written: ${esc(err.message)}`, "bad"); return false; }
   try { await writeInto(projectDir, ["documents", id], `${id}.js`, out); }
   catch (err) { say(`Could not write the file: ${esc(err.message)}`, "bad"); return false; }
   e.text = out; e.doc = T.evalDocument(out);
   renderList(); if (selected === id) renderRows(); renderCounts();
-  say(`${value ? "Confirmed" : "Took back"} row ${index + 1} of <code>${esc(id)}</code>: wrote <code>documents/${esc(id)}/${esc(id)}.js</code>. ` +
+  say(`${what} of <code>${esc(id)}</code>: wrote <code>documents/${esc(id)}/${esc(id)}.js</code>.${after} ` +
       `Before committing, run <code>utilities/check-and-generate.command</code> so the map data follows.`, "good");
   return true;
 }

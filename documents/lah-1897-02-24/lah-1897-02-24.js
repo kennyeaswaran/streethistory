@@ -64,7 +64,7 @@ module.exports = {
       scope: "whole-name",
       says: ["passed-as-amended"],
       toForm: "Georgia Street",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "The joint committee's compromise, adopted with Ordinance No. 4093 on Feb. 23, 1897; the mayor signed the ordinance on Feb. 26." }
   ]
 };

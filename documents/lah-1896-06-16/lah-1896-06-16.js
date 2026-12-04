@@ -74,6 +74,6 @@ module.exports = {
       wording: "Lemon street, from Wilson street easterly to Hiscock & Smith's second addition, to Eighth street",
       says: ["lemon-and-others"],
       mechanism: "renaming",
-      confirmed: false }
+      confirmed: true, confirmedOn: "2026-12-03" }
   ]
 };

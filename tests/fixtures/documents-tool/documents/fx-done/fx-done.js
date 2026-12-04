@@ -1,5 +1,5 @@
 // documents-browser-test fixture: a textual document with nothing waiting. It
-// must NOT appear in the tool's list.
+// is listed under "All" and "With rows", and not under "Waiting".
 module.exports = {
   id: "fx-done",
   title: "An ordinance already confirmed", shortTitle: "a confirmed ordinance",

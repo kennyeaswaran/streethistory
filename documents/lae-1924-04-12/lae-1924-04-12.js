@@ -105,11 +105,11 @@ module.exports = {
     // the audit's bin B.
     { kind: "change", from: "orange-st-wilshire", to: "wilshire",
       scope: "extent",
-      street: "Wilshire Boulevard", fromCross: null, toCross: "Figueroa Street",
+      street: "Wilshire Boulevard", fromCross: { ll: [34.056317, -118.27226], note: "Alvarado" }, toCross: "Figueroa Street",
       wording: "the ordinance changing the name of Orange street between Alvarado and Figueroa streets to Wilshire boulevard",
       says: ["signed"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03", 
       note: "Adopted by the council unanimously about Apr. 1, 1924 and signed by Mayor Cryer on Apr. 11; plat annotations give it as Ord. 48435." }
   ]
 };

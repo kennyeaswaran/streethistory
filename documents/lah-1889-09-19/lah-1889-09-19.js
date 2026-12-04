@@ -83,10 +83,11 @@ module.exports = {
     // downtown lineage extended west in 1889, or something else — is open (bin C).
     { kind: "change", from: "diamond-street", to: "first-street",
       scope: "extent-unresolved",
+      street: "1st Street", fromCross: "Beverly Boulevard", toCross: { unknown: true },
       wording: "that portion of Diamond street from Canal street to Lakeshore avenue",
       says: ["sec-1-diamond-first", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03", 
       note: "Adopted Sept. 16, approved Sept. 18, 1889." }
   ]
 };

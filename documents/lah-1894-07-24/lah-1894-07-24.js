@@ -54,7 +54,7 @@ module.exports = {
       wording: "a portion of Castelar street to Hill street",
       says: ["castelar-hill"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Passed on the city attorney's report, July 1894." }
   ]
 };

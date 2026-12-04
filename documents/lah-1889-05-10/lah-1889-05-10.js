@@ -522,7 +522,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c013", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c015 — “Through lots 2 and 7, of block 38” identifies the street; it names
@@ -534,7 +534,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c015", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c016 — Ward Street is modern 6th Street here (`ward-st`'s rows on Orange
@@ -545,7 +545,7 @@ module.exports = {
       wording: "That the name of the street heretofore known as Logan avenue, extending from Ward to Seventh streets, through lot 2, block 37, of Hancock's survey, be changed to Witmer street.",
       says: ["c016", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c017 — “From Alameda street to the Los Angeles river”: Commercial × Alameda
@@ -554,11 +554,11 @@ module.exports = {
     // which this extent deliberately does not touch.
     { kind: "change", from: "sainsevain-street", to: "commercial-street",
       scope: "extent",
-      street: "Commercial Street", fromCross: "Alameda Street", toCross: null,
+      street: "Commercial Street", fromCross: "Alameda Street", toCross: { ll: [34.052444, -118.229769], note: "the river" },
       wording: "That the name of the street heretofore known as Sainsevain street, extending from Alameda street to the Los Angeles river, south of Aliso street, be changed to Commercial street.",
       says: ["c017", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03", 
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c019 — ★ RULE 2: “from Figueroa to Columbia avenue” — the 1889 Figueroa is
@@ -571,7 +571,7 @@ module.exports = {
       wording: "That the name of the streets heretofore known as Seminary street and College Hill avenue, extending west from Figueroa to Columbia avenue through lots 1 and 2, block 38, Hancock's survey, be changed to Third street, of which they form a continuation.",
       says: ["c019", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c020 — “Diamond street, extending from the west city line to Lake Shore
@@ -579,10 +579,11 @@ module.exports = {
     // modern crossing. This is the Second Street that Ord. 364 (Sept. 1889) then
     // moved to First.
     { kind: "change", from: "diamond-street", to: "second-street",
-      scope: "extent-unresolved",
+      scope: "extent",
+      street: "Beverly Boulevard", fromCross: "Burlington Avenue", toCross: "1st Street",
       says: ["c020", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03", 
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c020 — “A portion of the street commonly known as Lake Shore avenue,
@@ -590,10 +591,11 @@ module.exports = {
     // (lah-1889-12-14) undid in December: “Second street (formerly Lakeshore
     // avenue)”. Which portion is not placeable from crossings.
     { kind: "change", from: "lake-shore-ave", to: "second-street",
-      scope: "extent-unresolved",
+      scope: "extent",
+      street: "2nd Street", fromCross: "Glendale Boulevard", toCross: "Emerald Street",
       says: ["c020", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03", 
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c020 — “Stevenson avenue, extending from Second street to the east city
@@ -601,9 +603,10 @@ module.exports = {
     // “Stephenson avenue” (vetoed) is this ground renamed back.
     { kind: "change", from: "stevenson-ave", to: "second-street",
       scope: "extent-unresolved",
+      street: "Beverly Boulevard", fromCross: { unknown: true }, toCross: "1st Street",
       says: ["c020", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: false, 
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c022 — Both anchors are modern names on this ground (0 m each); `earl-st`'s
@@ -614,7 +617,7 @@ module.exports = {
       wording: "That the name of the street heretofore known as Earl street, extending from Fifth street south to Ninth street, lying between Wall and San Pedro streets, be changed to San Julian street.",
       says: ["c022", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c025 — “Through block 37 … between Orange and Seventh streets” identifies
@@ -623,7 +626,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c025", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c037 — The clause describes the whole street (Alameda to the Bigelow tract's
@@ -635,7 +638,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c037", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c038 — Two clauses (c038 Rouland to Eleventh; c040 Tenth to Ninth) send both
@@ -646,7 +649,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c038", "c040", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c041 — “From or near Court street to Bellevue avenue … in lot 1, block 39”:
@@ -655,7 +658,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c041", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c056 — “From Main street to Maple avenue”, both 0 m. ⚠ The Nov. 1889
@@ -667,7 +670,7 @@ module.exports = {
       wording: "That the name of the street heretofore known as Consualo street, extending from Main street to Maple avenue south of and nearly parallel to East Pico street, be changed to California street.",
       says: ["c056", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c058 — ⚠ A RE-ENACTMENT: Ord. 207 (lah-1886-01-15) had already changed “Elm
@@ -677,9 +680,10 @@ module.exports = {
     // Kenny's call which one the map should carry.
     { kind: "change", from: "elm-street", to: "olive",
       scope: "extent-unresolved",
+      street: "Olive Street", fromCross: "Pico Boulevard", toCross: { unknown: true },
       says: ["c058", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: false, 
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c067 — The whole street (“from near Garey street eastward to Santa Fe avenue
@@ -690,7 +694,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c067", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c070 — The whole street (Amelia to the river through the Aliso tract);
@@ -699,7 +703,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c070", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c080 — “Home street, extending from Belmont avenue to Lakeshore avenue” is
@@ -709,7 +713,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c080", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c081 — Both anchors 0 m. Shaw is lettered nowhere in the corpus and was
@@ -720,7 +724,7 @@ module.exports = {
       wording: "That the name of the street heretofore known as Shaw street, extending from Wall street to San Pedro, between Fourth and Fifth streets, be changed to Winston street.",
       says: ["c081", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c087 — “Myrtle avenue, or street, extending south from East Pico street,
@@ -733,7 +737,7 @@ module.exports = {
       scope: "extent-unresolved",
       says: ["c087", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c109 — The whole street (Bellevue to Figueroa, north of and parallel to
@@ -744,7 +748,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c109", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c139 — ★ RULE 2, CAUGHT BY THE WHAT-IF BUILD. First written as 4th Street,
@@ -759,7 +763,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c139", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c142 — “In the Botiller tract, and extending from Eighth to Ninth streets”,
@@ -783,7 +787,7 @@ module.exports = {
       wording: "That the name of the street heretofore known as Lafayette avenue, in the western part of the city, extending northeast from Ward to Seminary street, be changed to Bixel street.",
       says: ["c147", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c156 — “Morgan lane and … Mayo street, situated in the central part of the
@@ -793,7 +797,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c156", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c158 — “Northern avenue and … North avenue, and Arch street, located in the
@@ -803,7 +807,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c158", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c158 — As for North Avenue, same clause.
@@ -811,7 +815,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c158", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c158 — As for North Avenue, same clause.
@@ -819,7 +823,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c158", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c163 — “Palm street, located in the Goodwin and Wingerter tract, and
@@ -830,7 +834,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c163", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c185 — “Stanford avenue … in the Wolfskill Orchard tract.” ⚠ NOT whole-name:
@@ -838,10 +842,11 @@ module.exports = {
     // 1888), which an unqualified change would rename Crocker. The Wolfskill-tract
     // stretch is modern Crocker Street, but the tract bound is not a crossing.
     { kind: "change", from: "stanford-ave", to: "crocker-street",
-      scope: "extent-unresolved",
+      scope: "extent",
+      street: "Crocker Street", fromCross: "3rd Street", toCross: "8th Street",
       says: ["c185", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03", 
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c186 — “State street, in block 39 … extending from Belmont avenue and
@@ -852,7 +857,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c186", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c187 — “In lot 5, block 38” identifies the street; `strelitz-st` is only
@@ -861,7 +866,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c187", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c196 — The whole street (Pico to Rouland, southwest of and parallel to
@@ -871,7 +876,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c196", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c197 — “From Diamond street northeast to Court street”: Diamond is modern
@@ -883,7 +888,7 @@ module.exports = {
       wording: "That the name of the street heretofore known as Virginia street, in the western part of the city, on east side of Second Street Park, extending from Diamond street northeast to Court street, be changed to Toluca street.",
       says: ["c197", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c200 — “In E. B. Millar and Weiss tract” — the whole street; `warren-st-
@@ -893,7 +898,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c200", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c202 — ★ (`william` was split 2026-09-18 into `william-santee` and `william-farragut`; this row is the latter.) It had conflated two streets: the Childs-tract William on modern
@@ -908,7 +913,7 @@ module.exports = {
       wording: "That the name of the street heretofore known as William street, in western part of the city, in lot 1, block 37, of Hancock's survey, extending northeast from Seventh to Ingraham street, be changed to Farragut street.",
       says: ["c202", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." },
 
     // c173 — “Rio avenue … extending from Shenandoa avenue southwest to a point
@@ -918,7 +923,7 @@ module.exports = {
       scope: "whole-name",
       says: ["c173", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 48 (N.S.), adopted Apr. 22, approved May 8 and in force on publication May 10, 1889." }
   ]
 };

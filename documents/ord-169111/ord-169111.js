@@ -111,18 +111,20 @@ module.exports = {
   rows: [
     { kind: "change", from: "macy-street", to: "cesar-e-chavez-avenue",
       scope: "extent-unresolved",
+      street: "Cesar E Chavez Avenue", fromCross: "New High Street", toCross: { unknown: true },
       wording: "Macy Street between Bridge Street and New High Street",
       says: ["title", "sec-2", "sec-4", "certification"],
       mechanism: "renaming",
-      confirmed: true,   // Kenny, 2026-09-18
+      confirmed: true, confirmedOn: "2026-12-03", // Kenny, 2026-09-18
       note: "Ordinance No. 169111, passed Oct. 22, 1993 and approved Oct. 29, 1993; in force Mar. 31, 1994." },
 
     { kind: "change", from: "sunset-boulevard", to: "cesar-e-chavez-avenue",
-      scope: "extent-unresolved",
+      scope: "extent",
+      street: "Cesar E Chavez Avenue", fromCross: "Figueroa Street", toCross: "Main Street",
       wording: "Sunset Boulevard between North Main Street and Figueroa Street",
       says: ["title", "sec-3", "sec-4", "certification"],
       mechanism: "renaming",
-      confirmed: true,   // Kenny, 2026-09-18
+      confirmed: true, confirmedOn: "2026-12-03",   // Kenny, 2026-09-18
       note: "Ordinance No. 169111, passed Oct. 22, 1993 and approved Oct. 29, 1993; in force Mar. 31, 1994." },
 
     { kind: "change", from: "sunset-boulevard", to: "cesar-e-chavez-avenue",

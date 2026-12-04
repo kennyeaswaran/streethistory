@@ -4,8 +4,10 @@
 // tests/test-documents-tool.js covers the file surgery, which is the part that
 // can damage data. This covers what can only be seen rendered: that the list
 // shows the right documents, that a clip actually loads, that a row is
-// explained in the words its scope calls for, and that pressing Confirm
-// writes the file the surgery says it should.
+// explained in the words its scope calls for, that the filters pick out the
+// documents and rows they say they do, that pressing Confirm
+// writes the file the surgery says it should, and that the map under a row
+// draws the stretches it says it draws and writes the stretch that was chosen.
 //
 // It works on a COPY of the project in a temp folder, and the documents and
 // names in that copy are MADE UP (tests/fixtures/documents-tool/), so nothing
@@ -23,7 +25,8 @@ const http = require("http"), fs = require("fs"), path = require("path"), os = r
 const T = require("../data/doc-text.js");
 
 const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), "documents-tool-test-"));
-for (const f of ["index.html", "utilities/documents-tool.html", "data/doc-text.js"]) {
+for (const f of ["index.html", "utilities/documents-tool.html", "data/doc-text.js",
+                 "data/site-config.js", "data/street-ground.js"]) {
   fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true });
   fs.cpSync(path.join(PROJECT, f), path.join(ROOT, f));
 }
@@ -35,6 +38,21 @@ const FX = path.join(__dirname, "fixtures/documents-tool");
 fs.cpSync(path.join(FX, "names.js"), path.join(ROOT, "data/names.js"));
 fs.cpSync(path.join(FX, "names-new.js"), path.join(ROOT, "data/names-new.js"));
 fs.cpSync(path.join(FX, "documents"), path.join(ROOT, "documents"), { recursive: true });
+// The map section reads the street geometry and the generated map. Both are
+// made up here too: a grid of five streets and what a map of them would say.
+fs.mkdirSync(path.join(ROOT, "generated"));
+fs.cpSync(path.join(FX, "streets-geometry.js"), path.join(ROOT, "data/streets-geometry.js"));
+fs.cpSync(path.join(FX, "streets-data.js"), path.join(ROOT, "generated/streets-data.js"));
+// Leaflet comes from a CDN on the page and from node_modules here, as in
+// preview-test.js:  npm install leaflet@1.9.4 --no-save
+let LEAFLET;
+try { LEAFLET = path.join(path.dirname(require.resolve("leaflet/package.json")), "dist"); }
+catch (e) {
+  console.error("leaflet is not installed. From the project root:\n  npm install leaflet@1.9.4 --no-save");
+  process.exit(1);
+}
+const BLANK_PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
 // A folder with no .js yet (git keeps no empty folders, so it is made here)
 // and a parked one: neither is a document.
 fs.mkdirSync(path.join(ROOT, "documents/fx-bare"));
@@ -74,6 +92,16 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
   const exe = process.env.CHROMIUM_PATH;
   const browser = await chromium.launch(exe ? { executablePath: exe } : {});
   const page = await browser.newPage({ viewport: { width: 1500, height: 950 } });
+  // No request leaves the machine: Leaflet from node_modules, a blank tile
+  // for every map tile.
+  const offline = async (p, leaflet) => {
+    await p.route(/tile\.openstreetmap\.org/, r => r.fulfill({ contentType: "image/png", body: BLANK_PNG }));
+    await p.route("**/leaflet*.css", r => r.fulfill({ contentType: "text/css",
+      body: fs.readFileSync(path.join(LEAFLET, "leaflet.css"), "utf8") }));
+    await p.route("**/leaflet*.js", r => leaflet === false ? r.abort() : r.fulfill({ contentType: "text/javascript",
+      body: fs.readFileSync(path.join(LEAFLET, "leaflet.js"), "utf8") }));
+  };
+  await offline(page);
   const errors = [], missing = [];
   page.on("pageerror", e => errors.push(String(e)));
   page.on("console", m => { if (m.type() === "error" && !/404/.test(m.text())) errors.push(m.text()); });
@@ -86,6 +114,24 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
     cls: c.className, text: c.innerText, confirm: !!c.querySelector('button[data-act="confirm"]'),
     unconfirm: !!c.querySelector('button[data-act="unconfirm"]') })));
   const written = () => page.evaluate(f => window.__written[f], FILE);
+  // The map: open it on a row, and read back what was drawn from the layers
+  // themselves (a canvas has no elements to look at).
+  const openMap = async (i, p = page) => {
+    await p.click(`#rows .rowcard[data-i="${i}"] button[data-act="map"]`);
+    await p.waitForFunction(i => { const b = document.querySelector(`#rows .rowcard[data-i="${i}"] #groundBox`);
+      return b && /as last generated/.test(b.querySelector("#gLegend").innerText); }, i, { timeout: 15000 }).catch(() => {});
+  };
+  const drawn = () => page.evaluate(() => {
+    const pts = l => l.getLatLngs ? l.getLatLngs().flat(3).map(q => [q.lat, q.lng]) : [[l.getLatLng().lat, l.getLatLng().lng]];
+    const of = grp => grp.getLayers().map(l => ({ role: l.options.role, dash: l.options.dashArray || null, pts: pts(l) }));
+    return { row: of(gLayers), preview: of(gPreview), context: gContext.getLayers().map(l => l.getTooltip().getContent()) };
+  });
+  const lons = ls => { const v = ls.flatMap(l => l.pts.map(q => q[1])); return v.length ? [Math.min(...v), Math.max(...v)].join() : "none"; };
+  const form = () => page.evaluate(() => { const q = s => document.querySelector("#groundBox " + s); return q("#gStreet") ? {
+    title: q("#gChoose b").innerText, street: q("#gStreet").value, from: q("#gFrom").value, to: q("#gTo").value,
+    options: [...q("#gFrom").options].map(o => o.textContent).join("|"), endsOff: q("#gFrom").disabled && q("#gTo").disabled,
+    say: q("#gSay").innerText, writeOff: q('button[data-g="write"]').disabled, clear: !!q('button[data-g="clear"]') } : null; });
+  const typeStreet = async name => { await page.fill("#gStreet", name); await page.dispatchEvent("#gStreet", "change"); };
   // The stand-in for the connected folder (see the header).
   const connect = () => page.evaluate(() => {
     window.__written = {};
@@ -112,14 +158,36 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
 
   console.log("what is listed");
   {
-    const docs = await page.$$eval("#list .doc", ds => ds.map(d => d.dataset.id));
-    ok("the textual document with rows waiting is listed", docs.includes("fx-report"), docs.join(", "));
-    ok("…and nothing else: not the confirmed one, the sheet, the parked folder or the bare one",
-       docs.length === 1, docs.join(", "));
-    ok("it says how many rows are waiting", /3 waiting/.test(await text("#list")), await text("#list"));
+    const listed = () => page.$$eval("#list .doc", ds => ds.map(d => d.dataset.id).join());
+    const docs = await listed();
+    ok("every textual document is listed, oldest first: waiting, confirmed, and with no rows at all",
+       docs === "fx-done,fx-report,fx-history", docs);
+    ok("…and not the sheet, the parked folder or the folder with no file", !/fx-sheet|parked|fx-bare/.test(docs), docs);
+    ok("each says where it stands",
+       /3 waiting/.test(await text('#list .doc[data-id="fx-report"]')) &&
+       /1 row, none waiting/.test(await text('#list .doc[data-id="fx-done"]')) &&
+       /no rows/.test(await text('#list .doc[data-id="fx-history"]')), await text("#list"));
+    ok("the filter buttons count what each would show, and All is the one that is on",
+       (await text("#chips")).replace(/\s+/g, " ") === "All 3 With rows 2 Waiting 1" &&
+       await page.$eval('#chips button[data-f="all"]', b => b.classList.contains("on")), await text("#chips"));
+    await page.click('#chips button[data-f="waiting"]');
+    ok("Waiting shows only the documents with a row to confirm", await listed() === "fx-report", await listed());
+    await page.click('#chips button[data-f="rows"]');
+    ok("With rows leaves out the documents that have none", await listed() === "fx-done,fx-report", await listed());
+    await page.click('#chips button[data-f="all"]');
+    await page.fill("#find", "quince");
+    ok("Find reaches the words of an excerpt", await listed() === "fx-history", await listed());
+    await page.fill("#find", "ELM STREET");
+    ok("…and a street a row names, by the name and not only the id", await listed() === "fx-report", await listed());
+    await page.fill("#find", "fx-olde");
+    ok("…and an id a row cites", await listed() === "fx-report", await listed());
+    await page.fill("#find", "zzz");
+    ok("…and says so when nothing matches", await listed() === "" && /No textual document matches/.test(await text("#list")), await text("#list"));
+    await page.fill("#find", "");
+    ok("clearing it brings them all back", await listed() === "fx-done,fx-report,fx-history");
     const counts = await text("#counts");
     ok("the header counts rows and documents", /3 rows waiting in 1 textual document/.test(counts), counts);
-    ok("…and how many textual documents it read", /of 2 read/.test(counts), counts);
+    ok("…and how many textual documents it read", /of 3 read/.test(counts), counts);
     ok("…and points the sheet's rows at the map tool", /1 sheet has unconfirmed rows.*map tool/.test(counts), counts);
     ok("it names the folder to connect", /fixture-project/.test(await text("#dirState")), await text("#dirState"));
     ok("every list entry sits in a group, where a proceeding will go",
@@ -190,6 +258,137 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
        /excerpt the-list · cited by row 1, 2, 3/i.test(ex) && /excerpt unused · cited by no row/i.test(ex), ex.slice(0, 300));
   }
 
+  console.log("picking out rows by their stretch");
+  const listedNow = () => page.$$eval("#list .doc", ds => ds.map(d => d.dataset.id).join());
+  const rowsShown = () => page.$$eval("#rows .rowcard", cs => cs.map(c => c.dataset.i).join());
+  const rowChips = async () => (await text("#rowChips")).replace(/\s+/g, " ");
+  {
+    ok("the two row filters count rows, across every document", await rowChips() === "Rows with No stretch 1 An open end 0", await rowChips());
+    const flags = await page.$$eval("#rows .rowcard", cs => cs.map(c => (c.querySelector(".rh .flag") || {}).textContent || "").join("|"));
+    ok("a change with no stretch says so in its heading, and no other row does", flags === "||no stretch chosen|", flags);
+    await page.click('#rowChips button[data-f="missing"]');
+    ok("No stretch lists the documents with such a row, and says how many each has",
+       await listedNow() === "fx-report" && /1 with no stretch/.test(await text("#list")), await text("#list"));
+    ok("…and the open document shows only that row, and says so",
+       await rowsShown() === "2" && /Showing 1 of 4 rows: those with no stretch/.test(await text("#rowsNote")), await rowsShown());
+    await page.click('#rows button[data-act="allrows"]');
+    ok("Show all rows brings the others back", await rowsShown() === "0,1,2,3" && /Only the 1 with no stretch/.test(await text("#rowsNote")));
+    await page.click('#rows button[data-act="somerows"]');
+    ok("…and can be undone", await rowsShown() === "2");
+    await page.click('#rowChips button[data-f="open"]');
+    ok("a filter with nothing to show says so, and the open document shows all its rows",
+       await listedNow() === "" && /No stretch runs to a street’s own end/.test(await text("#list")) && await rowsShown() === "0,1,2,3", await text("#list"));
+    await page.click('#chips button[data-f="all"]');
+    ok("All puts the list back", await listedNow() === "fx-done,fx-report,fx-history" && !(await page.$("#rowsNote")));
+  }
+
+  console.log("on the map: where a row lands");
+  {
+    const labels = await page.$$eval('#rows .rowcard button[data-act="map"]', bs => bs.map(b => b.textContent));
+    ok("every row has a map button, and the unresolved one offers to choose its stretch",
+       labels.join("|") === "Show on the map|Show on the map|Choose its stretch on the map|Show on the map", labels.join("|"));
+    ok("nothing of the map is on the page until asked for",
+       await page.evaluate(() => !document.getElementById("groundBox") && typeof STREET_GEOMETRY === "undefined" && !window.L));
+
+    await openMap(1);                                     // Elm -> Oak on Oak Street, 1st to 2nd
+    ok("the map opens inside the card that asked, on a canvas that has a size",
+       await page.evaluate(() => { const c = document.querySelector('#rows .rowcard[data-i="1"] #groundBox #gmap canvas'); return !!c && c.width > 100 && c.height > 100; }));
+    ok("its button now hides it", await page.$eval('#rows .rowcard[data-i="1"] button[data-act="map"]', b => b.textContent) === "Hide the map");
+    let d = await drawn();
+    ok("every street of the grid is drawn underneath, with its name to hover",
+       d.context.slice().sort().join() === "1st Street,2nd Street,3rd Street,New Street,Oak Street", d.context.join());
+    const own = d.row.filter(l => l.role === "own");
+    ok("the row's own stretch is drawn between its two cross streets", own.length === 1 && lons(own) === "-118.295,-118.285", lons(own));
+    ok("…with a marker at each end", d.row.filter(l => l.role === "end").length === 2);
+    ok("the stretch of the map that carries the old name is drawn", lons(d.row.filter(l => l.role === "old")) === "-118.3,-118.285",
+       lons(d.row.filter(l => l.role === "old")));
+    ok("…and its vanished trace, dotted", d.row.some(l => l.role === "old-vanished" && l.dash && l.pts[0][0] === 34.047));
+    ok("both stretches that carry the new name are drawn", d.row.filter(l => l.role === "new").length === 2);
+    let leg = await text("#gLegend");
+    ok("between the map and the form are the document's own words, and nothing else",
+       await page.evaluate(() => [...document.getElementById("groundBox").children].map(c => c.id).join()) === "gmap,gText,gChoose,gLegend,gStreetList" &&
+       /^EXCERPT THE-LIST\s+Old street to New street; Elm street, from First to Second, to Oak street;/i.test(await text("#gText")), await text("#gText"));
+    ok("…with the row's own wording marked in them",
+       await page.$eval("#gText mark", m => m.textContent) === "Elm street, from First to Second, to Oak street");
+    ok("an excerpt every row cites is left out of there, unless it is all the row cites", await page.evaluate(() => {
+      const doc = { excerpts: [{ id: "cert", text: "CERTIFIED" }, { id: "a", text: "ALPHA clause" }, { id: "b", text: "BETA clause" }],
+                    rows: [{ says: ["a", "cert"], wording: "not in any excerpt" }, { says: ["b", "cert"] }, { says: ["cert"] }] };
+      const t = i => groundText(doc.rows[i], doc, { own: null });
+      return /ALPHA/.test(t(0)) && !/CERTIFIED|BETA/.test(t(0)) && /the document says.*not in any excerpt/.test(t(0)) &&
+             /BETA/.test(t(1)) && !/CERTIFIED/.test(t(1)) && /CERTIFIED/.test(t(2)); }));
+    ok("the key to the colours is under the form, the same for every row",
+       /this row’s stretch\s+the old name on the map\s+the new name on the map\s+a vanished street/.test(leg), leg);
+    ok("…where the old name is, and the sheet its vanished trace came from",
+       /Elm Street \(the old name\) is on the map along Oak Street\. Drawn as a vanished street \(dotted\) from fx-sheet\./.test(leg), leg);
+    ok("…and where the new name is", /Oak Street \(the new name\) is on the map along Oak Street \(2 stretches\)\./.test(leg), leg);
+    let f = await form();
+    ok("a change on a stretch can have it changed: the form starts from the row",
+       f && f.title === "Change the stretch" && f.street === "Oak Street" && f.from === "1st Street" && f.to === "2nd Street", JSON.stringify(f));
+    ok("…offers its own end, the streets that cross it west to east, a point, and not known",
+       f.options === "the street’s own west end|1st Street|2nd Street|3rd Street|a point on the street (click the map)|not known yet", f.options);
+    ok("…and will not write the stretch the row already has", f.writeOff && /what the row has now/.test(f.say) && f.clear, f.say);
+
+    await openMap(0);                                     // Old -> New, the whole name, cited through an alias
+    ok("opening another row's map moves the one map there",
+       await page.evaluate(() => document.querySelectorAll("#groundBox").length === 1 && !!document.querySelector('#rows .rowcard[data-i="0"] #groundBox')) &&
+       await page.$eval('#rows .rowcard[data-i="1"] button[data-act="map"]', b => b.textContent) === "Show on the map");
+    d = await drawn(); leg = await text("#gLegend");
+    ok("a whole-name row has no stretch of its own, and says where it applies",
+       !d.row.some(l => l.role === "own") && /The whole name\..*wherever the old name held/.test(leg), leg);
+    ok("the old name is found through its alias", d.row.some(l => l.role === "old" && l.pts[0][0] === 34.06) &&
+       /Old Street \(the old name\) is on the map along New Street\./.test(leg), leg);
+    ok("…and there is no stretch to choose", await form() === null);
+
+    await page.click('#rows .rowcard[data-i="0"] button[data-act="map"]');
+    ok("Hide the map takes it off the page", await page.evaluate(() => !document.getElementById("groundBox")));
+
+    await openMap(2);                                     // Elm -> a name with no entity, unresolved
+    d = await drawn(); leg = await text("#gLegend"); f = await form();
+    ok("an unresolved row says it has no stretch yet", /No stretch yet\./.test(leg) && !d.row.some(l => l.role === "own"), leg);
+    ok("a name the map does not carry is said to be on no stretch", /fx-nowhere \(the new name\) is on no stretch of the map\./.test(leg), leg);
+    ok("its form is empty: nothing is guessed", f && f.title === "Choose the stretch" && f.street === "" && f.endsOff && f.writeOff && !f.clear, JSON.stringify(f));
+    await typeStreet("oak st");
+    f = await form(); d = await drawn();
+    ok("a street typed loosely is found as the map spells it", f.street === "Oak Street" && !f.endsOff, JSON.stringify(f));
+    ok("…previewed dashed, end to end", d.preview.length === 1 && d.preview[0].dash && lons(d.preview) === "-118.3,-118.27", lons(d.preview));
+    ok("…with a warning that this is the whole street", /whole of today’s Oak Street/.test(f.say) && !f.writeOff, f.say);
+    await page.selectOption("#gFrom", "3rd Street");
+    await page.selectOption("#gTo", "1st Street");
+    f = await form(); d = await drawn();
+    ok("two ends picked backwards are put west first", /Would write: Oak Street from 1st Street to 3rd Street/.test(f.say) && !/whole of/.test(f.say), f.say);
+    ok("…and the preview follows", lons(d.preview) === "-118.295,-118.275", lons(d.preview));
+    await page.selectOption("#gTo", "3rd Street");
+    f = await form();
+    ok("the same street at both ends is refused in words", f.writeOff && /same place/.test(f.say), f.say);
+    await page.evaluate(() => gContext.getLayers().find(l => l.getTooltip().getContent() === "New Street").fire("click"));
+    f = await form();
+    ok("clicking a street on the map chooses it, with its ends cleared", f.street === "New Street" && f.from === "" && f.to === "", JSON.stringify(f));
+    await typeStreet("Nowhere Road");
+    f = await form(); d = await drawn();
+    ok("a street that is not on the map is refused in words", f.writeOff && f.endsOff && /“Nowhere Road” is not a street on today’s map/.test(f.say) && d.preview.length === 0, f.say);
+
+    // Where the map gives the new name to one street today, the form may start
+    // on it. That is a suggestion: it is not previewed and cannot be written
+    // until the reviewer picks something.
+    const start = await page.evaluate(() => ["fx-new", "fx-oak", "fx-elm", "fx-nowhere"].map(to => {
+      const row = { kind: "change", scope: "extent-unresolved", from: "fx-old", to };
+      const s = startingPick(row, groundOf(row)); return s.street + (s.suggested ? "?" : ""); }).join("|"));
+    ok("the form starts on the one street that has the new name today, and on none otherwise",
+       start === "New Street?|Oak Street?||", start);
+    await page.evaluate(() => { pick = { street: "New Street", from: "", to: "", suggested: true }; renderChooser(rowOpen()); });
+    f = await form(); d = await drawn();
+    ok("a suggested street is not previewed and cannot be written as it stands",
+       f.street === "New Street" && f.writeOff && d.preview.length === 0 && /Check that against the document/.test(f.say), f.say);
+
+    await typeStreet("Oak Street");
+    await page.click('#groundBox button[data-g="write"]');
+    await page.waitForFunction(() => /not connected/.test(document.getElementById("status").innerText), null, { timeout: 5000 }).catch(() => {});
+    ok("with no folder connected, writing a stretch refuses like confirming does",
+       /Nothing was written.*not connected/.test(await text("#status")) && !(await form()).writeOff, await text("#status"));
+    await page.click('#rows .rowcard[data-i="2"] button[data-act="map"]');
+    await page.evaluate(() => { document.getElementById("status").innerHTML = ""; });
+  }
+
   console.log("confirming with no folder connected");
   {
     await page.click('#rows .rowcard[data-i="0"] button[data-act="confirm"]');
@@ -248,6 +447,151 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
        await written() === T.setConfirmed(elsewhere, 1, true, today));
   }
 
+  console.log("on the map: giving a row its stretch");
+  {
+    const before = await written();
+    await openMap(2);
+    await typeStreet("Oak Street");
+    await page.selectOption("#gFrom", "3rd Street");
+    await page.selectOption("#gTo", "1st Street");
+    await page.click('#groundBox button[data-g="write"]');
+    await page.waitForFunction(() => /Wrote the stretch/.test(document.getElementById("status").innerText), null, { timeout: 5000 }).catch(() => {});
+    const out = await written(), want = { street: "Oak Street", fromCross: "1st Street", toCross: "3rd Street" };
+    ok("the stretch is written into that row, exactly as the surgery says", out === T.setStretch(before, 2, want));
+    // The scope line changes and one line is added under it; every other line is the one it was.
+    const A = before.split("\n"), B = out.split("\n"), at = B.findIndex((l, i) => l !== A[i]);
+    ok("…as one changed line and one added, and nothing else",
+       /scope: "extent",/.test(B[at]) && /street: "Oak Street", fromCross: "1st Street", toCross: "3rd Street",/.test(B[at + 1]) &&
+       B.slice(at + 2).join("\n") === A.slice(at + 1).join("\n"), B.slice(at, at + 2).join(" / "));
+    const r = T.evalDocument(out).rows[2];
+    ok("the row is now a change on that stretch, still a proposal",
+       r.scope === "extent" && r.street === "Oak Street" && r.fromCross === "1st Street" && r.toCross === "3rd Street" && r.confirmed === false);
+    ok("it says what it wrote", /Wrote the stretch of row 3 \(Oak Street from 1st Street to 3rd Street\).*fx-report\.js.*proposal/.test(await text("#status")), await text("#status"));
+    await page.waitForFunction(() => { const b = document.querySelector('#rows .rowcard[data-i="2"] #groundBox');
+      return b && /Change the stretch/.test(b.innerText); }, null, { timeout: 5000 }).catch(() => {});
+    const cs = await cards(), d = await drawn(), f = await form();
+    ok("the card now says where the row puts it", /The row puts it on\s+today's Oak Street, from 1st Street to 3rd Street/.test(cs[2].text), cs[2].text.slice(0, 300));
+    ok("the map stays open on it and draws the new stretch", lons(d.row.filter(l => l.role === "own")) === "-118.295,-118.275" && d.preview.length === 0);
+    ok("…and the form now changes or clears it", f.title === "Change the stretch" && f.clear && f.writeOff, JSON.stringify(f));
+
+    await page.click('#groundBox button[data-g="clear"]');
+    await page.waitForFunction(() => /Cleared the stretch/.test(document.getElementById("status").innerText), null, { timeout: 5000 }).catch(() => {});
+    ok("clearing it puts the file back byte for byte", await written() === before);
+    ok("…and the card says nothing is drawn again", /Nothing is drawn/.test((await cards())[2].text));
+
+    // AN END NOT KNOWN: what is known is recorded, and the row still draws nothing.
+    const flagOf = i => page.$eval(`#rows .rowcard[data-i="${i}"] .rh`, h => (h.querySelector(".flag") || {}).textContent || "");
+    const writeLabel = () => page.$eval('#groundBox button[data-g="write"]', b => b.textContent);
+    await typeStreet("Oak Street");
+    await page.selectOption("#gFrom", "1st Street");
+    await page.selectOption("#gTo", "@unknown");
+    let f2 = await form(), d2 = await drawn();
+    ok("an end can be left as not known, and the form says the row will still draw nothing",
+       /Would record: Oak Street from 1st Street to an end not yet known\. The row will still draw nothing/.test(f2.say) && !f2.writeOff &&
+       await writeLabel() === "Record what is known in the row", f2.say);
+    ok("…with the end that is known marked on the map, and no line",
+       d2.preview.length === 1 && d2.preview[0].role === "preview-end" && lons(d2.preview) === "-118.295,-118.295", JSON.stringify(d2.preview));
+    await page.click('#groundBox button[data-g="write"]');
+    await page.waitForFunction(() => /Recorded what is known/.test(document.getElementById("status").innerText), null, { timeout: 5000 }).catch(() => {});
+    const half = await written();
+    ok("what is known is written into the row, which stays unresolved",
+       half === T.setStretch(before, 2, { street: "Oak Street", fromCross: "1st Street", toCross: { unknown: true } }) &&
+       T.evalDocument(half).rows[2].scope === "extent-unresolved" && half.includes("toCross: { unknown: true }"));
+    ok("it says the row still draws nothing", /Recorded what is known of the stretch of row 3 .*still draws nothing/.test(await text("#status")), await text("#status"));
+    await page.waitForFunction(() => /Partly known/.test((document.querySelector("#groundBox #gLegend") || {}).innerText || ""), null, { timeout: 5000 }).catch(() => {});
+    ok("the card says what is known and that nothing is drawn, and is flagged",
+       /Nothing is drawn until both ends are known\. So far: today's Oak Street, from 1st Street to an end not yet known/.test((await cards())[2].text) &&
+       await flagOf(2) === "an end not known", await flagOf(2));
+    ok("…and it still counts as a row with no stretch", /No stretch 1/.test(await rowChips()), await rowChips());
+    d2 = await drawn(); f2 = await form();
+    ok("the map marks the end that is known, draws no stretch, and says why",
+       d2.row.filter(l => l.role === "end").length === 1 && !d2.row.some(l => l.role === "own") &&
+       /Partly known\. The row records Oak Street from 1st Street to an end not yet known/.test(await text("#gLegend")), await text("#gLegend"));
+    ok("…and the form comes back as it was left", f2.title === "Change the stretch" && f2.from === "1st Street" && f2.to === "@unknown" && f2.clear, JSON.stringify(f2));
+
+    // A POINT ON THE STREET: clicked on the map, put onto the street, never typed.
+    await page.selectOption("#gTo", "@point");
+    f2 = await form();
+    ok("choosing a point asks for a click on the map, and nothing can be written until it comes",
+       /Click the map where the east end is/.test(f2.say) && f2.writeOff, f2.say);
+    await page.evaluate(() => gContext.getLayers().find(l => l.getTooltip().getContent() === "New Street").fire("click"));
+    ok("…and a click on another street while it waits does not change the street", (await form()).street === "Oak Street");
+    await page.evaluate(() => gmap.fire("click", { latlng: L.latLng(34.0504, -118.2801) }));
+    f2 = await form(); d2 = await drawn();
+    ok("a click beside the street puts the point ON the street",
+       /Would write: Oak Street from 1st Street to a point on it/.test(f2.say) && !f2.writeOff &&
+       d2.preview.some(l => l.role === "preview-point" && l.pts[0][0] === 34.05 && l.pts[0][1] === -118.2801), f2.say + " " + JSON.stringify(d2.preview.map(l => [l.role, l.pts[0]])));
+    ok("…and the stretch is previewed as far as it", lons(d2.preview.filter(l => l.role === "preview")) === "-118.295,-118.2801", lons(d2.preview.filter(l => l.role === "preview")));
+    await page.fill("#gNote-to", "the bend");
+    ok("what the point is can be said in words, and the box keeps the cursor",
+       /to a point on it \(the bend\)/.test((await form()).say) && await page.evaluate(() => document.activeElement.id) === "gNote-to", (await form()).say);
+    await page.click('#groundBox button[data-g="write"]');
+    await page.waitForFunction(() => /Wrote the stretch of row 3/.test(document.getElementById("status").innerText), null, { timeout: 5000 }).catch(() => {});
+    const pointed = await written();
+    ok("the point is written as the model writes a point, and the row is a stretch now",
+       pointed === T.setStretch(half, 2, { street: "Oak Street", fromCross: "1st Street", toCross: { ll: [34.05, -118.2801], note: "the bend" } }) &&
+       pointed.includes('toCross: { ll: [34.05, -118.2801], note: "the bend" }') && T.evalDocument(pointed).rows[2].scope === "extent");
+    await page.waitForFunction(() => /a point on the street/.test((document.querySelector('#rows .rowcard[data-i="2"]') || {}).innerText || ""), null, { timeout: 5000 }).catch(() => {});
+    d2 = await drawn(); f2 = await form();
+    ok("the card says it in words, the map draws it, and the form reopens with the point and its note",
+       /from 1st Street to a point on the street \(the bend\)/.test((await cards())[2].text) &&
+       lons(d2.row.filter(l => l.role === "own")) === "-118.295,-118.2801" && d2.row.some(l => l.role === "point") &&
+       f2.to === "@point" && await page.$eval("#gNote-to", i => i.value) === "the bend" && await flagOf(2) === "", JSON.stringify(f2));
+    await page.click('#groundBox button[data-g="place-to"]');
+    await page.evaluate(() => gmap.fire("click", { latlng: L.latLng(34.05, -118.2777) }));
+    ok("Place it again moves the point and keeps its note",
+       /Would write: Oak Street from 1st Street to a point on it \(the bend\)/.test((await form()).say) &&
+       (await drawn()).preview.some(l => l.role === "preview-point" && l.pts[0][1] === -118.2777));
+    await page.click('#groundBox button[data-g="clear"]');
+    await page.waitForFunction(() => /Cleared the stretch/.test(document.getElementById("status").innerText), null, { timeout: 5000 }).catch(() => {});
+    ok("(cleared: the file is what it was)", await written() === before);
+
+    // Under the No stretch filter, a row that is given its stretch no longer
+    // matches. It must not vanish, with the map open in it, the moment it is written.
+    await page.click('#rowChips button[data-f="missing"]');
+    ok("(under No stretch, the one row is showing, its map still open)",
+       await rowsShown() === "2" && await page.evaluate(() => !!document.querySelector('#rows .rowcard[data-i="2"] #groundBox')));
+    await typeStreet("Oak Street");
+    await page.selectOption("#gFrom", "1st Street");
+    await page.selectOption("#gTo", "2nd Street");
+    await page.click('#groundBox button[data-g="write"]');
+    await page.waitForFunction(() => /from 1st Street to 2nd Street\)/.test(document.getElementById("status").innerText), null, { timeout: 5000 }).catch(() => {});
+    ok("a row given its stretch under that filter stays where it was, map and all",
+       await rowsShown() === "2" && await page.evaluate(() => !!document.querySelector('#rows .rowcard[data-i="2"] #groundBox')) &&
+       T.evalDocument(await written()).rows[2].scope === "extent", await rowsShown());
+    ok("…while the count drops, and the list says the document has none now",
+       /No stretch 0/.test(await rowChips()) && await listedNow() === "fx-report" && /none with no stretch now/.test(await text("#list")), await text("#list"));
+    await page.click('#groundBox button[data-g="clear"]');
+    await page.waitForFunction(() => /Cleared the stretch/.test(document.getElementById("status").innerText), null, { timeout: 5000 }).catch(() => {});
+    ok("(cleared again: the file is what it was)", await written() === before && /No stretch 1/.test(await rowChips()));
+    await page.click('#chips button[data-f="all"]');
+
+    // Row 2 is confirmed by now. Changing where it lands makes it a proposal again.
+    ok("(row 2 is confirmed at this point)", T.evalDocument(before).rows[1].confirmed === true);
+    await openMap(1);
+    await page.selectOption("#gFrom", "");                // the street's own west end
+    await page.click('#groundBox button[data-g="write"]');
+    await page.waitForFunction(() => /Wrote the stretch of row 2/.test(document.getElementById("status").innerText), null, { timeout: 5000 }).catch(() => {});
+    const r2 = T.evalDocument(await written()).rows[1];
+    ok("changing a confirmed row's stretch takes its confirmation away",
+       r2.fromCross === null && r2.toCross === "2nd Street" && r2.confirmed === false && r2.confirmedOn === undefined, JSON.stringify(r2));
+    ok("…and the card is waiting again", (await cards())[1].confirm && /3 waiting/.test(await text("#list")), await text("#list"));
+    ok("a stretch that runs to the street's own end is counted, and flagged on its card",
+       /An open end 1/.test(await rowChips()) &&
+       await page.$eval('#rows .rowcard[data-i="1"] .rh .flag', f => f.textContent) === "runs to the street’s own end", await rowChips());
+    await page.click('#rowChips button[data-f="open"]');
+    ok("…and An open end picks it out", await listedNow() === "fx-report" && await rowsShown() === "1" &&
+       /1 with an open end/.test(await text("#list")), await rowsShown());
+    await page.click('#chips button[data-f="all"]');
+    await page.selectOption("#gFrom", "1st Street");
+    await page.click('#groundBox button[data-g="write"]');
+    await page.waitForFunction(() => /from 1st Street to 2nd Street\)/.test(document.getElementById("status").innerText), null, { timeout: 5000 }).catch(() => {});
+    await page.click('#rows .rowcard[data-i="1"] button[data-act="map"]');
+    await page.click('#rows .rowcard[data-i="1"] button[data-act="confirm"]');
+    await page.waitForFunction(() => /Confirmed row 2/.test(document.getElementById("status").innerText), null, { timeout: 5000 }).catch(() => {});
+    ok("put back and confirmed again, the file is what it was", await written() === before);
+  }
+
   console.log("confirming the last rows");
   {
     await page.click('#rows .rowcard[data-i="0"] button[data-act="confirm"]');
@@ -257,8 +601,12 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
     const doc = T.evalDocument(await written());
     ok("all three proposals are confirmed in the file, the fourth row untouched",
        doc.rows.slice(0, 3).every(r => r.confirmed === true && r.confirmedOn === today) && doc.rows[3].confirmed === undefined);
-    ok("the document stays in the list, marked done, so it does not vanish mid-review",
-       /all confirmed/.test(await text('#list .doc[data-id="fx-report"]')));
+    ok("the list says the document has nothing waiting now",
+       /4 rows, none waiting/.test(await text('#list .doc[data-id="fx-report"]')), await text('#list .doc[data-id="fx-report"]'));
+    await page.click('#chips button[data-f="waiting"]');
+    ok("under Waiting it stays for the session, so it does not vanish mid-review",
+       await page.$$eval("#list .doc", ds => ds.map(d => d.dataset.id).join()) === "fx-report" && /Waiting 1/.test(await text("#chips")), await text("#chips"));
+    await page.click('#chips button[data-f="all"]');
     ok("the header says nothing is waiting", /0 rows waiting in 0 textual documents/.test(await text("#counts")), await text("#counts"));
   }
 
@@ -271,9 +619,9 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
     ok("ticking Show planned reveals where each will go", n >= 10, String(n));
     const all = await page.$$eval(".later", els => els.map(e => e.innerText).join(" | "));
     for (const [what, re] of [["proceedings", /proceeding/i], ["stage and effective date", /Stage and effective date/],
-                              ["the ground", /The ground/], ["lines with no row", /Lines with no row/],
+                              ["the sheets behind each name", /The sheets\./], ["lines with no row", /Lines with no row/],
                               ["a reviewer's note", /Reviewer's note/], ["reject and edit", /Reject[\s\S]*Edit/],
-                              ["search and filters", /Search and filters/], ["the effect on the map", /Effect on the map/],
+                              ["the effect on the map", /Effect on the map/],
                               ["adding an excerpt or a row", /Add an excerpt/],
                               ["a transcription beside the images", /The transcription/]])
       ok(`there is a place for ${what}`, re.test(all));
@@ -288,6 +636,27 @@ const ok = (n, c, d) => c ? (pass++, console.log("  ok  " + n))
     await page.waitForFunction(() => document.querySelectorAll("#rows .rowcard").length === 4, null, { timeout: 15000 }).catch(() => {});
     ok("the address reopens the document, and the page reads the file as served",
        (await cards()).length === 4 && (await cards())[0].confirm);
+  }
+
+  console.log("with no map library (no network)");
+  {
+    const page2 = await browser.newPage({ viewport: { width: 1500, height: 950 } });
+    const errors2 = [];
+    page2.on("pageerror", e => errors2.push(String(e)));
+    await offline(page2, false);
+    await page2.goto("http://localhost:8125/utilities/documents-tool.html#doc=fx-report");
+    await page2.waitForFunction(() => document.querySelectorAll("#rows .rowcard").length === 4, null, { timeout: 15000 }).catch(() => {});
+    await openMap(1, page2);
+    ok("the map says it could not be loaded", /could not be loaded/.test(await page2.innerText("#gmap")), await page2.innerText("#gmap"));
+    ok("…and the words under it are all still there",
+       /Elm street, from First to Second/.test(await page2.innerText("#gText")) &&
+       /Elm Street \(the old name\) is on the map along Oak Street\./.test(await page2.innerText("#gLegend")));
+    await page2.selectOption("#gTo", "3rd Street");
+    ok("…and so is the form", /Would write: Oak Street from 1st Street to 3rd Street/.test(await page2.innerText("#gSay")));
+    ok("…except that a point cannot be chosen, there being no map to click",
+       await page2.$eval('#gTo option[value="@point"]', o => o.disabled) && !(await page2.$eval('#gTo option[value="@unknown"]', o => o.disabled)));
+    ok("no page errors without it", errors2.length === 0, errors2.slice(0, 3).join(" | "));
+    await page2.close();
   }
 
   ok("no page errors", errors.length === 0, errors.slice(0, 3).join(" | "));

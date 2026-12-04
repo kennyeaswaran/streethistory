@@ -98,7 +98,7 @@ module.exports = {
       says: ["sec-1", "title"],
       mechanism: "renaming",
       street: "Ducommun Street", fromCross: "Alameda Street", toCross: "Garey Street",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "The document\u2019s own wording for the extent is \u201Cextending from Alameda street to " +
             "Amelia street\u201D; the modern crosses are research, per the amendment \u00a75 \u2014 Amelia is " +
             "identified with Garey Street by documents/mr002-526-p1 and -p2, not by this " +

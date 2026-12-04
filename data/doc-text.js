@@ -13,8 +13,9 @@
 // data/names.js; its header has the longer argument.
 //
 // What it can change today: one row's `confirmed` flag and its `confirmedOn`
-// date (MODEL-SPEC §5.5). Editing excerpts and rows is ROADMAP §2's "wanted
-// later", and would be added here, beside this, with the same proof.
+// date (MODEL-SPEC §5.5), and a change row's stretch (its `scope`, `street`,
+// `fromCross` and `toCross`, §5.6). Editing excerpts and the rest of a row is
+// ROADMAP §2's "wanted later", and would be added here with the same proof.
 
 (function (root, factory) {
   const api = factory();
@@ -105,11 +106,13 @@
     return { from, arrayOpen: open, arrayClose: close, rows, _a: a };
   }
 
-  // One direct property of one row: `key: value` where value is true, false
-  // or a quoted string. -> { keyStart, valueStart, valueEnd, raw, quotedKey }
+  // One direct property of one row: `key: value` where value is true, false,
+  // null, a quoted string, or an object in braces (an end of a stretch given
+  // as a point). -> { keyStart, valueStart, valueEnd, raw, quotedKey }
+  const LITERAL = /(?:true|false|null|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/y;
   function findProp(text, spans, span, key) {
     const a = spans._a, D = a.depth[span.start] + 1;
-    const re = new RegExp(`(["']?)${key}\\1\\s*:\\s*(true|false|"(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')`, "g");
+    const re = new RegExp(`(["']?)${key}\\1\\s*:\\s*`, "g");
     re.lastIndex = span.start;
     let m;
     while ((m = re.exec(text)) && m.index < span.end) {
@@ -117,8 +120,18 @@
       // `confirmed` must not match the front of `confirmedOn`
       const afterKey = m.index + m[1].length + key.length;
       if (!m[1] && /[\w$]/.test(text[afterKey] || "")) continue;
-      const valueEnd = m.index + m[0].length;
-      return { keyStart: m.index, valueStart: valueEnd - m[2].length, valueEnd, raw: m[2], quotedKey: !!m[1] };
+      const valueStart = m.index + m[0].length;
+      let valueEnd = -1;
+      LITERAL.lastIndex = valueStart;
+      const lit = LITERAL.exec(text);
+      if (lit) valueEnd = valueStart + lit[0].length;
+      else if (text[valueStart] === "{" && a.kind[valueStart] === 0) {
+        // The brace that closes this one: the next `}` in code at its depth.
+        for (let i = valueStart + 1; i < span.end; i++)
+          if (a.kind[i] === 0 && text[i] === "}" && a.depth[i] === a.depth[valueStart]) { valueEnd = i + 1; break; }
+      }
+      if (valueEnd < 0) continue;          // a number, an array: not something this edits
+      return { keyStart: m.index, valueStart, valueEnd, raw: text.slice(valueStart, valueEnd), quotedKey: !!m[1] };
     }
     return null;
   }
@@ -204,6 +217,150 @@
     return out;
   }
 
+  // --- the stretch of a change row ------------------------------------------
+  // The two ways an end is written that are not a name or null (MODEL-SPEC
+  // §5.4 and §5.6): a point on the street, and an end not known yet.
+  const isPointEnd = c => !!c && typeof c === "object" && Array.isArray(c.ll) && c.ll.length === 2 && c.ll.every(Number.isFinite);
+  const isUnknownEnd = c => !!c && typeof c === "object" && c.unknown === true;
+
+  // Small moves on one row's own properties. Each takes the text and returns
+  // it changed, finding the row afresh, so they can be chained without keeping
+  // positions in step by hand.
+  const propOf = (text, index, key) => { const spans = rowSpans(text); return findProp(text, spans, spans.rows[index], key); };
+  function setValue(text, index, key, raw) {
+    const p = propOf(text, index, key);
+    return text.slice(0, p.valueStart) + raw + text.slice(p.valueEnd);
+  }
+  function insertAfter(text, index, key, insertion) {
+    const p = propOf(text, index, key);
+    return text.slice(0, p.valueEnd) + insertion + text.slice(p.valueEnd);
+  }
+  // Take a property out with the comma that goes with it: the one after it,
+  // and the whole line if it stood alone there; or the one before it, if it
+  // was the row's last.
+  function removeProp(text, index, key) {
+    const p = propOf(text, index, key);
+    let s = p.keyStart, e = p.valueEnd, f = e;
+    const blank = ch => ch === " " || ch === "\t";
+    while (blank(text[f])) f++;
+    if (text[f] === ",") {
+      e = f + 1; while (blank(text[e])) e++;
+      let ls = s; while (ls > 0 && blank(text[ls - 1])) ls--;
+      if ((ls === 0 || text[ls - 1] === "\n") && text[e] === "\n") { s = ls; e++; }
+      return text.slice(0, s) + text.slice(e);
+    }
+    let b = s; while (b > 0 && /\s/.test(text[b - 1])) b--;
+    return text[b - 1] === "," ? text.slice(0, b - 1) + text.slice(e) : text.slice(0, s) + text.slice(e);
+  }
+  // The indentation a new line of the row should take: that of the line the
+  // property is on, or two deeper when that line is the one the row opens on.
+  const indentOf = (text, pos) => {
+    const ls = text.lastIndexOf("\n", pos - 1) + 1, lead = text.slice(ls).match(/^[ \t]*/)[0];
+    return text[ls + lead.length] === "{" ? lead + "  " : lead;
+  };
+
+  // Give a change row its stretch (`stretch` = { street, fromCross, toCross }),
+  // or take the stretch away again (`stretch` = null), which leaves it
+  // `extent-unresolved` with nothing recorded. Each end is one of
+  //     "6th Street"                      a cross street
+  //     null                              the street's own end on that side
+  //     { ll: [lat, lng], note: "…" }     a point on the street (note optional)
+  //     { unknown: true }                 not known yet
+  //
+  // A STRETCH WITH AN END NOT KNOWN IS NOT A STRETCH YET. The row stays
+  // `extent-unresolved`, which draws nothing, and carries what is known, so
+  // the work done so far is kept. It becomes `extent` when both ends are known.
+  //
+  // Only for a row whose document STATES a stretch: `extent` or
+  // `extent-unresolved`. A `whole-name` row has none to write, because the
+  // document named none (MODEL-SPEC §5.6), and this refuses.
+  //
+  // A ROW WHOSE GROUND CHANGES IS A PROPOSAL AGAIN. The stretch is research,
+  // and whoever confirmed the row before did not confirm this ground, so when
+  // the row is or becomes `extent`, `confirmed` goes back to false and
+  // `confirmedOn` is removed. Recording what is known on a row that still
+  // draws nothing changes no ground, and leaves its confirmation alone.
+  //
+  // The same proof as setConfirmed: nothing outside the row moves, the file
+  // still evaluates, and the document is the old one with exactly these
+  // fields of this row changed.
+  function setStretch(text, index, stretch) {
+    const before = evalDocument(text);
+    const spans = rowSpans(text);
+    if (spans.rows.length !== (before.rows || []).length)
+      throw new Error(`this file's rows could not be told apart in its source — edit it by hand`);
+    const span = spans.rows[index], row = (before.rows || [])[index];
+    if (!span || !row) throw new Error(`no row ${index} in this document`);
+    if (row.kind !== "change") throw new Error("only a change row's stretch can be chosen here");
+    if (row.scope !== "extent" && row.scope !== "extent-unresolved")
+      throw new Error("this row is about a whole name: the document states no stretch, so none can be written (MODEL-SPEC §5.6)");
+    const scope = findProp(text, spans, span, "scope");
+    const q = scope.quotedKey ? '"' : "";
+    const K = k => `${q}${k}${q}`;
+    let clean = null;                  // the stretch as it will be written
+    if (stretch) {
+      if (typeof stretch.street !== "string" || !stretch.street) throw new Error("a stretch needs its street");
+      clean = { street: stretch.street };
+      for (const k of ["fromCross", "toCross"]) {
+        const c = stretch[k];
+        if (c === null || c === undefined) clean[k] = null;
+        else if (typeof c === "string" && c) clean[k] = c;
+        else if (isUnknownEnd(c)) clean[k] = { unknown: true };
+        else if (isPointEnd(c)) clean[k] = typeof c.note === "string" && c.note.trim()
+          ? { ll: [c.ll[0], c.ll[1]], note: c.note.trim() } : { ll: [c.ll[0], c.ll[1]] };
+        else throw new Error("each end is a cross street's name, null for the street's own end, a point { ll: [lat, lng] }, or { unknown: true }");
+      }
+      if (typeof clean.fromCross === "string" && clean.fromCross === clean.toCross) throw new Error("the two ends of a stretch must differ");
+    }
+    const newScope = clean && !isUnknownEnd(clean.fromCross) && !isUnknownEnd(clean.toCross) ? "extent" : "extent-unresolved";
+    const unconfirm = row.scope === "extent" || newScope === "extent";
+    // An end as it is written in the file, in the file's own style of key.
+    const V = v => v === null ? "null" : typeof v === "string" ? JSON.stringify(v)
+      : v.unknown ? `{ ${K("unknown")}: true }`
+      : `{ ${K("ll")}: [${v.ll[0]}, ${v.ll[1]}]${v.note ? `, ${K("note")}: ${JSON.stringify(v.note)}` : ""} }`;
+    const has = (t, k) => !!propOf(t, index, k);
+    stretch = clean;
+
+    let out = setValue(text, index, "scope", JSON.stringify(newScope));
+    const fields = ["street", "fromCross", "toCross"];
+    if (stretch) {
+      const missing = [];
+      for (const k of fields) {
+        if (has(out, k)) out = setValue(out, index, k, V(stretch[k]));
+        else missing.push(`${K(k)}: ${V(stretch[k])}`);
+      }
+      if (missing.length) {
+        const at = propOf(out, index, "scope");
+        out = insertAfter(out, index, "scope", ",\n" + indentOf(out, at.keyStart) + missing.join(", "));
+      }
+    } else {
+      for (const k of fields) if (has(out, k)) out = removeProp(out, index, k);
+    }
+    if (unconfirm) {
+      const c = propOf(out, index, "confirmed");
+      if (c) {
+        if (c.raw !== "false") out = setValue(out, index, "confirmed", "false");
+        if (has(out, "confirmedOn")) out = removeProp(out, index, "confirmedOn");
+      } else {
+        out = insertAfter(out, index, stretch ? "toCross" : "scope", `, ${K("confirmed")}: false`);
+      }
+    }
+
+    const tail = text.length - span.end;
+    if (out.slice(0, span.start) !== text.slice(0, span.start) || out.slice(out.length - tail) !== text.slice(span.end))
+      throw new Error("the edit reached outside the row — nothing written");
+    let after;
+    try { after = evalDocument(out); }
+    catch (e) { throw new Error("the edited file no longer evaluates — nothing written (" + e.message + ")"); }
+    const want = JSON.parse(JSON.stringify(before)), w = want.rows[index];
+    w.scope = newScope;
+    for (const k of fields) { if (stretch) w[k] = stretch[k]; else delete w[k]; }
+    if (unconfirm) { w.confirmed = false; delete w.confirmedOn; }
+    if (stable(JSON.parse(JSON.stringify(after))) !== stable(want))
+      throw new Error("the edited file says something other than the stretch asked for — nothing written");
+    return out;
+  }
+
   // --- what a document is, for the tool's list ------------------------------
   const isTextual = doc => !!doc && doc.type !== "osm" && !doc.alignment;
   const unconfirmedCount = doc => (doc.rows || []).filter(r => r && r.confirmed === false).length;
@@ -223,7 +380,9 @@
     const N = id => (nameOf && nameOf(id)) || id || "(no name)";
     const end = (v, which) => v == null ? `the ${which} end of the street`
       : typeof v === "string" ? v
-      : v.px ? `a point on the sheet (${v.px[0]}, ${v.px[1]})` : v.ll ? `${v.ll[0]}, ${v.ll[1]}` : String(v);
+      : v.unknown ? "an end not yet known"
+      : v.px ? `a point on the sheet (${v.px[0]}, ${v.px[1]})`
+      : v.ll ? `a point on the street${v.note ? ` (${v.note})` : ""}` : String(v);
     let claim, puts = null, draws = true;
     if (row.kind === "change") {
       const respell = row.from === row.to;
@@ -234,6 +393,11 @@
       } else if (row.scope === "extent") {
         claim = `${what}, on one stretch.`;
         puts = `today's ${row.street}, from ${end(row.fromCross, "west or north")} to ${end(row.toCross, "east or south")}`;
+      } else if (row.scope === "extent-unresolved" && row.street) {
+        claim = `${what}, on a stretch the document names and that is only partly matched to modern streets.`;
+        puts = `Nothing is drawn until both ends are known. So far: today's ${row.street}, from ` +
+               `${end(row.fromCross, "west or north")} to ${end(row.toCross, "east or south")}.`;
+        draws = false;
       } else if (row.scope === "extent-unresolved") {
         claim = `${what}, on a stretch the document names and nobody has yet matched to modern streets.`;
         puts = "Nothing is drawn. The renaming is recorded; its ground is left open.";
@@ -264,5 +428,21 @@
     return { claim, puts, draws, wording: row.wording || null, checks, when: dateText(doc) };
   }
 
-  return { evalDocument, rowSpans, setConfirmed, isTextual, unconfirmedCount, dateText, describeRow, stable };
+  // What a reviewer goes looking for among change rows: one that should have
+  // a stretch and has none ("missing") or has only part of one, an end still
+  // not known ("partial"), and one whose stretch runs to the
+  // modern street's own end on one side ("open") or on both, which is the
+  // whole of today's street ("whole"). An open end is often right ("to the
+  // east city boundary") and is also how a row comes to claim more ground
+  // than its document does (MODEL-SPEC §5.6, Boylston Street), so it is worth
+  // being able to list them. null: nothing to look for.
+  function stretchFlag(row) {
+    if (!row || row.kind !== "change") return null;
+    if (row.scope === "extent-unresolved") return row.street ? "partial" : "missing";
+    if (row.scope !== "extent") return null;
+    const open = (row.fromCross == null) + (row.toCross == null);
+    return open === 2 ? "whole" : open === 1 ? "open" : null;
+  }
+
+  return { evalDocument, rowSpans, setConfirmed, setStretch, stretchFlag, isPointEnd, isUnknownEnd, isTextual, unconfirmedCount, dateText, describeRow, stable };
 });

@@ -86,7 +86,7 @@ module.exports = {
       scope: "whole-name",
       says: ["laid-over", "the-list"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Read Nov. 5 and adopted Nov. 12, 1889, as printed here; one of four names folded into Fourteenth Street." },
     // The Oct. 1888 committee draft proposed Consuelo → California (lah-1888-10-11);
     // whether Ordinance No. 48 enacted that in May 1889 is unknown (its body is
@@ -95,7 +95,7 @@ module.exports = {
       scope: "whole-name",
       says: ["laid-over", "the-list"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Read Nov. 5 and adopted Nov. 12, 1889, as printed here; one of four names folded into Fourteenth Street." },
     { kind: "change", from: "laurel-dtla", to: "fifteenth-street",
       scope: "whole-name",
@@ -109,13 +109,13 @@ module.exports = {
       scope: "whole-name",
       says: ["laid-over", "the-list"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Read Nov. 5 and adopted Nov. 12, 1889, as printed here, with Rowland Street." },
     { kind: "change", from: "rouland-street", to: "sixteenth-street",
       scope: "whole-name",
       says: ["laid-over", "the-list"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Read Nov. 5 and adopted Nov. 12, 1889, as printed here; the ordinance spells it Rowland." },
     // Added 2026-12-02. THE RULE FOR THIS LIST: every line is in the excerpt, and
     // a row is written for every old name that some sheet in the corpus letters

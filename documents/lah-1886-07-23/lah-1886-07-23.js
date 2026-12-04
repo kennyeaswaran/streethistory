@@ -83,7 +83,7 @@ module.exports = {
       wording: "The name of that certain street, extending from Alameda street to Geary street and known as Guadalupe street, be and the same is hereby changed to Davies street.",
       says: ["sec-1-guadalupe-davies", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Ordinance No. 242, adopted July 19 and approved July 22, 1886." }
   ]
 };

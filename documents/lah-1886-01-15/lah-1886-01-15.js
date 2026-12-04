@@ -86,7 +86,7 @@ module.exports = {
       wording: "that certain street known as Elm street, and extending from Pico street to California street",
       says: ["sec-1-elm-olive", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Adopted Jan. 6 and approved Jan. 14, 1886. California Street is the street that became Fourteenth Street in 1889." },
     // QUALIFIED, UNRESOLVED. "Situated in the Childs Tract" bounds the change by a
     // tract, not by cross streets; the tract's extent on Santee Street is what would
@@ -95,11 +95,12 @@ module.exports = {
     // Street (mr009-095, mr005-566) — whichever William those are, this row is not
     // about them. Section 3's other William (→ Goss) has no entity: audit bin C.
     { kind: "change", from: "william-santee", to: "santee-street",
-      scope: "extent-unresolved",
+      scope: "extent",
+      street: "Santee Street", fromCross: "Olympic Boulevard", toCross: "Pico Boulevard",
       wording: "that certain street known as William street, situated in the Childs Tract",
       says: ["sec-2-william-santee", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03", 
       note: "Adopted Jan. 6 and approved Jan. 14, 1886." }
   ]
 };

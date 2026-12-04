@@ -181,6 +181,180 @@ console.log("a row in plain words");
      !T.isTextual({ type: "tract-map", alignment: {} }) && T.isTextual({ type: "news-report" }) && !T.isTextual({ type: "osm" }));
 }
 
+console.log("giving a change row its stretch");
+{
+  const S = { street: "4th Street", fromCross: "B Street", toCross: "C Street" };
+  // row 2 of HAND is an `extent` row that already has a stretch: its values change in place
+  const out = T.setStretch(HAND, 1, S);
+  const r = T.evalDocument(out).rows[1];
+  ok("an extent row's stretch is replaced", r.street === "4th Street" && r.fromCross === "B Street" && r.toCross === "C Street" && r.scope === "extent");
+  ok("…changing only the lines that hold it",
+     out.split("\n").filter((l, i) => l !== HAND.split("\n")[i]).length === 1, out.split("\n")[18]);
+  const gone = T.setStretch(HAND, 1, null);
+  const g = T.evalDocument(gone).rows[1];
+  ok("taking a stretch away leaves the row unresolved, with no street or crosses",
+     g.scope === "extent-unresolved" && !("street" in g) && !("fromCross" in g) && !("toCross" in g), JSON.stringify(g));
+  ok("…and keeps the rest of the row", g.extra.nested.confirmed === false && g.says.join() === "a");
+
+  const U = HAND.replace(`scope: "extent",\n      street: "4th Street", fromCross: "A Street", toCross: null,`, `scope: "extent-unresolved",`);
+  ok("the unresolved fixture took the edit", T.evalDocument(U).rows[1].scope === "extent-unresolved" && U !== HAND);
+  const set = T.setStretch(U, 1, { street: "L. A. \"Live\" Way", fromCross: null, toCross: "B Street" });
+  const sr = T.evalDocument(set).rows[1];
+  ok("an unresolved row gets its stretch, a null end and an awkward name included",
+     sr.scope === "extent" && sr.street === 'L. A. "Live" Way' && sr.fromCross === null && sr.toCross === "B Street");
+  ok("…written on a line of its own, in the row's indentation",
+     /\n      street: "L\. A\. \\"Live\\" Way", fromCross: null, toCross: "B Street",\n/.test(set), set.split("\n").slice(17, 20).join("|"));
+  ok("…and clearing it again restores the file byte for byte", T.setStretch(set, 1, null) === U);
+
+  const confirmed = T.setConfirmed(U, 1, true, "2026-12-03");
+  const re = T.evalDocument(T.setStretch(confirmed, 1, S)).rows[1];
+  ok("a confirmed row whose stretch changes is a proposal again, its date gone",
+     re.confirmed === false && re.confirmedOn === undefined && re.street === "4th Street");
+  ok("a whole-name row is refused: its document states no stretch",
+     throwsWith(() => T.setStretch(HAND, 0, S), /whole name/) === true);
+  ok("a row that is not a change is refused", throwsWith(() => T.setStretch(HAND, 2, S), /only a change row/) === true);
+  ok("a stretch with no street is refused", throwsWith(() => T.setStretch(U, 1, { street: "", fromCross: "A", toCross: "B" }), /needs its street/) === true);
+  ok("a stretch whose two ends are the same is refused",
+     throwsWith(() => T.setStretch(U, 1, { street: "X", fromCross: "A", toCross: "A" }), /must differ/) === true);
+  // An end that is a point on the street, and an end that is not known.
+  const PT = { street: "4th Street", fromCross: "B Street", toCross: { ll: [34.051234, -118.254321], note: 'the "old" bend' } };
+  const pt = T.setStretch(U, 1, PT), pr = T.evalDocument(pt).rows[1];
+  ok("an end can be a point on the street, with a note of what it is",
+     pr.scope === "extent" && pr.toCross.ll.join() === "34.051234,-118.254321" && pr.toCross.note === 'the "old" bend');
+  ok("…written as the model writes a point",
+     pt.includes(`toCross: { ll: [34.051234, -118.254321], note: "the \\"old\\" bend" },`), pt.split("\n").slice(17, 20).join("|"));
+  const back = T.setStretch(pt, 1, S), br = T.evalDocument(back).rows[1];
+  ok("a point end can be replaced by a cross street again, braces and all", br.toCross === "C Street" && br.fromCross === "B Street");
+  ok("…and cleared, byte for byte", T.setStretch(pt, 1, null) === U);
+  ok("a point that is not two numbers is refused",
+     throwsWith(() => T.setStretch(U, 1, { street: "X", fromCross: "A", toCross: { ll: [34, "west"] } }), /each end is/) === true);
+
+  const HALF = { street: "4th Street", fromCross: "B Street", toCross: { unknown: true } };
+  const half = T.setStretch(U, 1, HALF), hr = T.evalDocument(half).rows[1];
+  ok("a stretch with an end not known is recorded, and the row stays unresolved",
+     hr.scope === "extent-unresolved" && hr.street === "4th Street" && hr.fromCross === "B Street" && hr.toCross.unknown === true);
+  ok("…written so that it cannot be read as the street's own end", half.includes(`toCross: { unknown: true },`));
+  ok("…and both ends may be unknown, the street alone recorded",
+     T.evalDocument(T.setStretch(U, 1, { street: "4th Street", fromCross: { unknown: true }, toCross: { unknown: true } })).rows[1].scope === "extent-unresolved");
+  const kept = T.evalDocument(T.setStretch(confirmed, 1, HALF)).rows[1];
+  ok("recording what is known on a row that still draws nothing leaves its confirmation alone",
+     kept.confirmed === true && kept.confirmedOn === "2026-12-03" && kept.street === "4th Street");
+  const done = T.evalDocument(T.setStretch(T.setStretch(confirmed, 1, HALF), 1, S)).rows[1];
+  ok("…and completing it, which puts it on the map, makes it a proposal again",
+     done.scope === "extent" && done.confirmed === false && done.confirmedOn === undefined);
+  ok("clearing a half-known stretch restores the file byte for byte", T.setStretch(half, 1, null) === U);
+  const dh = T.describeRow(hr, T.evalDocument(half), id => id);
+  ok("a half-known row says what is known and that nothing is drawn",
+     dh.draws === false && /Nothing is drawn until both ends are known\. So far: today's 4th Street, from B Street to an end not yet known/.test(dh.puts), dh.puts);
+  ok("a point end is described in words, not numbers",
+     /from B Street to a point on the street \(the "old" bend\)/.test(T.describeRow(pr, T.evalDocument(pt), id => id).puts));
+
+  // A row never marked as a proposal becomes one when its ground is edited.
+  const AUTH = U.replace(`      says: ["a"], confirmed: false },`, `      says: ["a"] },`);
+  const ar = T.evalDocument(T.setStretch(AUTH, 1, S)).rows[1];
+  ok("a row written directly becomes a proposal when its stretch is chosen", AUTH !== U && ar.confirmed === false && ar.street === "4th Street");
+}
+
+console.log("rows worth looking for");
+{
+  const f = r => T.stretchFlag(r);
+  ok("a change left unresolved is missing its stretch", f({ kind: "change", scope: "extent-unresolved" }) === "missing");
+  ok("a stretch that runs to the street's own end on one side is open-ended",
+     f({ kind: "change", scope: "extent", street: "A", fromCross: null, toCross: "B" }) === "open" &&
+     f({ kind: "change", scope: "extent", street: "A", fromCross: "B" }) === "open");
+  ok("…and on both sides it is the whole street", f({ kind: "change", scope: "extent", street: "A", fromCross: null, toCross: null }) === "whole");
+  ok("an unresolved change that records its street, with an end still not known, is partial",
+     f({ kind: "change", scope: "extent-unresolved", street: "A", fromCross: "B", toCross: { unknown: true } }) === "partial");
+  ok("a stretch that ends at a point is not open-ended",
+     f({ kind: "change", scope: "extent", street: "A", fromCross: "B", toCross: { ll: [34, -118] } }) === null);
+  ok("a stretch between two cross streets, a whole-name change and a row that is not a change are not flagged",
+     f({ kind: "change", scope: "extent", street: "A", fromCross: "B", toCross: "C" }) === null &&
+     f({ kind: "change", scope: "whole-name" }) === null && f({ kind: "state", street: "A", from: null, to: null }) === null);
+}
+
+console.log("where a stretch is on the ground");
+// A made-up grid, in degrees. Oak Street runs east-west; 1st, 2nd and 3rd cross
+// it and share a vertex with it where they do, as OSM ways share a node, and
+// Top Street joins their north ends. Far Street runs between the two,
+// 220 m north of Oak, with no vertex near anything: it meets nothing.
+const way = (id, name, pts) => ({ id, tags: { name }, geometry: pts.map(([lat, lon]) => ({ lat, lon })) });
+const GRID = [
+  way(1, "Oak Street", [[34.05, -118.30], [34.05, -118.295], [34.05, -118.285], [34.05, -118.275], [34.05, -118.27]]),
+  way(2, "North 1st Street", [[34.055, -118.295], [34.05, -118.295], [34.045, -118.295]]),
+  way(3, "2nd Street", [[34.055, -118.285], [34.05, -118.285], [34.045, -118.285]]),
+  way(4, "3rd Street", [[34.055, -118.275], [34.05, -118.275], [34.045, -118.275]]),
+  way(5, "Far Street", [[34.052, -118.30], [34.052, -118.27]]),
+  way(7, "Top Street", [[34.055, -118.30], [34.055, -118.295], [34.055, -118.285], [34.055, -118.275]]),
+  way(6, "Not A Street", [[34.05, -118.29], [34.051, -118.29]])
+];
+const G = require("../data/street-ground.js");
+const normalize = n => n.replace(/^(North|South|East|West)\s+/, "");
+const streets = G.buildStreets(GRID, normalize, w => w.tags.name !== "Not A Street");
+{
+  ok("ways are keyed by their normalised name, and a listed non-street is left out",
+     streets.has("1st Street") && !streets.has("North 1st Street") && !streets.has("Not A Street"));
+  ok("an east-west street is measured by longitude and a north-south one by latitude",
+     streets.get("Oak Street").axis === "lon" && streets.get("2nd Street").axis === "lat");
+  const cx = G.crossings(streets, "Oak Street").map(c => c.name);
+  ok("a street's crossings come west to east", cx.join() === "1st Street,2nd Street,3rd Street", cx.join());
+  ok("…and a street that never meets it is not offered", !cx.includes("Far Street"));
+  ok("on a north-south street they come north to south",
+     G.crossings(streets, "2nd Street").map(c => c.name).join() === "Top Street,Oak Street", G.crossings(streets, "2nd Street").map(c => c.name).join());
+  const st = G.stretch(streets, "Oak Street", "1st Street", "3rd Street");
+  const lons = st.lines.flat().map(p => p[1]);
+  ok("a stretch between two crossings is the pavement between them",
+     st.problems.length === 0 && Math.min(...lons) === -118.295 && Math.max(...lons) === -118.275, JSON.stringify(st.lines));
+  ok("…with its two ends named", st.ends[0].name === "1st Street" && st.ends[1].name === "3rd Street");
+  const open = G.stretch(streets, "Oak Street", null, "2nd Street");
+  ok("a null end runs to the street's own end on that side",
+     Math.min(...open.lines.flat().map(p => p[1])) === -118.30 && Math.max(...open.lines.flat().map(p => p[1])) === -118.285);
+  const same = G.stretch(streets, "Oak Street", "3rd Street", "1st Street");
+  ok("the ends may be given either way round", JSON.stringify(same.lines) === JSON.stringify(st.lines));
+  ok("two ends chosen backwards are put in the order a row writes them, west first",
+     G.ordered(streets, "Oak Street", "3rd Street", "1st Street").join() === "1st Street,3rd Street" &&
+     G.ordered(streets, "Oak Street", "1st Street", "3rd Street").join() === "1st Street,3rd Street");
+  ok("…and north first on a north-south street",
+     G.ordered(streets, "2nd Street", "Oak Street", "Top Street").join() === "Top Street,Oak Street");
+  ok("…while a street's own end stays on its side",
+     JSON.stringify(G.ordered(streets, "Oak Street", null, "1st Street")) === '[null,"1st Street"]' &&
+     JSON.stringify(G.ordered(streets, "Oak Street", "3rd Street", undefined)) === '["3rd Street",null]');
+  // a point for an end: a click beside the street, moved onto it
+  const near = G.snap(streets.get("Oak Street"), 34.0504, -118.29);
+  ok("a click beside a street is moved onto it", near.lat === 34.05 && near.lon === -118.29 && near.m > 30 && near.m < 60, JSON.stringify(near));
+  ok("…and one past its end goes to the end", G.snap(streets.get("Oak Street"), 34.05, -118.31).lon === -118.3);
+  const toPoint = G.stretch(streets, "Oak Street", "1st Street", { ll: [34.05, -118.29], note: "the bend" });
+  ok("a stretch can end at a point between two crossings",
+     toPoint.problems.length === 0 && !toPoint.partial && Math.max(...toPoint.lines.flat().map(p => p[1])) === -118.29 &&
+     toPoint.ends[1].point === true && toPoint.ends[1].note === "the bend", JSON.stringify(toPoint.lines));
+  ok("…and a point far from the street is a problem said in words",
+     /the point is \d+ m from Oak Street/.test(G.stretch(streets, "Oak Street", "1st Street", { ll: [34.06, -118.29] }).problems.join()));
+  ok("a point and a cross street chosen backwards are put in order",
+     JSON.stringify(G.ordered(streets, "Oak Street", "3rd Street", { ll: [34.05, -118.29] })) === '[{"ll":[34.05,-118.29]},"3rd Street"]');
+  const part = G.stretch(streets, "Oak Street", "1st Street", { unknown: true });
+  ok("a stretch with an end not known has no pavement, and is not a problem",
+     part.partial === true && part.lines.length === 0 && part.problems.length === 0);
+  ok("…and still gives back the end that is known", part.ends[0].name === "1st Street" && part.ends[1] === null);
+  ok("…and the unknown end stays on the side it was given",
+     JSON.stringify(G.ordered(streets, "Oak Street", { unknown: true }, "1st Street")) === '[{"unknown":true},"1st Street"]');
+  ok("a cross street that does not meet it is a problem said in words",
+     /Far Street does not meet Oak Street/.test(G.stretch(streets, "Oak Street", "Far Street", "2nd Street").problems.join()));
+  ok("…and so is a street that is not on the map",
+     /Elm Street is not a street/.test(G.stretch(streets, "Elm Street", null, null).problems.join()));
+  // cut mid-block: a band from the generated map, not at any vertex
+  const cut = G.clip(streets.get("Oak Street"), -118.29, -118.28);
+  ok("a band cuts a street between its vertices", cut.length === 1 &&
+     Math.abs(cut[0][0][1] + 118.29) < 1e-9 && Math.abs(cut[0][cut[0].length - 1][1] + 118.28) < 1e-9, JSON.stringify(cut));
+  const SD = { "Oak Street": { segments: [
+      { label: "west part", maxLng: -118.285, entityId: "oak", nameHistory: [{ entityId: "elm" }, { entityId: "oak" }] },
+      { label: "east part", minLng: -118.285, entityId: "oak", nameHistory: [{ entityId: "oak" }] }] },
+    "Gone Street": { entityId: "elm-alias" } };
+  const car = G.carrying(streets, SD, "elm", id => id === "elm-alias" ? "elm" : id);
+  ok("the map's stretches that carry a name are found, an alias folded in",
+     car.map(c => c.street + "/" + c.label + "/" + c.current).join() === "Oak Street/west part/false,Gone Street/the whole street/true", JSON.stringify(car.map(c => [c.street, c.label, c.current])));
+  ok("…each with its lines, cut at the stretch's own bounds",
+     Math.max(...car[0].lines.flat().map(p => p[1])) === -118.285 && car[1].lines.length === 0);
+}
+
 // --- 2. every textual document in the corpus -----------------------------------
 console.log("every textual document in documents/");
 {
@@ -210,6 +384,44 @@ console.log("every textual document in documents/");
     });
   }
   console.log(`  --  ${textual} textual documents, ${rows} rows, ${waiting} waiting to be confirmed`);
+
+  // THE STRETCHES, against the real streets. The documents tool offers a
+  // street's crossings and writes the chosen ones into a row; tools/check-model.js
+  // then insists each cross street meets the row's street. So the two must
+  // agree about what "meets" means, and every stretch already in the corpus
+  // (all of which the checker accepts) has to resolve here without complaint.
+  const { normalizeName, isStreetWay } = require(path.join(PROJECT, "data/site-config.js"));
+  const geo = new Function(fs.readFileSync(path.join(PROJECT, "data/streets-geometry.js"), "utf8") + "; return STREET_GEOMETRY;")();
+  const real = G.buildStreets((geo.data || geo).elements, normalizeName, isStreetWay);
+  let stretches = 0, settable = 0;
+  const unresolved = [], notOffered = [], notSettable = [];
+  for (const id of ids) {
+    const text = fs.readFileSync(path.join(DOCS, id, id + ".js"), "utf8");
+    let doc; try { doc = T.evalDocument(text); } catch (e) { continue; }
+    if (!T.isTextual(doc)) continue;
+    doc.rows.forEach((r, i) => {
+      if (r.kind !== "change") return;
+      if (r.scope === "extent") {
+        stretches++;
+        const st = G.stretch(real, r.street, r.fromCross == null ? null : r.fromCross, r.toCross == null ? null : r.toCross);
+        if (st.problems.length || !st.lines.length) unresolved.push(`${id}.rows[${i}]: ${st.problems.join("; ") || "no pavement"}`);
+        const offered = new Set(G.crossings(real, r.street).map(c => c.name));
+        for (const c of [r.fromCross, r.toCross]) if (c != null && !offered.has(c)) notOffered.push(`${id}.rows[${i}]: ${c} on ${r.street}`);
+      }
+      if (r.scope === "extent" || r.scope === "extent-unresolved") {
+        settable++;
+        try {
+          const out = T.setStretch(text, i, { street: "Main Street", fromCross: "1st Street", toCross: null });
+          const back = T.evalDocument(T.setStretch(out, i, null)).rows[i];
+          if (back.scope !== "extent-unresolved" || "street" in back) notSettable.push(`${id}.rows[${i}]: did not clear`);
+        } catch (e) { notSettable.push(`${id}.rows[${i}]: ${e.message}`); }
+      }
+    });
+  }
+  console.log(`  --  ${stretches} rows with a stretch, ${settable} whose stretch could be chosen or changed`);
+  ok("every stretch in the corpus resolves to pavement on the real streets", unresolved.length === 0, unresolved.slice(0, 5).join(" | "));
+  ok("…and each of its cross streets is one the tool would have offered", notOffered.length === 0, notOffered.slice(0, 5).join(" | "));
+  ok("every such row's stretch can be written and cleared, the edit proving itself", notSettable.length === 0, notSettable.slice(0, 5).join(" | "));
   ok("every document file can be read by the tool", unreadable.length === 0, unreadable.slice(0, 5).join(" | "));
   ok("every textual document's rows can be told apart in its source", miscounted.length === 0, miscounted.slice(0, 5).join(" | "));
   ok("every unconfirmed row can be confirmed, and the edit proves itself", unaddressable.length === 0, unaddressable.slice(0, 5).join(" | "));

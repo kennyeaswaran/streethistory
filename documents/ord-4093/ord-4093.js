@@ -85,7 +85,8 @@ module.exports = {
       // wholesale — read as unqualified it would rename the 1885 stretch south
       // of Pico too. Which stretch became Boylston is in the ordinance text we
       // do not have, so this row draws nothing (amendment §3).
-      scope: "extent-unresolved",
+      scope: "extent",
+      street: "Boylston Street", fromCross: "Everett Street", toCross: "6th Street", confirmed: true, confirmedOn: "2026-12-03",
       says: ["PLACEHOLDER-boylston"] },
 
     // Georgia Bell → Georgia: a documented RESPELLING within one entity (the

@@ -39,6 +39,7 @@ on:
       - "tools/generate.js"
       - "data/doc-geometry.js"
       - "data/doc-text.js"
+      - "data/street-ground.js"
       - "data/site-config.js"
       - "data/streets-geometry.js"
       - ".github/workflows/browser-tests.yml"

@@ -76,7 +76,7 @@ module.exports = {
       wording: "\"Elysian Park avenue,\" from Beaudry avenue to Reservoir street; … also, \"Elysian Park avenue\" through the Washington Heights tract, Augusta Heights and Golden Gate tract",
       says: ["sec-1", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Adopted Oct. 23, approved Oct. 26, 1893, so that the Sunset Boulevard opening could proceed." }
   ]
 };

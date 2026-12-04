@@ -43,8 +43,8 @@ JavaScript-only archives, and committing to git.
 | **using** the map tool (Kenny) | **handbook/MAP-TOOL-GUIDE.md** — serve the folder, open via localhost, align, draw coverage, save |
 | reviewing or editing a NAME entity | **utilities/names-tool.html** — every entity in data/names.js and data/names-new.js, sortable, with an editor for every field. Kenny: `utilities/start-names-tool.command` |
 | building the names tool | **utilities/names-tool.html** itself (its header explains the surgical save); run `node tests/test-names-tool.js` after any change, and `node tests/names-browser-test.js` in a sandbox |
-| confirming the rows of a TEXTUAL document (an ordinance, a newspaper report) | **utilities/documents-tool.html** — the clip beside each row, the row in plain words, Confirm writes that one row. Kenny: `utilities/start-documents-tool.command` |
-| building the documents tool | **utilities/documents-tool.html** (its header) and **data/doc-text.js** (the file surgery and its proof); ROADMAP §2 lists what it leaves room for. Run `node tests/test-documents-tool.js` after any change, and `node tests/documents-browser-test.js` in a sandbox |
+| confirming the rows of a TEXTUAL document (an ordinance, a newspaper report) | **utilities/documents-tool.html** — the clip beside each row, the row in plain words, Confirm writes that one row; "Show on the map" draws where the row lands and lets a change on part of a street be given its stretch. Kenny: `utilities/start-documents-tool.command` |
+| building the documents tool | **utilities/documents-tool.html** (its header), **data/doc-text.js** (the file surgery and its proof) and **data/street-ground.js** (where a row lands on the modern streets, held to the generator's rules); ROADMAP §2 lists what it leaves room for. Run `node tests/test-documents-tool.js` after any change, and `node tests/documents-browser-test.js` in a sandbox |
 | building the map tool | **handbook/MAP-TOOL-SPEC.md** (align → AI proposals → review). Built end to end in `utilities/map-tool.html`; run `node tests/browser-test.js` after any change |
 | running a checker or a test suite | **tools/README.md** (the checkers, two of them deploy gates, and the helpers) and **tests/README.md** (which suite covers what, and which need Playwright). Run both from the project root |
 | curious how the data got this shape | the git history — the 2026-07 segment migration and the 2026-08 move to documents are both in it |
@@ -80,6 +80,8 @@ The 1897 council minutes and the omnibus renaming files are in
     doc-text.js                   finding and changing one row in a document
                                   file's source, shared by the documents tool
                                   and its test
+    street-ground.js              a street's crossings and the pavement between
+                                  two of them, for the documents tool's map
     streets-geometry.js           the OSM street geometry
   generated/                    written by tools/generate.js, never by hand:
     streets-data.js               the map data. Commit it with the change that
@@ -146,7 +148,8 @@ inside the file must match; the checker says so if they drift.
    door. The same goes for a transcription somebody else made.
 6. **Never hand-write a coordinate.** Cross-street extents come from the
    street's own `crossings` in `<id>-streets.json`; a mid-block extent is a
-   pixel you clicked in the tool. `node tools/intersect.js "A Street" "B Street"`
+   pixel you clicked in the tool (on a textual document, a point clicked on
+   the documents tool's map, which writes `{ ll: [lat, lng] }` itself). `node tools/intersect.js "A Street" "B Street"`
    answers "where do these two meet" when you need it in prose.
 7. **Run the checker for the layer you touched, then regenerate.** `node
    tools/check-model.js` for `documents/` and the name files, then `node
@@ -409,8 +412,9 @@ keeps every one of its entries subsumed or accepted.
   tree. Read it before starting anything that is not a document or a namesake.
 - **The documents tool is built, in a first version** (2026-12-03):
   `utilities/documents-tool.html` is to a textual document what review mode is
-  to a sheet. It lists the textual documents with unconfirmed rows (60 rows
-  on 17 documents that day, 37 of them Ordinance 48), shows the clip beside
+  to a sheet. It lists every textual document (All / With rows / Waiting, and
+  a Find box over titles, excerpts and the names in rows; 60 rows were
+  waiting on 17 documents that day, 37 of them Ordinance 48), shows the clip beside
   each row with the excerpt it cites, says what the row claims and which of
   three checks apply (the text, the row, the ground: ROADMAP §2), and Confirm
   changes that one row in the file, adding `confirmedOn`. Before it, clearing
@@ -422,11 +426,30 @@ keeps every one of its entries subsumed or accepted.
   file from disk first and refuses if the row is no longer the one on screen.
   `node tests/test-documents-tool.js` runs that over every textual document
   in the corpus and is a deploy gate; `node tests/documents-browser-test.js`
-  drives the page (sandbox, and GitHub Actions). **Not built, with space
+  drives the page (sandbox, and GitHub Actions). **Each row has a map**
+  (same day): its own stretch, and every stretch of the generated map that
+  already carries its names. A change on part of a street (`extent` or
+  `extent-unresolved`) can be given its stretch there, changed or cleared:
+  a modern street and two of the streets that cross it, never a coordinate.
+  `setStretch()` in `data/doc-text.js` writes it under the same proof, and
+  **a row whose stretch changes goes back to `confirmed: false`**. An end
+  can also be a point clicked on the map (MODEL-SPEC §5.4) or
+  `{ unknown: true }`: a stretch with an end not known stays
+  `extent-unresolved`, draws nothing and keeps what was worked out (§5.6);
+  the generator never reads it, the checker holds its shape, and recording it
+  does not un-confirm a row. Two
+  filters above the list find the rows this is for: "No stretch" (changes
+  left `extent-unresolved`) and "An open end" (a stretch that runs to the
+  street's own end, which is sometimes the document and sometimes an
+  over-claim).
+  `data/street-ground.js` finds the crossings and the pavement; it copies
+  the generator's axis rule and meeting point and the checker's 60 m limit,
+  and the test file holds it to them on every extent row in the corpus, so
+  change those three together. **Not built, with space
   kept for each** (the "Show planned" box shows where): proceedings, stage
   and effective date, the sheets that letter each name, editing, lines with
-  no row, reject and reviewer's notes, all textual documents, the effect on
-  the map. The proceedings part still waits for the hand-written pilots.
+  no row, reject and reviewer's notes, which names cite a document, the
+  effect on the map. The proceedings part still waits for the hand-written pilots.
 - **`TASK.md` is generated by the tool**, so it goes stale silently every time
   the model gains a way to say something. It is the brief the AI pass reads and
   the only thing standing between a new row kind and a hundred rows in the old

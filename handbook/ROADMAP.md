@@ -339,13 +339,49 @@ deploy gate) and `tests/documents-browser-test.js`. It also shows every
 image in a document's folder as a tab, which the plan had left for later,
 because an ordinance on two pages could not be confirmed without it.
 
-**In the first version:** the textual documents that have unconfirmed rows,
-listed with how many are waiting; for one document, the clip beside its
+**In the first version:** every textual document, listed with how many of
+its rows are waiting (at first only those with a row waiting; all of them,
+with a filter and a Find box, since later the same day); for one document, the clip beside its
 excerpts and the rows that cite each; for each row, what it claims in plain
 words, which of the three checks below apply, and for an `extent` row the
 historic wording beside the modern cross streets; a Confirm button per row
 that writes the document file surgically, as the names tool writes
 `names.js`, changing that row and recording the date.
+
+**Added the same day, at Kenny's request: a map in each row.** "Show on the
+map" draws the row's own stretch on the modern streets, and under it every
+stretch of the generated map whose history already includes the row's names
+(old name and new name in different colours, vanished traces dotted), with
+the same said in a sentence each. For a change on part of a street the map
+has a form: a modern street, typed or clicked, and its two ends chosen from
+the streets that cross it. Writing it sets `scope`, `street`, `fromCross` and
+`toCross` in that row (`setStretch()` in `data/doc-text.js`, same proof as a
+confirmation) and puts the row back to `confirmed: false`; clearing it makes
+the row `extent-unresolved` again. `data/street-ground.js` is the geometry,
+and must agree with the generator and the checker (its header says on what).
+Two more filters above the list are about rows and not documents: **No
+stretch** (changes left `extent-unresolved`: 18 rows on 11 documents that
+day) and **An open end** (an `extent` whose stretch runs to the modern
+street's own end on one side or both: 3 rows, none of them both). Under
+either, the list shows the documents with such a row and the right-hand
+column only those rows; `stretchFlag()` in `data/doc-text.js` is the rule.
+An open end is often what the document says, and is also the shape of the
+Boylston mistake (MODEL-SPEC §5.6), which is why it can be listed.
+An end of a stretch need not be a cross street. It can be **a point on the
+street**, clicked on the map and moved onto the street (for an end the
+document states that is no modern crossing), or **not known yet**, which
+records the street and the other end and leaves the row drawing nothing
+(MODEL-SPEC §5.4 and §5.6 have both shapes and why the generator is
+untouched). Such a row is flagged "an end not known" and stays under the No
+stretch filter until it is finished.
+Inside the map's box the order is fixed by what a reviewer reads while
+choosing: the map, then the document's own words for this row (the excerpts
+it cites, its wording marked, leaving out an excerpt every row cites), then
+the form, and last and small the key to the colours and where the names are.
+What this does not do: it shows where the names already are on the map as
+last generated, not what the generator would derive from the row, which is
+the last line of the table below. And it only edits a stretch; the old and
+new name of a row, its wording and its excerpts are still edited by hand.
 
 **Wanted later, and the layout leaves room for each** so that adding one
 is filling a space and not a redesign. None of these is built; each is an
@@ -356,12 +392,12 @@ ticked, and `tests/documents-browser-test.js` asserts every one is there.
 |---|---|---|
 | **Proceedings**: several documents linked as one renaming (petition, adoption, approval, repeal), and a document moved out of a group it was wrongly put in | the list on the left is a TREE from the start, proceeding above document, every document alone in its own group for now; a bar above the list for actions on a selection; a strip across the top of the main area for the steps in date order | multi-select in the list, link and split, the `proceedings/<id>.js` shape above; the hard part is the model, and the pilots still come first |
 | **Stage and effective date** of each document (laid over, recommended, adopted, approved, published) | a header strip above the clip, showing today only the document's date, type and link | the closed stage list above; `lah-1889-11-06` and `lah-1896-06-16` are the cases that need it |
-| **The ground**: the sheets that letter each name in a row, and where | a collapsed panel inside each row card | the corpus scan the names tool already does; later a small map |
-| **Editing**: a new excerpt, a new or changed row, the cross streets of an `extent` row | the row cards and excerpt blocks are forms shown read-only; an "add" button at the end of each list, disabled | writing more than one field of a row |
+| **The sheets behind each name** in a row: which sheets letter it, with a way to open them (where it is on the map is built, above) | a line inside each row card, under the map | the corpus scan the names tool already does |
+| **Editing**: a new excerpt, a new or changed row (the stretch of an `extent` row is built, above) | the row cards and excerpt blocks are forms shown read-only; an "add" button at the end of each list, disabled | `setStretch()` is the pattern for writing more than one field of a row |
 | **Lines with no row**: each item of a long list (41 names on the 1889 list, 7 rows) marked as has a row / old name not in the corpus / off the map | under each excerpt, between its text and its rows | splitting an excerpt into items; it is what would have caught Adele and Montgomery, and it turns into a WANTED list |
 | **Reject, and a reviewer's note** on a row, exported for the next AI pass (the same gap as the map tool's, §9) | beside Confirm in each row card; an export button in the bar above the list | a note field on the row |
 | **A transcription beside the images** (the tabs for several images are built) | another tab above the image | reading the `.md` in the document's folder |
-| **All textual documents**, not only those with rows waiting: the 156 reports with no rows, and which names cite each | filter chips and a search box above the list; "cited by" in the header strip | the reverse of a name's `sources` |
+| **Which names cite each document** (the list of all textual documents is built: All / With rows / Waiting above the list, and a Find box over titles, excerpts and the names in rows) | "cited by" in the header strip | the reverse of a name's `sources` |
 | **What confirming would change on the map**: the timeline before and after | a panel along the bottom of the right-hand column | the generator's timeline run in the page on one street; the heaviest item here |
 
 ---

@@ -639,13 +639,43 @@ for (const doc of DOCUMENTS) {
       // An extent on a row that does not use one is how a derived fact gets
       // written where the source's own words belong. Three rows had exactly
       // that, all naming a boundary no document states.
-      if (row.scope === "whole-name" || row.scope === "extent-unresolved") {
+      const isUnknownEnd = c => !!c && typeof c === "object" && c.unknown === true;
+      if (row.scope === "whole-name" || (row.scope === "extent-unresolved" && row.street == null)) {
         for (const f of ["street", "fromCross", "toCross"])
           if (row[f] !== undefined && row[f] !== null)
             err(r, `scope "${row.scope}" but the row carries \`${f}\` — an unqualified ` +
-                   `change has no extent of its own, and an unresolved one has none yet`);
-      } else if (row.scope === "extent" && !row.street) {
-        err(r, 'scope "extent" needs a street — it is the stretch the document names');
+                   `change has no extent of its own, and an unresolved one with no street has none yet`);
+      } else if (row.scope === "extent-unresolved") {
+        // A STRETCH THAT IS ONLY PARTLY KNOWN (§5.6, 2026-12-03). The row still
+        // draws nothing, and records what has been worked out: its street, and
+        // for each end a cross street, null (the street's own end), a point,
+        // or { unknown: true }. At least one end must be unknown, or the row
+        // is an `extent` and should say so and be drawn.
+        const ends = [row.fromCross, row.toCross];
+        if (!streets.has(row.street)) err(r, "street not in geometry:", row.street);
+        else if (ends.some(c => c === undefined))
+          err(r, "an unresolved row that names its street says each end: a cross street, null for the " +
+                 "street's own end, a point { ll }, or { unknown: true }");
+        else {
+          if (!ends.some(isUnknownEnd))
+            err(r, 'both ends are known, so this row is scope "extent" — or one of them is { unknown: true }');
+          for (const c of ends) {
+            if (c === null || isUnknownEnd(c)) continue;
+            if (typeof c === "object") {
+              if (!Array.isArray(c.ll) || c.ll.length !== 2 || !c.ll.every(Number.isFinite))
+                err(r, "an end given as a point must be { ll: [lat, lng] } (§5.4)");
+              continue;
+            }
+            if (!streets.has(c)) { err(r, "cross-street not in geometry:", c); continue; }
+            const m = intersectionM(row.street, c);
+            if (m !== null && m > 60) err(r, `"${c}" does not meet ${row.street} (nearest ${m} m)`);
+          }
+        }
+      } else if (row.scope === "extent") {
+        if (!row.street) err(r, 'scope "extent" needs a street — it is the stretch the document names');
+        if ([row.fromCross, row.toCross].some(isUnknownEnd))
+          err(r, 'scope "extent" with an end that is { unknown: true } — a stretch with an end not known is ' +
+                 '"extent-unresolved", which draws nothing until both ends are known (§5.6)');
       }
     }
     if (row.kind === "annotation") {
@@ -669,7 +699,8 @@ for (const doc of DOCUMENTS) {
           } else if (c.ll) {
             if (!Array.isArray(c.ll) || c.ll.length !== 2 || !c.ll.every(Number.isFinite))
               err(r, "extent ll must be [lat, lng]");
-          } else err(r, "extent object must carry px or ll (§5.4)");
+          } else if (c.unknown === true && row.kind === "change") { /* said above, once */ }
+          else err(r, "extent object must carry px or ll (§5.4)");
           continue;
         }
         if (!streets.has(c)) { err(r, "cross-street not in geometry:", c); continue; }

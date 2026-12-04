@@ -95,11 +95,12 @@ module.exports = {
     // untranscribed) presumably did it. `from` is `second-street` on that reading:
     // the downtown name extended west along the cable route.
     { kind: "change", from: "second-street", to: "lake-shore-ave",
-      scope: "extent-unresolved",
+      scope: "extent",
+      street: "2nd Street", fromCross: "Glendale Boulevard", toCross: "Beaudry Avenue",
       wording: "that portion of Second street (formerly Lakeshore avenue) between Lucas avenue and Figueroa street",
       says: ["sec-1-lakeshore", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03", 
       note: "Adopted Dec. 9, approved Dec. 13, 1889. The ordinance itself records that the stretch had been Lakeshore Avenue before." },
     // QUALIFIED, UNRESOLVED. The north end resolves (Maple Avenue × 5th Street,
     // 0 m). The south end is Regent's OWN 1889 terminus, which no document states;
@@ -108,10 +109,11 @@ module.exports = {
     // the failure change-rows-amendment.md §1 records three times.
     { kind: "change", from: "regent-street", to: "maple-dtla",
       scope: "extent-unresolved",
+      street: "Maple Avenue", fromCross: "5th Street", toCross: { unknown: true },
       wording: "all that portion of Regent street, from Fifth street to the present southern terminus of said Regent street",
       says: ["sec-1-regent-maple", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03", 
       note: "Adopted Dec. 9, approved Dec. 13, 1889." }
   ]
 };

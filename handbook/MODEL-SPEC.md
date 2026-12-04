@@ -1062,6 +1062,14 @@ name wins whenever one is near — it is stable, human-readable, and survives
 re-alignment — and a point is the fallback. Points are scan pixels (§4.6)
 for anything traced on a scan.
 
+A textual document has no scan to click, so there a point is a place on the
+modern street: `{ ll: [lat, lng], note: "the bend east of Toluca Street" }`,
+`note` optional and for the next reader. It is for an end the document does
+state and that is no modern crossing (an old city line, a bend where two
+streets once met). The documents tool writes it from a click on its map,
+moved onto the street; rule 6 holds, and nobody types the numbers. The
+generator and the checker read `ll` wherever they read `px`.
+
 **Which end is which is fixed, and `null` follows it.** `from` is the WEST end
 of an east-west street and the NORTH end of a north-south one; `to` is the
 other. A `null` end means *the street's own end on that side* — the west end
@@ -1209,12 +1217,44 @@ been transcribed", and the two must not share a representation. Hence
 |---|---|---|---|
 | `whole-name` | every stretch bearing A takes B | derived, never authored | no `street`, `fromCross` or `toCross` |
 | `extent` | this stretch of A takes B | authored by a human, `confirmed: false` until checked | `street` required, crosses as resolved |
-| `extent-unresolved` | a change happened; which ground is not established | none — draws nothing | no `street`, `fromCross` or `toCross` |
+| `extent-unresolved` | a change happened; which ground is not established | none — draws nothing | nothing, or what is known so far: `street` and both ends, at least one of them `{ unknown: true }` (below) |
 
 The third state is not a placeholder. A row in it carries a real fact — two
 entities and a date — and belongs in the name's prose history ("renamed per
 Ordinance 4093"); it simply puts nothing on the map. Rule 4's "unknowns stay
 unknown", applied to extents.
+
+Moving a row between the second and third states is something the documents
+tool does (2026-12-03): the map in a row card takes a modern street and its
+two ends, writes `scope: "extent"` with `street`, `fromCross` and `toCross`,
+and sets `confirmed: false`, whatever the row was before; clearing the stretch
+makes the row `extent-unresolved` again. It never turns a row into or out of
+`whole-name`: that is a reading of the document's words, made in the file.
+
+**An end that is not known yet** (2026-12-03). Often one end of a stretch can
+be matched to a modern street and the other cannot, and the choice used to be
+between guessing it and writing `null`, which says "the street's own end" and
+is how a row comes to claim a whole street. So an end may be
+`{ unknown: true }`. A stretch with such an end is not a stretch: the row is
+`extent-unresolved`, draws nothing, and carries what has been worked out.
+
+```js
+{ kind: "change", from: "diamond-street", to: "second-street",
+  scope: "extent-unresolved",
+  street: "2nd Street", fromCross: { unknown: true }, toCross: "Glendale Boulevard", … }
+```
+
+The generator never reads it: it leaves every row that is not `extent` before
+it looks at a street or an end, so the map is the same byte for byte with or
+without what is recorded (checked on the corpus the day this was added). The
+checker holds the shape: if `street` is there, both ends are stated, each a
+cross street that meets it, `null`, a point (§5.4) or `{ unknown: true }`, and
+at least one is unknown; and an `extent` row with an unknown end is an error,
+so the marker cannot be read as anything else by flipping the scope. Because
+nothing is drawn, recording this on a confirmed row leaves it confirmed; the
+row goes back to `confirmed: false` when it becomes an `extent`, or stops
+being one. What was deliberately not built is drawing "at least the first
+block" from the known end: that is a boundary no document states.
 
 **Unqualified: derive the extent, never author it.** The change applies
 wherever the corpus independently says A held immediately before the date —

@@ -105,7 +105,7 @@ module.exports = {
     { kind: "state", name: "high-street-chinatown", asWritten: "High street",
       street: "Ord Street", from: "Hill Place", to: "Hill Street",
       attests: "planned-on",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       says: ["sec-2-name", "sec-1"],
       note: "The ordinance gives only the WEST end as a street (\u201Cthe east boundary of Rosas " +
             "street\u201D, which documents/mr003-240 puts on modern Hill Place); the east end is lot " +

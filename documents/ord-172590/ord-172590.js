@@ -81,12 +81,12 @@ module.exports = {
     // QUALIFIED AND RESOLVED. Figueroa is a 0 m crossing of modern James M. Wood
     // Boulevard; Western is beyond the extract (header).
     { kind: "change", from: "ninth-street", to: "james-m-wood-boulevard",
-      scope: "extent",
-      street: "James M Wood Boulevard", fromCross: null, toCross: "Figueroa Street",
+      scope: "extent-unresolved",
+      street: "James M Wood Boulevard", fromCross: { unknown: true }, toCross: "Figueroa Street",
       wording: "the name of 9th Street between Figueroa Street and Western Avenue",
       says: ["title", "sec-1", "certification"],
       mechanism: "renaming",
-      confirmed: true,   // Kenny, 2026-09-18
+      confirmed: true, confirmedOn: "2026-12-03",   // Kenny, 2026-09-18
       note: "Ordinance No. 172590, passed May 11, 1999 and approved May 14, 1999; in force on publication." }
   ]
 };

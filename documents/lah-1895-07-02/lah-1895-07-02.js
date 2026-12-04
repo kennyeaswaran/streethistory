@@ -61,7 +61,7 @@ module.exports = {
       scope: "whole-name",
       says: ["philadelphia-grand-adopted"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Adopted on the petition of J. E. Fay et al. (No. 639), which the Board of Public Works had recommended on June 22, 1895." }
   ]
 };

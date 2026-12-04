@@ -68,7 +68,7 @@ module.exports = {
       scope: "whole-name",
       says: ["sec-1", "certification"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Adopted Sept. 11, approved Sept. 14 and published Sept. 17, 1893." }
   ]
 };

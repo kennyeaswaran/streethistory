@@ -175,7 +175,7 @@ module.exports = {
       street: "Santa Fe Avenue", fromCross: "Willow Street", toCross: "7th Street",
       says: ["tulip-santa-fe", "lede"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "Dated Aug. 31, 1896 by the ordinance the article reports. NB Santa Fe Avenue " +
             "already existed under that name further north — Kines dates its own naming to " +
             "May 1887 at the depot by 1st Street — so this is the name being EXTENDED south " +
@@ -190,7 +190,7 @@ module.exports = {
       street: "Jesse Street", fromCross: "Mateo Street", toCross: "Mesquit Street",
       says: ["cincinnati-jessie", "lede"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03",
       note: "The ordinance spells the new name “Jessie”; the modern street is Jesse, and " +
             "the entity holds both forms. “In the Wingerter tract” is all the document " +
             "says about where the old name came from, and that tract is not in this corpus." },
@@ -203,11 +203,12 @@ module.exports = {
     // lettering. The stretch is modern Molino; `mateo`'s own rows are all on
     // modern Mateo, so a whole-name reading would have been wrong ground.
     { kind: "change", from: "mateo", to: "molino-st",
-      scope: "extent-unresolved",
+      scope: "extent",
+      street: "Molino Street", fromCross: "4th Street", toCross: "Palmetto Street",
       wording: "Mateo, or Shafer, street, from Palmetto to Short, be changed to Molino street",
       says: ["mateo-molino", "lede"],
       mechanism: "renaming",
-      confirmed: false,
+      confirmed: true, confirmedOn: "2026-12-03", 
       note: "Ordinance No. 3829, adopted Aug. 31, 1896." }
   ]
 };
