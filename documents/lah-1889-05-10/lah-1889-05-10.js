@@ -75,33 +75,33 @@ module.exports = {
   readBy: "human",
 
   excerpts: [
-    { id: "title",
+    { id: "title", noRow: "context",
       text: "AN ORDINANCE CHANGING THE NAMES OF CERTAIN STREETS AND AVENUES IN THE CITY OF LOS " +
             "ANGELES, WHICH, WHILE FORMING ONE PRACTICALLY CONTINUOUS STREET, HAVE DIFFERENT NAMES.",
       note: "The purpose in the instrument's own words. Compare the Feb. 1889 report, which described " +
             "it as an ordinance about names \"in duplicate\"; between February and April the stated " +
             "rationale changed." },
 
-    { id: "enacting",
+    { id: "enacting", noRow: "context",
       text: "The Mayor and Council of the City of Los Angeles do ordain as follows;" },
 
-    { id: "c001", text: "That the name of that certain street lying between and parallel to Twelfth and Pico streets, and extending from Sentous to Nevada streets, and heretofore known as Aztec avenue, shall be changed, and said street shall be known hereafter as Girard street" },
+    { id: "c001", noRow: "not-in-corpus", text: "That the name of that certain street lying between and parallel to Twelfth and Pico streets, and extending from Sentous to Nevada streets, and heretofore known as Aztec avenue, shall be changed, and said street shall be known hereafter as Girard street" },
 
-    { id: "c002", text: "That the name of the street extending from Eleventh to Pico streets, between and parallel to Union avenue and Sentous street, and heretofore known as Broadway, be changed to Vernon street." },
+    { id: "c002", noRow: "not-in-corpus", text: "That the name of the street extending from Eleventh to Pico streets, between and parallel to Union avenue and Sentous street, and heretofore known as Broadway, be changed to Vernon street." },
 
-    { id: "c003", text: "That the name of Vernon avenue, running from Ward to Eleventh streets, between and parallel to Union avenue and Whittier street, be changed to Vernon street." },
+    { id: "c003", noRow: "not-in-corpus", text: "That the name of Vernon avenue, running from Ward to Eleventh streets, between and parallel to Union avenue and Whittier street, be changed to Vernon street." },
 
-    { id: "c004", text: "That the name of the street heretofore known as Auburn street, extending from Pico to Rouland streets, between Star and Albany streets, be changed to Vernon street." },
+    { id: "c004", noRow: "not-in-corpus", text: "That the name of the street heretofore known as Auburn street, extending from Pico to Rouland streets, between Star and Albany streets, be changed to Vernon street." },
 
-    { id: "c005", text: "That the name of the street heretofore known as Martz street, extending from Temple street to Diamond street, between lots 6 and 7, of block 27, Hancock's survey, be changed to Fanning street." },
+    { id: "c005", noRow: "not-in-corpus", text: "That the name of the street heretofore known as Martz street, extending from Temple street to Diamond street, between lots 6 and 7, of block 27, Hancock's survey, be changed to Fanning street." },
 
-    { id: "c006", text: "That the name of the street heretofore known as Orange avenue, extending from Grand avenue to Main street, and lying between Washington and Adams streets, be changed to Manhattan street." },
+    { id: "c006", noRow: "not-in-corpus", text: "That the name of the street heretofore known as Orange avenue, extending from Grand avenue to Main street, and lying between Washington and Adams streets, be changed to Manhattan street." },
 
-    { id: "c007", text: "That the name of the street commonly known as Walnut avenue, and extending from Main to San Pedro streets, and lying between Washington and Adams streets, be changed to Manhattan street." },
+    { id: "c007", noRow: "not-in-corpus", text: "That the name of the street commonly known as Walnut avenue, and extending from Main to San Pedro streets, and lying between Washington and Adams streets, be changed to Manhattan street." },
 
     { id: "c008", text: "That the name of the street heretofore known as Garey avenue or Garey street, extending from York to the south line of Stephenson's subdivision, and the street heretofore known as Garey street or avenue, extending from Adams to Brooklyn streets, both lying between Main and San Pedro streets, be changed to Trinity street, and that this name be reserved for any extensions of said streets, north or south, that may in the future be made." },
 
-    { id: "c009", text: "That the name of the street heretofore known as Kinneloa avenue, extending from Pico to Kinneloa streets, and the name of Kinneloa street from Kinneloa avenue, to Rouland street, both lying in lot 3 of block \"B,\" Hancock's survey, be changed to Union avenue." },
+    { id: "c009", noRow: "not-in-corpus", text: "That the name of the street heretofore known as Kinneloa avenue, extending from Pico to Kinneloa streets, and the name of Kinneloa street from Kinneloa avenue, to Rouland street, both lying in lot 3 of block \"B,\" Hancock's survey, be changed to Union avenue." },
 
     { id: "c010", text: "That the name of the street heretofore known as Hayward street, extending from Rouland street to the west city line, in block \"B\" and block 17, of Hancock's survey, be changed to Union avenue." },
 
